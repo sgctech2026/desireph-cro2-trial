@@ -1191,6 +1191,14 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                                   <strong>₱{b.original.toLocaleString()}</strong>
                                   {b.supply}
                                 </span>
+                                {(() => {
+                                  const freeCount = FREEBIES.filter((f) => b.id >= f[unlockKey]).length;
+                                  return freeCount > 0 ? (
+                                    <span className="cro2-bundle-free">
+                                      <Gift size={14} aria-hidden /> {"+ "}{freeCount}{" free e‑books"}
+                                    </span>
+                                  ) : null;
+                                })()}
                               </div>
                               <div className="bundle-prices">
                                 <div className="bundle-price">₱{b.price.toLocaleString()}</div>

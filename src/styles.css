@@ -13194,3 +13194,25 @@
 /* /cro2 freebies: covers only (no kind/title text) */
 .cro2-page .cro2-freebies-row .freebie-item { padding: 6px; }
 .cro2-page .cro2-freebies-row .freebie-thumb { margin: 0; }
+
+/* /cro2 bundle card: "+ N free e-books" pill */
+.cro2-page .cro2-bundle-free {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 6px; padding: 4px 10px;
+  border-radius: 8px; background: #fdecee; color: #3a3330; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+}
+.cro2-page .cro2-bundle-free svg { color: var(--red); }
+@media (max-width: 480px) { .cro2-page .cro2-bundle-free { font-size: 11.5px; padding: 3px 8px; } }
+@media (max-width: 480px) {
+  .cro2-page .cro2-bundle-card .bundle-info { min-width: 0; flex: 1 1 auto; }
+  .cro2-page .cro2-bundle-card .bundle-prices { flex: 0 0 auto; }
+  .cro2-page .cro2-bundle-free { white-space: normal; gap: 5px; }
+}
+@media (max-width: 480px) {
+  .cro2-page .cro2-bundle-free { white-space: nowrap; font-size: 11px; padding: 3px 7px; gap: 4px; }
+  .cro2-page .cro2-bundle-free svg { width: 12px; height: 12px; }
+}
+@media (max-width: 480px) {
+  /* price block sits at the top so the e-book pill can run under it */
+  .cro2-page .cro2-bundle-card:has(.cro2-bundle-free) .bundle-prices { align-self: flex-start; margin-top: 2px; }
+  .cro2-page .cro2-bundle-card .bundle-info { overflow: visible; }
+}
