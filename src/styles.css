@@ -13419,3 +13419,11 @@
 .cro2-footer-certs { display: flex; justify-content: center; padding: 1.25rem 0 0.25rem; }
 .cro2-footer-certs img { display: block; width: 240px; max-width: 70%; height: auto; opacity: 0.9; }
 @media (max-width: 480px) { .cro2-footer-certs img { width: 200px; } }
+
+/* cro2: no decorative hairlines next to eyebrows and headings */
+.cro2-page .cro2-sys-eyebrow::before, .cro2-page .cro2-sys-eyebrow::after,
+.cro2-page .cro2-sci-rule::before, .cro2-page .cro2-sci-rule::after,
+.cro2-page .cro2-howto-eyebrow::before, .cro2-page .cro2-howto-eyebrow::after,
+.cro2-page .cro2-commit-eyebrow::after,
+.cro2-footer .cro2-footer-heading::after { display: none !important; }
+.cro2-page hr.cro2-pick-divider { display: none; }
