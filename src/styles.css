@@ -13834,3 +13834,15 @@
   .cro2-page .cro2-reviews-carousel .cro2-stories-arrow.is-prev { left: -10px; }
   .cro2-page .cro2-reviews-carousel .cro2-stories-arrow.is-next { right: -10px; }
 }
+
+/* cro2 struggle picker: the extra loop copies of the chips only exist on phones */
+.cro2-page .cro2-pick-tile.is-dup { display: none; }
+@media (max-width: 860px) {
+  .cro2-page .cro2-pick-tile.is-dup { display: flex; }
+  /* the chip row sits inside the page margins, with soft faded edges */
+  .cro2-page .cro2-pick-tiles {
+    margin: 0; padding: 8px 0 10px; scroll-snap-type: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  }
+}

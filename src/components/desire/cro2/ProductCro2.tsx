@@ -2307,13 +2307,52 @@ function PickYourStruggleSection({
   const pick = PAIN_PICKS[active];
   const benefits = PICK_BENEFITS[pick.root] ?? PICK_BENEFITS.spark;
 
-  // On phones the tiles are one scrolling row: keep the active one in view (row only, not the page).
+  // On phones the tiles are one scrolling row that loops: the list is drawn three times
+  // (the outer two copies only show on phones) and the active tile is always centred.
+  // We move to the nearest copy of the active tile, then quietly jump back to the middle copy.
+  const N = PAIN_PICKS.length;
+  const viRef = useRef(N); // index of the centred tile among all 3N
+  const firstCenter = useRef(true);
+  const settleRef = useRef<number | undefined>(undefined);
   useEffect(() => {
     const row = tilesRef.current;
-    const tile = row?.children[active] as HTMLElement | undefined;
-    if (!row || !tile || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: tile.offsetLeft - (row.clientWidth - tile.offsetWidth) / 2, behavior: "smooth" });
-  }, [active]);
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const center = (vi: number, behavior: ScrollBehavior) => {
+      const tile = row.children[vi] as HTMLElement | undefined;
+      if (tile) row.scrollTo({ left: tile.offsetLeft - (row.clientWidth - tile.offsetWidth) / 2, behavior });
+    };
+    const cur = viRef.current;
+    const target = [active, active + N, active + 2 * N].reduce((best, c) =>
+      Math.abs(c - cur) < Math.abs(best - cur) ? c : best, active + N);
+    viRef.current = target;
+    center(target, firstCenter.current ? "auto" : "smooth");
+    firstCenter.current = false;
+    window.clearTimeout(settleRef.current);
+    if (target < N || target >= 2 * N) {
+      settleRef.current = window.setTimeout(() => {
+        viRef.current = active + N;
+        center(active + N, "auto");
+      }, 550);
+    }
+    return () => window.clearTimeout(settleRef.current);
+  }, [active, N]);
+  // Re-centre (no animation) once fonts/images settle and whenever the row changes size.
+  useEffect(() => {
+    const row = tilesRef.current;
+    if (!row) return;
+    const recenter = () => {
+      if (row.scrollWidth <= row.clientWidth) return;
+      const tile = row.children[viRef.current] as HTMLElement | undefined;
+      if (tile) row.scrollTo({ left: tile.offsetLeft - (row.clientWidth - tile.offsetWidth) / 2 });
+    };
+    const ro = new ResizeObserver(recenter);
+    ro.observe(row);
+    Array.from(row.children).forEach((c) => ro.observe(c));
+    const t = window.setTimeout(recenter, 300);
+    void document.fonts?.ready.then(recenter);
+    window.addEventListener('load', recenter);
+    return () => { ro.disconnect(); window.clearTimeout(t); window.removeEventListener('load', recenter); };
+  }, []);
 
   return (
     <section ref={sectionRef} className="pdp-silent cro2-silent cro2-pick" style={{ position: "relative", isolation: "isolate" }}>
@@ -2327,19 +2366,22 @@ function PickYourStruggleSection({
       <div className="cro2-pick-layout">
         <div ref={tilesRef} className="cro2-pick-tiles" role="tablist" aria-label="Pick what you are going through"
           onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}>
-          {PAIN_PICKS.map((p, i) => {
+          {[0, 1, 2].flatMap((copy) => PAIN_PICKS.map((p, i) => {
             const PIcon = p.icon;
             const on = i === active;
+            const real = copy === 1;
             return (
               <button
-                key={p.key}
+                key={`${copy}-${p.key}`}
                 type="button"
-                role="tab"
-                id={`cro2-pick-tab-${p.key}`}
-                aria-selected={on}
-                aria-controls="cro2-pick-card"
-                className={`cro2-pick-tile${on ? " is-active" : ""}`}
-                onClick={() => { setActive(i); setAuto(false); }}
+                role={real ? "tab" : undefined}
+                id={real ? `cro2-pick-tab-${p.key}` : undefined}
+                aria-selected={real ? on : undefined}
+                aria-controls={real ? "cro2-pick-card" : undefined}
+                aria-hidden={real ? undefined : true}
+                tabIndex={real ? undefined : -1}
+                className={`cro2-pick-tile${on ? " is-active" : ""}${real ? "" : " is-dup"}`}
+                onClick={() => { viRef.current = copy * N + i; setActive(i); setAuto(false); }}
               >
                 <span className="cro2-pick-tile-icon"><PIcon size={20} aria-hidden /></span>
                 <span className="cro2-pick-tile-label">{p.label}</span>
@@ -2350,12 +2392,12 @@ function PickYourStruggleSection({
                     className="cro2-pick-tile-progress"
                     aria-hidden
                     style={{ animationPlayState: inView && !hovering ? "running" : "paused" }}
-                    onAnimationEnd={advance}
+                    onAnimationEnd={real ? advance : undefined}
                   />
                 )}
               </button>
             );
-          })}
+          }))}
         </div>
 
         <div id="cro2-pick-card" role="tabpanel" aria-labelledby={`cro2-pick-tab-${pick.key}`} className="cro2-pick-card">
