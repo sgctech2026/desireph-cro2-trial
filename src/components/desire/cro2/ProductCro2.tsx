@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, Play, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -923,6 +923,16 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
   const [variant, setVariant] = useState<ProductVariant>(initialVariant);
   const [selectedBundle, setSelectedBundle] = useState(initialVariant === "couple" ? 2 : 3);
   const [zoomedFreebie, setZoomedFreebie] = useState<{ img: string; title: string } | null>(null);
+  // Phones: the video testimonials are four small tiles; tapping one opens it big, with sound.
+  const [vidModal, setVidModal] = useState<{ src: string; name: string } | null>(null);
+  useEffect(() => {
+    if (!vidModal) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setVidModal(null); };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prevOverflow; window.removeEventListener("keydown", onKey); };
+  }, [vidModal]);
   const { d, h, m } = useCountdown(48);
 
   const PRODUCT_IMAGES =
@@ -1573,7 +1583,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             <div className="cro2-eyebrow cro2-eyebrow--dark"><span className="dot" aria-hidden />Watch their stories</div>
             <h2 className="pdp-vtestim-title cro2-h2">They said it better <em>than we ever could.</em></h2>
             <p className="cro2-vtestim-sub">Real Desire customers sharing their experience in their own words.</p>
-            <p className="cro2-vtestim-tip">Tap a video to turn on the sound.</p>
+            <p className="cro2-vtestim-tip"><span className="cro2-tip-desktop">Tap a video to turn on the sound.</span><span className="cro2-tip-mobile">Tap a video to watch it with sound.</span></p>
           </div>
           <div className="pdp-vtestim-grid">
             {[
@@ -1606,6 +1616,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     className="pdp-vtestim-video"
                     onClick={(e) => {
                       const target = e.currentTarget;
+                      if (window.matchMedia("(max-width: 768px)").matches) {
+                        document.querySelectorAll<HTMLVideoElement>("video.pdp-vtestim-video").forEach((vid) => { vid.muted = true; });
+                        setVidModal({ src: v.src, name: v.name });
+                        return;
+                      }
                       const shouldUnmute = target.muted;
                       document
                         .querySelectorAll<HTMLVideoElement>("video.pdp-vtestim-video")
@@ -1622,6 +1637,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     style={{ cursor: "pointer" }}
                   />
                   <span className="pdp-vtestim-logo">D∃</span>
+                  <span className="cro2-vtestim-play" aria-hidden><Play size={14} fill="currentColor" strokeWidth={0} /></span>
                   <p className="pdp-vtestim-name">{v.name}</p>
                 </div>
               </div>
@@ -1879,6 +1895,16 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           </button>
         </span>
       </div>
+
+      {vidModal && (
+        <div className="cro2-vmodal" role="dialog" aria-modal="true" aria-label={vidModal.name} onClick={() => setVidModal(null)}>
+          <button type="button" className="cro2-vmodal-close" aria-label="Close" onClick={(e) => { e.stopPropagation(); setVidModal(null); }}>×</button>
+          <figure className="cro2-vmodal-fig" onClick={(e) => e.stopPropagation()}>
+            <video key={vidModal.src} src={vidModal.src} autoPlay playsInline controls loop className="cro2-vmodal-video" />
+            <figcaption className="cro2-vmodal-name">{vidModal.name}</figcaption>
+          </figure>
+        </div>
+      )}
 
       {zoomedFreebie && (
         <div

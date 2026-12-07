@@ -13786,3 +13786,41 @@
   .cro2-page .cro2-stories-arrow.is-next { right: -12px; }
   .cro2-page .real-stories-section .cro2-swipe-hint { display: none; }
 }
+
+/* cro2 video testimonials on phones: four small tiles in one row; a tap opens the video big */
+.cro2-page .cro2-vtestim-play, .cro2-page .cro2-tip-mobile { display: none; }
+@media (max-width: 768px) {
+  .cro2-page .cro2-tip-desktop { display: none; }
+  .cro2-page .cro2-tip-mobile { display: inline; }
+  .cro2-page .cro2-vtestim-dark .pdp-vtestim-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    margin: 0; padding: 0; overflow: visible;
+  }
+  .cro2-page .cro2-vtestim-dark .pdp-vtestim-card { flex: none; min-width: 0; }
+  .cro2-page .cro2-vtestim-dark .pdp-vtestim-media { border-radius: 12px; }
+  .cro2-page .cro2-vtestim-dark .pdp-vtestim-logo,
+  .cro2-page .cro2-vtestim-dark .pdp-vtestim-name { display: none; }
+  .cro2-page .cro2-vtestim-dark .pdp-vtestim-media::after { display: none; }
+  .cro2-page .cro2-vtestim-play {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%; padding-left: 2px;
+    background: rgba(255, 255, 255, 0.9); color: #c8102e; pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+  .cro2-page .cro2-vtestim-dark .cro2-swipe-hint { display: none; }
+}
+.cro2-vmodal {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center; padding: 56px 16px 24px;
+  background: rgba(0, 0, 0, 0.92);
+}
+.cro2-vmodal-close {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.cro2-vmodal-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.cro2-vmodal-video { display: block; max-width: 100%; max-height: 78vh; border-radius: 14px; background: #000; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.cro2-vmodal-name { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; text-align: center; }
