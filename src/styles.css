@@ -14175,3 +14175,10 @@
   .co2-offer-body img { flex-basis: 60px; width: 60px; height: 60px; }
   .co2-offer-body p { font-size: 12.5px; }
 }
+
+/* cro2 add-on pop-up: "No thanks" as a light secondary button */
+.cro2-addon .cro2-addon-no { display: block; width: 100%; margin-top: 12px; padding: 14px 16px; border: 1.5px solid rgba(26, 18, 16, 0.18); border-radius: 999px; background: #f6f2f0; color: #3a332f; font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+.cro2-addon .cro2-addon-no:hover { background: #efe8e5; border-color: rgba(26, 18, 16, 0.3); color: #1a1210; }
+@media (max-width: 480px) {
+  .cro2-addon .cro2-addon-no { padding: 13px 14px; font-size: 14.5px; }
+}
