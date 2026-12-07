@@ -12959,3 +12959,20 @@
   .cro2-page .cro2-sys-jar { height: 120px; }
   .cro2-page .cro2-sys-jar img { max-height: 120px; }
 }
+
+/* /cro2 buy box CTA v2: flat red, two lines (Order Now · Pay on Delivery / tier · price) */
+.cro2-page .pdp-cta.cro2-cta.cro2-cta--cod {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 100%; min-height: 60px; padding: 12px 20px; border-radius: 14px;
+  background: #c8202c; color: #fff; text-transform: uppercase;
+  box-shadow: 0 12px 26px rgba(200,32,44,0.28); letter-spacing: 0;
+}
+.cro2-page .pdp-cta.cro2-cta.cro2-cta--cod::after { content: none; animation: none; }
+.cro2-page .pdp-cta.cro2-cta.cro2-cta--cod:hover { background: #b01b26; transform: translateY(-1px); box-shadow: 0 16px 30px rgba(200,32,44,0.34); }
+.cro2-cta--cod .cro2-cta-main { font-family: "Montserrat", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.15; }
+.cro2-cta--cod .cro2-cta-sub { font-size: 12.5px; font-weight: 700; text-transform: none; letter-spacing: 0.01em; opacity: 0.95; line-height: 1.2; }
+@media (max-width: 480px) {
+  .cro2-page .pdp-cta.cro2-cta.cro2-cta--cod { min-height: 58px; padding: 11px 14px; }
+  .cro2-cta--cod .cro2-cta-main { font-size: 15.5px; }
+  .cro2-cta--cod .cro2-cta-sub { font-size: 12px; }
+}

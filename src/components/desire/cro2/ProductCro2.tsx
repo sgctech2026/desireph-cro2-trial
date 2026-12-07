@@ -1179,16 +1179,12 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
 
               <button
                 type="button"
-                className="pdp-cta cro2-cta"
-                aria-label={`Add to cart, you save ₱${(bundle.original - bundle.price).toLocaleString()}`}
+                className="pdp-cta cro2-cta cro2-cta--cod"
+                aria-label={`Order now, pay on delivery: ${bundle.tierLabel}, ₱${bundle.price.toLocaleString()}`}
                 onClick={handleCheckout}
               >
-                <strong className="cro2-cta-label">Add to Cart</strong>
-                <span className="cro2-cta-sep" aria-hidden>·</span>
-                <span className="cro2-cta-save">
-                  You save <strong>₱{(bundle.original - bundle.price).toLocaleString()}</strong>
-                </span>
-                <ArrowRight className="cro2-cta-arrow" size={20} aria-hidden />
+                <span className="cro2-cta-main">Order Now · Pay on Delivery</span>
+                <span className="cro2-cta-sub">{bundle.tierLabel} · ₱{bundle.price.toLocaleString()}</span>
               </button>
 
               <ul className="cro2-trust-line" aria-label="Why order with us">
