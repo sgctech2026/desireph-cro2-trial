@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, Play, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, ChevronDown, Play, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -1065,6 +1065,8 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
 
   // Phones: the story cards show one at a time, with arrows at the sides (wraps around at the ends).
   const storiesRef = useRef<HTMLDivElement>(null);
+  // Phones: the comparison table shows its first rows, then "View all".
+  const [compOpen, setCompOpen] = useState(false);
   const reviewsRef = useRef<HTMLDivElement>(null);
   const stepStories = (dir: 1 | -1, el: HTMLDivElement | null = storiesRef.current) => {
     if (!el || el.children.length < 2) return;
@@ -1785,7 +1787,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           </div>
 
           <div className="comparison-wrap">
-            <div className="comparison-table" role="table" aria-label="Desire vs traditional pill enhancers comparison">
+            <div className={`comparison-table${compOpen ? " is-open" : ""}`} role="table" aria-label="Desire vs traditional pill enhancers comparison">
               <div className="comparison-thead" role="row">
                 <div className="comp-th desire" role="columnheader" style={{ position: "relative", overflow: "visible" }}>
                   <div className="comp-th-eyebrow">Recommended</div>
@@ -1809,8 +1811,8 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 { id: 7, desire: "Separate formulations for Him & Her", others: "One generic formula, usually men only" },
                 { id: 8, desire: "Supports mood, stress relief, and closeness", others: "Focuses only on physical performance" },
                 { id: 9, desire: "Daily wellness for long-term balance", others: "One-time quick fix, temporary effect" },
-              ].map((row) => (
-                <div className="comp-row" role="row" key={row.id}>
+              ].map((row, i) => (
+                <div className={`comp-row${i >= 4 ? " cro2-comp-more" : ""}`} role="row" key={row.id}>
                   <div className="comp-cell desire" role="cell">
                     <span className="comp-icon check" aria-hidden="true">✓</span>
                     <span>{row.desire}</span>
@@ -1822,7 +1824,15 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 </div>
               ))}
             </div>
-
+            <button
+              type="button"
+              className="cro2-comp-toggle"
+              aria-expanded={compOpen}
+              onClick={() => setCompOpen((o) => !o)}
+            >
+              {compOpen ? "Show less" : "View all 9 differences"}
+              <ChevronDown size={18} strokeWidth={2.5} aria-hidden className={compOpen ? "is-up" : ""} />
+            </button>
           </div>
         </section>
 

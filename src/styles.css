@@ -13857,3 +13857,22 @@
   .cro2-page .cro2-final-jars img { bottom: 6px; }
   .cro2-page .cro2-final-jars .is-her { bottom: 24px; }
 }
+
+/* cro2 comparison on phones: first rows only, then "View all" */
+.cro2-page .cro2-comp-toggle { display: none; }
+@media (max-width: 768px) {
+  .cro2-page .comparison-table:not(.is-open) .cro2-comp-more { display: none; }
+  .cro2-page .comparison-table:not(.is-open) .comp-row:nth-child(5) { position: relative; }
+  .cro2-page .comparison-table:not(.is-open) .comp-row:nth-child(5)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff); pointer-events: none;
+  }
+  .cro2-page .cro2-comp-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin: 14px auto 0; padding: 12px 22px; border-radius: 999px;
+    border: 1.5px solid rgba(200, 16, 46, 0.35); background: #fff; color: #c8102e;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .cro2-page .cro2-comp-toggle svg { transition: transform .25s ease; }
+  .cro2-page .cro2-comp-toggle svg.is-up { transform: rotate(180deg); }
+}
