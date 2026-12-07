@@ -1972,9 +1972,9 @@ function SystemsSection({ initialVariant = "him" }: { initialVariant?: "him" | "
               <article className="cro2-sys-card" key={`${variant}-${s.id}`}>
                 <div className="cro2-sys-card-head">
                   <span className="cro2-sys-card-icon"><Icon size={22} aria-hidden /></span>
+                  <h4 className="cro2-sys-card-name">{s.name}</h4>
                   <span className="cro2-sys-card-num">{String(idx + 1).padStart(2, "0")}</span>
                 </div>
-                <h4 className="cro2-sys-card-name">{s.name}</h4>
                 <p className="cro2-sys-card-desc" dangerouslySetInnerHTML={{ __html: s.description }} />
               </article>
             );

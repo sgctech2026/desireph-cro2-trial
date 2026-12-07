@@ -12909,3 +12909,21 @@
   .cro2-page .bv-title { font-size: 14.5px; line-height: 1.25; margin-bottom: 6px; }
   .cro2-page .bv-desc { font-size: 12px; line-height: 1.5; }
 }
+
+/* /cro2 systems cards v3: name beside the number, smaller type, lighter emphasis */
+.cro2-page .cro2-sys-card { gap: 6px; padding: 18px 22px 20px; }
+.cro2-page .cro2-sys-card-head { gap: 12px; margin-bottom: 4px; }
+.cro2-page .cro2-sys-card-icon { width: 44px; height: 44px; border-radius: 13px; flex: 0 0 auto; }
+.cro2-page .cro2-sys-card-icon svg { width: 21px; height: 21px; }
+.cro2-page .cro2-sys-card-head::after { order: 1; height: 26px; flex: 0 0 auto; }
+.cro2-page .cro2-sys-card-name { order: 2; margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; min-width: 0; }
+.cro2-page .cro2-sys-card-num { order: 3; margin-left: auto; padding-left: 8px; font-size: 1.15rem; font-weight: 600; color: #c4baba; flex: 0 0 auto; }
+.cro2-page .cro2-sys-card-desc { font-size: 14px; line-height: 1.6; color: #4a4440; }
+.cro2-page .cro2-sys-card-desc em, .cro2-page .cro2-sys-card-desc strong { font-weight: 600; color: var(--ink); }
+@media (max-width: 860px) {
+  .cro2-page .cro2-sys-card { padding: 16px 18px 18px; }
+  .cro2-page .cro2-sys-card-icon { width: 40px; height: 40px; }
+  .cro2-page .cro2-sys-card-name { font-size: 1.02rem; }
+  .cro2-page .cro2-sys-card-num { font-size: 1.05rem; }
+  .cro2-page .cro2-sys-card-desc { font-size: 13.5px; }
+}
