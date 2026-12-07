@@ -13240,3 +13240,7 @@
 }
 .cro2-proof-strip .cro2-proof-nowrap { font-style: normal; white-space: nowrap; }
 @media (max-width: 480px) { .cro2-proof-strip .cro2-proof-nowrap { font-size: 11px; letter-spacing: -0.01em; } }
+
+/* cro2: square story photos so the cards are shorter */
+.cro2-page .real-stories-section .story-photo { aspect-ratio: 1 / 1; }
+.cro2-page .real-stories-section .story-photo img { object-position: center 30%; }
