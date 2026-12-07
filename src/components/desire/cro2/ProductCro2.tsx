@@ -1294,7 +1294,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         <section className="pdp-vtestim cro2-vtestim-dark" style={{ position: "relative", isolation: "isolate" }}>
           <FloatingFlakes seed={127} count={14} edges behind />
           <div className="cro2-eyebrow cro2-eyebrow--dark"><span className="dot" aria-hidden />Watch their stories</div>
-          <h2 className="pdp-vtestim-title cro2-h2">Hear it from the couples <em>who tried it</em></h2>
+          <h2 className="pdp-vtestim-title cro2-h2">They said it better <em>than we ever could.</em></h2>
           <div className="pdp-vtestim-grid">
             {[
               {
