@@ -1246,8 +1246,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                                   </span>
                                 )}
                               </button>
-                              <div className="freebie-kind">{f.kind}</div>
-                              <div className="freebie-title">{f.title}</div>
                             </div>
                           );
                         })}

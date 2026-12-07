@@ -13190,3 +13190,7 @@
   .lab-card-logo { width: 38px; height: 38px; }
   .lab-card-text { font-size: 13px; }
 }
+
+/* /cro2 freebies: covers only (no kind/title text) */
+.cro2-page .cro2-freebies-row .freebie-item { padding: 6px; }
+.cro2-page .cro2-freebies-row .freebie-thumb { margin: 0; }
