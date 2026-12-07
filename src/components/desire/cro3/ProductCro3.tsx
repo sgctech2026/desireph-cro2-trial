@@ -6,6 +6,7 @@ import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Packag
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart, setCart } from "@/lib/cartStore";
+import { TryYourLuck } from "@/components/desire/cro3/TryYourLuck";
 import { FREEBIES, FREEBIES_TOTAL_WORTH, GIFT_BOX_IMG, hasGiftBox } from "@/components/desire/cro2/freebies";
 import { SlideInX } from "@/components/desire/SlideInX";
 import pain1 from "@/assets/pain-1.webp";
@@ -1125,6 +1126,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
 
       <ProductNav />
 
+      <TryYourLuck />
       <main className="pdp-main cro2-page cro3-page">
         {/* Section 3: Hero */}
         <section className="pdp-hero" style={{ position: "relative", isolation: "isolate" }}>
