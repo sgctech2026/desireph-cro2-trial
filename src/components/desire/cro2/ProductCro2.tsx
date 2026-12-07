@@ -1058,7 +1058,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
     });
     setUpsellOpen(false);
     document.body.style.overflow = "";
-    void navigate({ to: "/checkout", search: { restore: undefined } }).then(() => window.scrollTo(0, 0));
+    void navigate({ to: "/checkout", search: { from: "cro2" } }).then(() => window.scrollTo(0, 0));
   };
 
   // Phones: the gallery is a swipeable row of slides (scroll-snap) with dots instead of thumbnails.

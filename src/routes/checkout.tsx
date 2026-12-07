@@ -12,7 +12,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { Check, ChevronsUpDown, Loader2, RefreshCw } from "lucide-react";
+import { Check, ChevronsUpDown, Loader2, RefreshCw, ChevronLeft, Lock, Smartphone, Truck, Package } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   fetchVariations,
@@ -26,8 +26,10 @@ import {
 } from "@/services/pancakeService";
 
 export const Route = createFileRoute("/checkout")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  // Opt-in: /checkout?from=cro2 shows the /cro2 checkout layout. Plain /checkout is unchanged.
+  validateSearch: (search: Record<string, unknown>): { restore?: string; from?: "cro2" } => ({
     restore: typeof search.restore === "string" ? search.restore : undefined,
+    ...(search.from === "cro2" ? { from: "cro2" as const } : {}),
   }),
   head: () => ({
     meta: [
@@ -140,7 +142,8 @@ function LocationCombobox({
 function CheckoutPage() {
   const items = useCart();
   const navigate = useNavigate();
-  const { restore } = Route.useSearch();
+  const { restore, from } = Route.useSearch();
+  const isCro2 = from === "cro2";
 
   // Restore a cart from an abandoned-cart email link
   // (?restore=1%20M:1,2%20WM:2). Rebuild it, replace the current cart, then
@@ -169,7 +172,7 @@ function CheckoutPage() {
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
   const [landmark, setLandmark] = useState("");
-  const [saveInfo, setSaveInfo] = useState(false);
+  const [saveInfo, setSaveInfo] = useState(isCro2);
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "qr">("cod");
   const [submitting, setSubmitting] = useState(false);
 
@@ -284,7 +287,8 @@ function CheckoutPage() {
     items.length > 0 &&
     fullName.trim() !== "" &&
     phone.trim() !== "" &&
-    emailValid &&
+    // On the /cro2 checkout the email is optional (an entered one must still be valid).
+    (emailValid || (isCro2 && email.trim() === "")) &&
     address.trim() !== "" &&
     province !== null &&
     city !== null &&
@@ -295,7 +299,13 @@ function CheckoutPage() {
     if (!canPlaceOrder || submitting) return;
 
     /* ── Validate phone ── */
-    const cleanPhone = phone.trim().replace(/[\s\-()]/g, "");
+    let cleanPhone = phone.trim().replace(/[\s\-()]/g, "");
+    // The /cro2 checkout shows a +63 prefix, so "9XXXXXXXXX" (or "+639…") is turned into "09XXXXXXXXX".
+    if (isCro2) {
+      cleanPhone = cleanPhone.replace(/^\+/, "");
+      if (/^63\d{10}$/.test(cleanPhone)) cleanPhone = "0" + cleanPhone.slice(2);
+      else if (/^9\d{9}$/.test(cleanPhone)) cleanPhone = "0" + cleanPhone;
+    }
     if (!/^\d{10,11}$/.test(cleanPhone)) {
       toast.error("Phone number must be 10-11 digits.");
       return;
@@ -449,6 +459,137 @@ function CheckoutPage() {
       setSubmitting(false);
     }
   };
+
+  if (isCro2) {
+    const original = items.reduce((s, i) => s + i.originalPrice * i.qty, 0);
+    return (
+      <main className="co2-page">
+        <header className="co2-top">
+          <Link to="/cro2" className="co2-back"><ChevronLeft size={16} aria-hidden /> Back</Link>
+          <Link to="/" className="co2-logo" aria-label="DESIRE, home">
+            <img src="https://desirephilippines.b-cdn.net/logo/black%20logo.webp" alt="DESIRE" width={130} height={30} />
+          </Link>
+          <span className="co2-secure"><Lock size={14} aria-hidden /> Secure</span>
+        </header>
+
+        <div className="co2-grid">
+          <form className="co2-form" onSubmit={handlePlaceOrder}>
+            <section className="co2-card">
+              <h2 className="co2-card-title"><span className="co2-step" aria-hidden>1</span>Where should we deliver?</h2>
+
+              <div className="co2-field">
+                <label htmlFor="co2-name">Full name</label>
+                <input id="co2-name" className="co2-input" value={fullName} onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Juan Dela Cruz" autoComplete="name" required />
+              </div>
+
+              <div className="co2-field">
+                <label htmlFor="co2-phone">Mobile number</label>
+                <div className="co2-phone">
+                  <span aria-hidden>+63</span>
+                  <input id="co2-phone" className="co2-input" type="tel" inputMode="numeric" autoComplete="tel-national"
+                    value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="9XX XXX XXXX" required
+                    aria-describedby="co2-phone-hint" />
+                </div>
+                <p id="co2-phone-hint" className="co2-hint">The rider will call this number. We'll text you to confirm.</p>
+              </div>
+
+              <div className="co2-field">
+                <label htmlFor="co2-address">House no., street, subdivision</label>
+                <input id="co2-address" className="co2-input" value={address} onChange={(e) => setAddress(e.target.value)}
+                  placeholder="e.g. 12 Mabini St., Villa Rosa Subd." autoComplete="street-address" required />
+              </div>
+
+              <div className="co2-field co2-loc">
+                <LocationCombobox label="Province" items={provinces} value={province} onChange={handleProvinceChange}
+                  loading={loadingProvinces} error={errorProvinces} onRetry={loadProvinces} placeholder="Select province" />
+              </div>
+              <div className="co2-row co2-loc">
+                <LocationCombobox label="City / Municipality" items={cities} value={city} onChange={handleCityChange}
+                  disabled={!province} loading={loadingCities} error={errorCities}
+                  onRetry={() => province && loadCities(province)} placeholder="Select city" />
+                <LocationCombobox label="Barangay" items={barangays} value={barangay} onChange={(b) => setBarangay(b)}
+                  disabled={!city} loading={loadingBarangays} error={errorBarangays}
+                  onRetry={() => city && loadBarangays(city)} placeholder="Select barangay" />
+              </div>
+
+              <div className="co2-field">
+                <label htmlFor="co2-landmark">Landmark <span>(optional, helps the rider)</span></label>
+                <input id="co2-landmark" className="co2-input" value={landmark} onChange={(e) => setLandmark(e.target.value)}
+                  placeholder="Near the school, beside the sari-sari store" />
+              </div>
+
+              <div className="co2-field">
+                <label htmlFor="co2-email">Email <span>(optional, for order updates)</span></label>
+                <input id="co2-email" className="co2-input" type="email" inputMode="email" autoComplete="email"
+                  value={email} onChange={(e) => setEmail(e.target.value)} onBlur={rememberEmail} placeholder="juan@email.com" />
+              </div>
+
+              <label className="co2-save">
+                <input type="checkbox" checked={saveInfo} onChange={(e) => setSaveInfo(e.target.checked)} />
+                <span>Save my details for next time</span>
+              </label>
+            </section>
+
+            <section className="co2-card">
+              <h2 className="co2-card-title"><span className="co2-step" aria-hidden>2</span>Payment</h2>
+              <div className="co2-pay" role="radiogroup" aria-label="Payment method">
+                <span className="co2-pay-radio" aria-hidden />
+                <div>
+                  <p className="co2-pay-name">Cash on Delivery</p>
+                  <p className="co2-pay-meta">Pay the rider when your parcel arrives. Nothing to pay now.</p>
+                </div>
+              </div>
+
+              <button type="submit" className="co2-place" disabled={!canPlaceOrder || submitting} aria-disabled={!canPlaceOrder || submitting}>
+                <span className="co2-place-main">{submitting ? "Placing order…" : "Place order"}</span>
+                <span className="co2-place-sub">Pay ₱{fmt(total)} on delivery</span>
+              </button>
+
+              <ul className="co2-trust">
+                <li><Smartphone size={16} aria-hidden /> We'll text you within 24 hours to confirm your order.</li>
+                <li><Truck size={16} aria-hidden /> Delivery: Metro Manila 2–4 days, provincial 4–8 days.</li>
+                <li><Package size={16} aria-hidden /> Plain outer box. No product name outside.</li>
+              </ul>
+              <p className="co2-help">
+                Questions before you order? <a href="https://m.me/DesireGummiesPH" target="_blank" rel="noopener noreferrer">Chat with us on Messenger</a>
+              </p>
+            </section>
+          </form>
+
+          <aside className="co2-card co2-summary">
+            <h2 className="co2-summary-title">Your order</h2>
+            {items.length === 0 && <p className="co2-empty">Your cart is empty. <Link to="/cro2">Go back to the shop</Link></p>}
+            {items.map((item) => (
+              <div key={item.id} className="co2-item">
+                <div className="co2-item-img">
+                  <img src={item.image} alt="" loading="lazy" decoding="async" />
+                  <span className="co2-item-qty">{item.qty}</span>
+                </div>
+                <div className="co2-item-info">
+                  <p className="co2-item-name">{item.name.replace(/<[^>]+>/g, "")}</p>
+                  <p className="co2-item-meta">{item.meta}</p>
+                </div>
+                <div className="co2-item-price">
+                  <strong>₱{fmt(item.unitPrice * item.qty)}</strong>
+                  {item.originalPrice > item.unitPrice && <s>₱{fmt(item.originalPrice * item.qty)}</s>}
+                </div>
+              </div>
+            ))}
+            <div className="co2-rows">
+              <div><span>Subtotal</span><span>₱{fmt(subtotal)}</span></div>
+              {original > subtotal && <div className="is-save"><span>You save</span><span>−₱{fmt(original - subtotal)}</span></div>}
+              <div className="is-ship"><span>Shipping</span><span>FREE</span></div>
+            </div>
+            <div className="co2-total">
+              <span>Total</span>
+              <span><strong>₱{fmt(total)}</strong><small>Pay on delivery</small></span>
+            </div>
+          </aside>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="checkout-page">
