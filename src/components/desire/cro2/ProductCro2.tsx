@@ -23,7 +23,6 @@ const silentHormonal = "https://desirephilippines.b-cdn.net/Shop%20Page/8th%20-%
 const silentUnsafe = "https://desirephilippines.b-cdn.net/Shop%20Page/8th%20-%20THE%20SILENT%20STRUGGLE%20IN%20YOUR%20RELATIONSHIP/silent-unsafe%20(1).webp";
 const silentSpark = "https://desirephilippines.b-cdn.net/Shop%20Page/8th%20-%20THE%20SILENT%20STRUGGLE%20IN%20YOUR%20RELATIONSHIP/silent-spark%20(1).webp";
 import { LabTestedBadge } from "@/components/desire/LabTestedBadge";
-import { ChristmasLights } from "@/components/desire/christmas/ChristmasLights";
 import { FloatingFlakes } from "@/components/desire/christmas/FloatingFlakes";
 
 export type ProductVariant = "her" | "him" | "couple";
@@ -1612,12 +1611,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         <SystemsSection initialVariant={variant === "her" ? "her" : "him"} />
         {/* Brand Values, Dark Premium */}
         <section className="brand-values-section">
-          <ChristmasLights
-            curve="ellipse"
-            sag={22}
-            stops={{ lg: [0, 0.1667, 0.3333, 0.5, 0.6667, 0.8333, 1], sm: [0, 0.25, 0.5, 0.75, 1] }}
-            bulbs={{ lg: 68, sm: 26 }}
-          />
           <div className="brand-values-bridge">
             <span className="bridge-dot" aria-hidden="true" />
             Why couples choose Desire
