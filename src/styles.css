@@ -13702,3 +13702,31 @@
   animation: cro2PickProgress 4.5s linear forwards;
 }
 @keyframes cro2PickProgress { to { background-size: 100% 100%, auto; } }
+
+/* cro2 commitment: back on the maroon card it had before */
+.cro2-page .cro2-promise-inner {
+  position: relative; overflow: hidden;
+  max-width: 1120px; padding: 3.5rem 3rem 3rem; border-radius: 28px;
+  background:
+    radial-gradient(60% 80% at 15% 60%, rgba(225, 25, 47, 0.35), transparent 70%),
+    radial-gradient(50% 60% at 100% 0%, rgba(225, 25, 47, 0.25), transparent 70%),
+    linear-gradient(135deg, #1a0306 0%, #0d0002 55%, #2a050b 100%);
+  border: 1px solid rgba(255, 80, 90, 0.35);
+  box-shadow: 0 20px 60px rgba(120, 0, 15, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  color: #fff;
+}
+.cro2-page .cro2-promise-badge { background: rgba(255, 77, 90, 0.14); color: #ff4d5a; box-shadow: 0 0 0 8px rgba(255, 77, 90, 0.07); }
+.cro2-page .cro2-promise-head .cro2-eyebrow { color: #ff4d5a; }
+.cro2-page .cro2-promise-title { color: #fff; }
+.cro2-page .cro2-promise-title em { color: #ff4d5a; }
+.cro2-page .cro2-promise-card { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); box-shadow: none; }
+.cro2-page .cro2-promise-icon { background: rgba(255, 77, 90, 0.16); color: #ff4d5a; }
+.cro2-page .cro2-promise-card h3 { color: #fff; }
+.cro2-page .cro2-promise-card p { color: rgba(255, 255, 255, 0.75); }
+.cro2-page .cro2-promise-btn { background: #fff; color: #a30b1b; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+.cro2-page .cro2-promise-btn:hover { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); }
+.cro2-page .cro2-promise-btn .cro2-commit-msgr { background: linear-gradient(180deg, #e0192f 0%, #a30b1b 100%); color: #fff; }
+.cro2-page .cro2-promise-note { color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 768px) {
+  .cro2-page .cro2-promise-inner { padding: 2.25rem 1.1rem 2rem; border-radius: 22px; }
+}
