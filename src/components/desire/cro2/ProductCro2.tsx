@@ -1011,8 +1011,10 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
   // Checkout is direct: the cart is replaced with this one order and we skip the cart page.
   const [upsellOpen, setUpsellOpen] = useState(false);
   const upsellSets = variant !== "couple" && bundle.id <= BUNDLES_COUPLE.length ? bundle.id : 0;
+  // Couple 1 Set: the pop-up offers a second set, making it Couple 2 Sets (2 Him + 2 Her).
+  const coupleUpgrade = variant === "couple" && bundle.id < BUNDLES_COUPLE.length;
   const handleCheckout = () => {
-    if (upsellSets) setUpsellOpen(true);
+    if (upsellSets || coupleUpgrade) setUpsellOpen(true);
     else checkoutWith(bundle);
   };
   useEffect(() => {
@@ -1933,6 +1935,43 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         </span>
       </div>
 
+      {upsellOpen && coupleUpgrade && (() => {
+        const next = BUNDLES_COUPLE[bundle.id];
+        const addPrice = next.price - bundle.price;
+        const regular = BUNDLES_COUPLE[0].price;
+        const newBooks = FREEBIES.filter((fb) => fb.unlockCouple > bundle.id && fb.unlockCouple <= next.id);
+        const days = parseInt(next.supply, 10);
+        return (
+          <div className="cro2-addon" role="dialog" aria-modal="true" aria-labelledby="cro2-addon-title" onClick={() => setUpsellOpen(false)}>
+            <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
+              <button type="button" className="cro2-addon-close" aria-label="Close" onClick={() => setUpsellOpen(false)}>×</button>
+              <p className="cro2-addon-eyebrow">Wait, before you check out</p>
+              <h3 id="cro2-addon-title" className="cro2-addon-title">Make it {days} days for both of you?</h3>
+              <div className="cro2-addon-offer">
+                <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={84} height={84} />
+                <p>
+                  Add <strong>one more set (1 Him + 1 Her)</strong> to the same parcel for just <strong>₱{addPrice.toLocaleString()}</strong>. Regular <s>₱{regular.toLocaleString()}</s>. No extra shipping, one COD.
+                </p>
+              </div>
+              {newBooks.length > 0 && (
+                <div className="cro2-addon-books">
+                  <div className="cro2-addon-books-covers" aria-hidden>
+                    {newBooks.map((fb) => <img key={fb.id} src={fb.img} alt="" width={40} height={56} loading="lazy" />)}
+                  </div>
+                  <p>Plus <strong>{newBooks.length} more free e-books</strong>, so you get all {FREEBIES.length}.</p>
+                </div>
+              )}
+              <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(next, "couple")}>
+                Yes, add another set · +₱{addPrice.toLocaleString()}
+              </button>
+              <button type="button" className="cro2-addon-no" onClick={() => checkoutWith(bundle)}>
+                No thanks, continue with my order
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
       {upsellOpen && upsellSets > 0 && (() => {
         const other = variant === "her" ? "him" : "her";
         const otherName = other === "her" ? "Desire for Her" : "Desire for Men";
@@ -1960,7 +1999,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 <>
                   <p className="cro2-addon-or">or, for the best bonding</p>
                   <button type="button" className="cro2-addon-best" onClick={() => checkoutWith(best, "couple")}>
-                    <img src="https://desirephilippines.b-cdn.net/HomePage/3.webp" alt="" width={52} height={52} />
+                    <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={52} height={52} />
                     <span>
                       <strong>Make it a Couple Set: {best.id} Him + {best.id} Her</strong>
                       <span>₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books</span>
