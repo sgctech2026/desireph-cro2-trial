@@ -13593,3 +13593,5 @@
   .cro2-footer .cro2-footer-bottom .cro2-footer-certs { order: -1; }
 }
 .cro2-footer .cro2-footer-certs img { height: auto; aspect-ratio: 1344 / 274; }
+.cro2-page .brand-values-section .brand-values-content { padding-top: 160px !important; }
+@media (max-width: 768px) { .cro2-page .brand-values-section .brand-values-content { padding-top: 104px !important; } }
