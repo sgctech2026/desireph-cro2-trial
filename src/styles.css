@@ -13644,3 +13644,19 @@
   .cro2-promise-card p { font-size: 0.92rem; }
   .cro2-promise-btn { display: flex; justify-content: center; white-space: nowrap; font-size: 0.95rem; padding: 14px 18px; }
 }
+
+/* cro2 pick card: a photo for each struggle, crossfades on change */
+.cro2-pick-photo {
+  position: relative; display: grid; margin: -6px -10px 1.25rem;
+  aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #f3ece8;
+}
+.cro2-pick-photo img {
+  grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transition: opacity .45s ease;
+}
+.cro2-pick-photo img.is-on { opacity: 1; }
+@media (max-width: 860px) {
+  .cro2-pick-photo { margin: -4px -4px 1rem; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .cro2-pick-photo img { transition: none; } }
+.cro2-page .cro2-pick-kicker--red { margin-top: 1.1rem; }

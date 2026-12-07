@@ -2098,9 +2098,11 @@ type StruggleKey = (typeof SILENT_STRUGGLES)[number]["key"];
 
 // The eight pain points. "problem" is written per pain point; the image and the
 // "How Desire helps" copy come from the matching SILENT_STRUGGLES entry.
-const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: StruggleKey; problem: string }[] = [
+const PICK_IMG_BASE = "https://desirephilippines.b-cdn.net/Shop%20Page/Common%20Problems/";
+const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: StruggleKey; problem: string; img: string }[] = [
   {
     key: "mood",
+    img: PICK_IMG_BASE + "Emotional%20Distance%20in%20Bed.webp",
     label: "Not in the mood lately",
     icon: Snail,
     root: "spark",
@@ -2108,6 +2110,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "desire",
+    img: PICK_IMG_BASE + "Back-to-Back%20in%20Bed.webp",
     label: "Loss of desire lately",
     icon: BatteryLow,
     root: "hormonal",
@@ -2115,6 +2118,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "stress",
+    img: PICK_IMG_BASE + "Comforting%20Through%20Stress.webp",
     label: "Stress & anxiety",
     icon: Frown,
     root: "stress",
@@ -2122,6 +2126,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "last",
+    img: PICK_IMG_BASE + "After%20the%20Storm_%20A%20Tense%20Bedroom%20Moment.webp",
     label: "Can't last long",
     icon: Hourglass,
     root: "unsafe",
@@ -2129,6 +2134,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "confidence",
+    img: PICK_IMG_BASE + "Worried%20Couple%20in%20Warm%20Bedroom%20Light.webp",
     label: "Bedroom confidence",
     icon: Flame,
     root: "spark",
@@ -2136,6 +2142,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "climax",
+    img: PICK_IMG_BASE + "Tense%20Couple%20in%20Warm%20Bedroom%20Light.webp",
     label: "Difficulty reaching climax",
     icon: Sparkles,
     root: "spark",
@@ -2143,6 +2150,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "dryness",
+    img: PICK_IMG_BASE + "Cinematic%20Bedroom%20Tension.webp",
     label: "Dryness",
     icon: Droplets,
     root: "hormonal",
@@ -2150,6 +2158,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "menopause",
+    img: PICK_IMG_BASE + "menopausal%20symptoms.webp",
     label: "Menopausal symptoms",
     icon: Thermometer,
     root: "hormonal",
@@ -2221,6 +2230,21 @@ function PickYourStruggleSection({
         </div>
 
         <div id="cro2-pick-card" role="tabpanel" aria-labelledby={`cro2-pick-tab-${pick.key}`} className="cro2-pick-card">
+          <div className="cro2-pick-photo">
+            {PAIN_PICKS.map((p, i) => (
+              <img
+                key={p.key}
+                src={p.img}
+                alt=""
+                aria-hidden
+                className={i === active ? "is-on" : ""}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                width={1672}
+                height={941}
+              />
+            ))}
+          </div>
           <div key={pick.key} className="cro2-pick-card-body">
             <span className="cro2-pick-kicker">{pick.label}</span>
             <p className="cro2-pick-line">{pick.problem}</p>
