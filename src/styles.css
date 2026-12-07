@@ -13390,3 +13390,27 @@
   .cro2-commit-btn > span { padding-left: 8px; }
   .cro2-commit-msgr { width: 26px; height: 26px; padding: 4px; }
 }
+
+/* cro2: bundle cards, green "Save ₱X · N% off" pill + "N days · ₱X/day" */
+.cro2-page .cro2-bundle-save {
+  display: inline-flex; align-self: flex-start; margin-top: 4px;
+  padding: 3px 9px; border-radius: 6px;
+  background: #dcf5e3; color: #14823a;
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.cro2-page .cro2-bundle-days { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 500; color: #6b625c; }
+.cro2-page .cro2-bundle-was { margin-top: 2px; text-align: right; font-size: 13px; font-weight: 500; color: #9a918b; text-decoration: line-through; }
+.cro2-page .cro2-bundle-card .bundle-info { display: flex; flex-direction: column; align-items: flex-start; }
+.cro2-page .cro2-bundle-card .cro2-bundle-free { margin-top: 6px; }
+@media (max-width: 480px) {
+  .cro2-page .cro2-bundle-save { font-size: 10px; padding: 3px 7px; }
+  .cro2-page .cro2-bundle-days { font-size: 11.5px; }
+}
+.cro2-page .cro2-bundle-save { gap: 0 4px; flex-wrap: wrap; }
+.cro2-page .cro2-bundle-save > span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .cro2-page .cro2-bundle-save { white-space: normal; line-height: 1.35; }
+  .cro2-page .cro2-bundle-save-sep { display: none; }
+  .cro2-page .cro2-bundle-days { white-space: nowrap; }
+}

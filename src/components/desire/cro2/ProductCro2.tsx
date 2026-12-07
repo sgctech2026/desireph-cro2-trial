@@ -1234,9 +1234,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               aria-pressed={isActive}
                             >
                               {b.isPopular && <span className="cro2-popular-tag">★ Most Popular</span>}
-                              {b.badge && (
-                                <span className={`save-badge ${b.isPopular ? "best" : ""}`}>{b.badge}</span>
-                              )}
                               <span className="bundle-radio" aria-hidden />
                               <span className={`cro2-bottles count-${bottles.length}${variant === "couple" ? " is-couple" : ""}`} aria-hidden>
                                 {bottles.map((src, i) => (
@@ -1245,9 +1242,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               </span>
                               <div className="bundle-info">
                                 <span className="bundle-name">{b.name}</span>
-                                <span className="bundle-meta">
-                                  <strong>₱{b.original.toLocaleString()}</strong>
-                                  {b.supply}
+                                <span className="cro2-bundle-save">
+                                  <span>Save ₱{(b.original - b.price).toLocaleString()}</span>{" "}<span className="cro2-bundle-save-sep">·</span>{" "}<span>{Math.round(((b.original - b.price) / b.original) * 100)}% off</span>
+                                </span>
+                                <span className="cro2-bundle-days">
+                                  {parseInt(b.supply, 10)} days · ₱{b.perDay}/day
                                 </span>
                                 {(() => {
                                   const freeCount = FREEBIES.filter((f) => b.id >= f[unlockKey]).length;
@@ -1260,7 +1259,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               </div>
                               <div className="bundle-prices">
                                 <div className="bundle-price">₱{b.price.toLocaleString()}</div>
-                                <div className="bundle-per">₱{b.perDay}/day</div>
+                                <div className="cro2-bundle-was">₱{b.original.toLocaleString()}</div>
                               </div>
                             </div>
                           </div>
