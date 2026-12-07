@@ -1946,12 +1946,21 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="cro2-addon-close" aria-label="Close" onClick={() => setUpsellOpen(false)}>×</button>
               <p className="cro2-addon-eyebrow">Wait, before you check out</p>
-              <h3 id="cro2-addon-title" className="cro2-addon-title">Make it {days} days for both of you?</h3>
-              <div className="cro2-addon-offer">
-                <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={84} height={84} />
-                <p>
-                  Add <strong>one more set (1 Him + 1 Her)</strong> to the same parcel for just <strong>₱{addPrice.toLocaleString()}</strong>. Regular <s>₱{regular.toLocaleString()}</s>. No extra shipping, one COD.
-                </p>
+              <h3 id="cro2-addon-title" className="cro2-addon-title">Make it <em>{days} days</em> for both of you?</h3>
+              <div className="cro2-addon-card">
+                <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={140} height={140} />
+                <div className="cro2-addon-card-body">
+                  <p className="cro2-addon-card-text">Add <strong>one more set</strong> (1 Him + 1 Her) to the same parcel for just</p>
+                  <div className="cro2-addon-prices">
+                    <span className="cro2-addon-price">₱{addPrice.toLocaleString()}</span>
+                    <span className="cro2-addon-reg">Regular <s>₱{regular.toLocaleString()}</s></span>
+                  </div>
+                  {regular > addPrice && <span className="cro2-addon-save">Save ₱{(regular - addPrice).toLocaleString()}</span>}
+                  <ul className="cro2-addon-perks">
+                    <li><Truck aria-hidden /> No extra shipping</li>
+                    <li><Wallet aria-hidden /> One COD</li>
+                  </ul>
+                </div>
               </div>
               {newBooks.length > 0 && (
                 <div className="cro2-addon-books">
@@ -1962,7 +1971,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 </div>
               )}
               <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(next, "couple")}>
-                Yes, add another set · +₱{addPrice.toLocaleString()}
+                Yes, add another set · ₱{addPrice.toLocaleString()} <ArrowRight aria-hidden />
               </button>
               <button type="button" className="cro2-addon-no" onClick={() => checkoutWith(bundle)}>
                 No thanks, continue with my order
@@ -1985,25 +1994,36 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="cro2-addon-close" aria-label="Close" onClick={() => setUpsellOpen(false)}>×</button>
               <p className="cro2-addon-eyebrow">Wait, before you check out</p>
-              <h3 id="cro2-addon-title" className="cro2-addon-title">{other === "her" ? "Want her to feel it too?" : "Want him to feel it too?"}</h3>
-              <div className="cro2-addon-offer">
-                <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={84} height={84} />
-                <p>
-                  Add <strong>{upsellSets > 1 ? `${upsellSets} ` : ""}{otherName}</strong> ({upsellSets} {upsellSets > 1 ? "bottles" : "bottle"}, {days(sets.supply)}) to the same parcel for just <strong>₱{addPrice.toLocaleString()}</strong>. Regular <s>₱{otherRegular.toLocaleString()}</s>. No extra shipping, one COD.
-                </p>
+              <h3 id="cro2-addon-title" className="cro2-addon-title">Want {other === "her" ? "her" : "him"} to <em>feel it too?</em></h3>
+              <div className="cro2-addon-card">
+                <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={140} height={140} />
+                <div className="cro2-addon-card-body">
+                  <p className="cro2-addon-card-text">Add <strong>{upsellSets > 1 ? `${upsellSets} ` : ""}{otherName}</strong> ({upsellSets} {upsellSets > 1 ? "bottles" : "bottle"}, {days(sets.supply)}) to the same parcel for just</p>
+                  <div className="cro2-addon-prices">
+                    <span className="cro2-addon-price">₱{addPrice.toLocaleString()}</span>
+                    <span className="cro2-addon-reg">Regular <s>₱{otherRegular.toLocaleString()}</s></span>
+                  </div>
+                  {otherRegular > addPrice && <span className="cro2-addon-save">Save ₱{(otherRegular - addPrice).toLocaleString()}</span>}
+                  <ul className="cro2-addon-perks">
+                    <li><Truck aria-hidden /> No extra shipping</li>
+                    <li><Wallet aria-hidden /> One COD</li>
+                  </ul>
+                </div>
               </div>
               <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(sets, "couple")}>
-                Yes, add {upsellSets > 1 ? `${upsellSets} ` : ""}{otherName} · +₱{addPrice.toLocaleString()}
+                Yes, add {upsellSets > 1 ? `${upsellSets} ` : ""}{otherName} · ₱{addPrice.toLocaleString()} <ArrowRight aria-hidden />
               </button>
               {best.id !== sets.id && (
                 <>
                   <p className="cro2-addon-or">or, for the best bonding</p>
                   <button type="button" className="cro2-addon-best" onClick={() => checkoutWith(best, "couple")}>
-                    <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={52} height={52} />
-                    <span>
-                      <strong>Make it a Couple Set: {best.id} Him + {best.id} Her</strong>
-                      <span>₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books</span>
+                    <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={120} height={120} />
+                    <span className="cro2-addon-best-body">
+                      <span className="cro2-addon-best-kicker">Make it a Couple Set:</span>
+                      <strong>{best.id} Him + {best.id} Her</strong>
+                      <span className="cro2-addon-best-meta">₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books</span>
                     </span>
+                    <ArrowRight className="cro2-addon-best-arrow" aria-hidden />
                   </button>
                 </>
               )}

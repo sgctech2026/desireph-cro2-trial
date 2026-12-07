@@ -14080,3 +14080,81 @@
 .cro2-addon-books-covers img + img { margin-left: -10px; }
 .cro2-addon-books p { margin: 0; font-size: 13px; line-height: 1.45; color: #3a332f; }
 .cro2-addon-books strong { color: #c8102e; font-weight: 800; }
+
+/* cro2 add-on pop-up v2 (mockup: red title accent, pink offer card, red price pill) */
+.cro2-page .cro2-addon-panel, .cro2-addon .cro2-addon-panel { max-width: 640px; padding: 30px 30px 24px; border-radius: 28px; }
+.cro2-addon .cro2-addon-close { width: 40px; height: 40px; border-radius: 50%; background: #f1ecea; font-size: 24px; line-height: 40px; }
+.cro2-addon .cro2-addon-eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 8px; font-size: 13px; letter-spacing: 0.22em; }
+.cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { content: ""; width: 42px; height: 2px; background: #c8102e; border-radius: 2px; }
+.cro2-addon .cro2-addon-title { margin: 0 0 18px; padding: 0 28px; text-align: center; font-size: 2.1rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+.cro2-addon .cro2-addon-title em { font-style: normal; color: #c8102e; }
+.cro2-addon-card { display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 22px; background: #fdf0f0; }
+.cro2-addon-card > img { flex: 0 0 140px; width: 140px; height: 140px; object-fit: contain; padding-right: 18px; border-right: 1px solid rgba(26, 18, 16, 0.15); box-sizing: content-box; }
+.cro2-addon-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cro2-addon-card-text { margin: 0; font-size: 16px; line-height: 1.4; color: #2a221f; }
+.cro2-addon-card-text strong { font-weight: 800; color: #1a1210; }
+.cro2-addon-prices { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.cro2-addon-price { padding: 6px 22px; border-radius: 999px; background: linear-gradient(180deg, #e0203a, #b00d26); color: #fff; font-size: 2rem; font-weight: 900; line-height: 1.15; box-shadow: 0 8px 18px rgba(200, 16, 46, 0.3); }
+.cro2-addon-reg { padding: 6px 14px; border-radius: 999px; background: #fff; font-size: 14px; color: #5a514b; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+.cro2-addon-reg s { color: #c8102e; }
+.cro2-addon-save { padding: 3px 16px; border: 1.5px solid #c8102e; border-radius: 999px; background: #fff; color: #c8102e; font-size: 14px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+.cro2-addon-perks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 2px 0 0; padding: 0; list-style: none; }
+.cro2-addon-perks li { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: #2a221f; }
+.cro2-addon-perks li + li { padding-left: 16px; border-left: 1px solid rgba(26, 18, 16, 0.2); }
+.cro2-addon-perks svg { width: 20px; height: 20px; color: #2a221f; }
+.cro2-addon .cro2-addon-books { margin-top: 12px; }
+.cro2-addon .cro2-addon-yes { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; padding: 18px 16px; border-radius: 999px; background: linear-gradient(180deg, #e0203a, #b00d26); box-shadow: 0 12px 24px rgba(200, 16, 46, 0.32); font-size: 1.15rem; font-weight: 900; letter-spacing: 0.02em; }
+.cro2-addon .cro2-addon-yes:hover { box-shadow: 0 14px 28px rgba(200, 16, 46, 0.42); }
+.cro2-addon .cro2-addon-yes svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.cro2-addon .cro2-addon-or { display: flex; align-items: center; gap: 14px; margin: 14px 0 12px; font-size: 14px; font-style: italic; color: #5a514b; }
+.cro2-addon .cro2-addon-or::before, .cro2-addon .cro2-addon-or::after { content: ""; flex: 1; height: 1px; background: rgba(26, 18, 16, 0.25); }
+.cro2-addon .cro2-addon-best { display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 18px; border: 1.5px dashed #c8102e; border-radius: 18px; background: #fff8f8; text-align: left; cursor: pointer; }
+.cro2-addon .cro2-addon-best > img { flex: 0 0 120px; width: 120px; height: 90px; object-fit: contain; padding-right: 14px; border-right: 1px solid rgba(26, 18, 16, 0.15); box-sizing: content-box; border-radius: 0; }
+.cro2-addon-best-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cro2-addon-best-kicker { font-size: 17px; font-weight: 800; color: #1a1210; }
+.cro2-addon .cro2-addon-best-body strong { font-size: 1.6rem; font-weight: 900; line-height: 1.1; color: #c8102e; }
+.cro2-addon-best-meta { font-size: 13px; color: #3a332f; }
+.cro2-addon .cro2-addon-best-arrow { flex: 0 0 auto; width: 28px; height: 28px; color: #c8102e; }
+.cro2-addon .cro2-addon-no { margin-top: 14px; font-size: 15px; font-weight: 600; color: #2a221f; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 480px) {
+  .cro2-addon .cro2-addon-panel { padding: 22px 16px 18px; border-radius: 22px 22px 0 0; }
+  .cro2-addon .cro2-addon-eyebrow { font-size: 11px; gap: 10px; letter-spacing: 0.16em; }
+  .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { width: 22px; }
+  .cro2-addon .cro2-addon-title { font-size: 1.6rem; padding: 0 30px; margin-bottom: 14px; }
+  .cro2-addon-card { gap: 12px; padding: 14px 12px; border-radius: 18px; }
+  .cro2-addon-card > img { flex-basis: 84px; width: 84px; height: 84px; padding-right: 10px; }
+  .cro2-addon-card-body { gap: 8px; }
+  .cro2-addon-card-text { font-size: 13.5px; }
+  .cro2-addon-price { padding: 4px 16px; font-size: 1.5rem; }
+  .cro2-addon-reg { padding: 4px 10px; font-size: 12.5px; }
+  .cro2-addon-save { font-size: 12px; padding: 2px 12px; }
+  .cro2-addon-perks { gap: 4px 10px; }
+  .cro2-addon-perks li { font-size: 12px; gap: 5px; }
+  .cro2-addon-perks li + li { padding-left: 10px; }
+  .cro2-addon-perks svg { width: 16px; height: 16px; }
+  .cro2-addon .cro2-addon-yes { font-size: 0.95rem; padding: 16px 12px; gap: 8px; }
+  .cro2-addon .cro2-addon-yes svg { width: 18px; height: 18px; }
+  .cro2-addon .cro2-addon-or { font-size: 13px; margin: 12px 0 10px; }
+  .cro2-addon .cro2-addon-best { gap: 10px; padding: 12px; }
+  .cro2-addon .cro2-addon-best > img { flex-basis: 76px; width: 76px; height: 64px; padding-right: 10px; }
+  .cro2-addon-best-kicker { font-size: 14px; }
+  .cro2-addon .cro2-addon-best-body strong { font-size: 1.25rem; }
+  .cro2-addon-best-meta { font-size: 11.5px; }
+  .cro2-addon .cro2-addon-best-arrow { width: 22px; height: 22px; }
+  .cro2-addon .cro2-addon-no { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .cro2-addon .cro2-addon-eyebrow { padding: 0 40px; font-size: 10.5px; letter-spacing: 0.14em; }
+  .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { width: 16px; flex: 0 0 auto; }
+  .cro2-addon .cro2-addon-title { font-size: 1.45rem; padding: 0 8px; }
+  .cro2-addon-card > img { flex-basis: 66px; width: 66px; height: 80px; }
+  .cro2-addon-prices { gap: 6px; }
+  .cro2-addon-price { padding: 3px 12px; font-size: 1.3rem; }
+  .cro2-addon-reg { padding: 3px 8px; font-size: 11.5px; }
+  .cro2-addon-perks { gap: 4px 12px; }
+  .cro2-addon-perks li + li { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 480px) {
+  .cro2-addon .cro2-addon-eyebrow { padding: 0 34px; gap: 8px; letter-spacing: 0.1em; white-space: nowrap; }
+  .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { width: 14px; }
+}
