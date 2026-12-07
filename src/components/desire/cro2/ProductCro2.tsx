@@ -2185,6 +2185,21 @@ function PickYourStruggleSection({
 }) {
   const [active, setActive] = useState(0);
   const tilesRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  // Slideshow: the choices advance on their own until the visitor picks one.
+  // It runs only while the section is on screen and pauses on hover; reduced motion turns it off.
+  const [auto, setAuto] = useState(true);
+  const [hovering, setHovering] = useState(false);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setAuto(false); return; }
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const advance = () => setActive((a) => (a + 1) % PAIN_PICKS.length);
   const pick = PAIN_PICKS[active];
   const benefits = PICK_BENEFITS[pick.root] ?? PICK_BENEFITS.spark;
 
@@ -2197,7 +2212,7 @@ function PickYourStruggleSection({
   }, [active]);
 
   return (
-    <section className="pdp-silent cro2-silent cro2-pick" style={{ position: "relative", isolation: "isolate" }}>
+    <section ref={sectionRef} className="pdp-silent cro2-silent cro2-pick" style={{ position: "relative", isolation: "isolate" }}>
       <FloatingFlakes seed={141} count={16} edges behind />
       <div className="cro2-eyebrow"><span className="dot" aria-hidden />You're not alone</div>
       <h2 className="pdp-silent-title cro2-h2">
@@ -2206,7 +2221,8 @@ function PickYourStruggleSection({
       <p className="cro2-pick-sub">Choose what you're feeling. We'll show you how Desire helps.</p>
 
       <div className="cro2-pick-layout">
-        <div ref={tilesRef} className="cro2-pick-tiles" role="tablist" aria-label="Pick what you are going through">
+        <div ref={tilesRef} className="cro2-pick-tiles" role="tablist" aria-label="Pick what you are going through"
+          onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}>
           {PAIN_PICKS.map((p, i) => {
             const PIcon = p.icon;
             const on = i === active;
@@ -2219,11 +2235,20 @@ function PickYourStruggleSection({
                 aria-selected={on}
                 aria-controls="cro2-pick-card"
                 className={`cro2-pick-tile${on ? " is-active" : ""}`}
-                onClick={() => setActive(i)}
+                onClick={() => { setActive(i); setAuto(false); }}
               >
                 <span className="cro2-pick-tile-icon"><PIcon size={20} aria-hidden /></span>
                 <span className="cro2-pick-tile-label">{p.label}</span>
                 {on && <span className="cro2-pick-tile-check" aria-hidden><Check size={12} strokeWidth={3.5} /></span>}
+                {on && auto && (
+                  <span
+                    key={p.key}
+                    className="cro2-pick-tile-progress"
+                    aria-hidden
+                    style={{ animationPlayState: inView && !hovering ? "running" : "paused" }}
+                    onAnimationEnd={advance}
+                  />
+                )}
               </button>
             );
           })}

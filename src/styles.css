@@ -13692,3 +13692,13 @@
   .cro2-page .cro2-pick-trust { justify-content: center; }
   .cro2-page .cro2-pick-trust span:first-child { padding-left: 7px; }
 }
+
+/* cro2 struggle picker: slideshow progress bar on the active choice */
+.cro2-page .cro2-pick-tile { position: relative; }
+.cro2-page .cro2-pick-tile-progress {
+  position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px;
+  border-radius: 3px; pointer-events: none;
+  background: linear-gradient(#fff, #fff) left center / 0% 100% no-repeat, rgba(255, 255, 255, 0.3);
+  animation: cro2PickProgress 4.5s linear forwards;
+}
+@keyframes cro2PickProgress { to { background-size: 100% 100%, auto; } }
