@@ -1450,17 +1450,21 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           <p className="cro2-swipe-hint" aria-hidden>Swipe to see more →</p>
         </section>
 
-        {/* Video Testimonials, on the dark background with Christmas lights */}
+        {/* Video Testimonials, on the dark background */}
         <div className="pain-curved-divider cro2-vtestim-divider" aria-hidden="true" style={{ overflow: "visible" }}>
-          <ChristmasLights curved sag={28} />
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
             <path d="M0,0 L0,40 Q720,120 1440,40 L1440,0 L1440,80 L0,80 Z" fill="#000000" />
           </svg>
         </div>
         <section className="pdp-vtestim cro2-vtestim-dark" style={{ position: "relative", isolation: "isolate" }}>
           <FloatingFlakes seed={127} count={14} edges behind />
-          <div className="cro2-eyebrow cro2-eyebrow--dark"><span className="dot" aria-hidden />Watch their stories</div>
-          <h2 className="pdp-vtestim-title cro2-h2">They said it better <em>than we ever could.</em></h2>
+          <div className="cro2-vtestim-layout">
+          <div className="cro2-vtestim-intro">
+            <div className="cro2-eyebrow cro2-eyebrow--dark"><span className="dot" aria-hidden />Watch their stories</div>
+            <h2 className="pdp-vtestim-title cro2-h2">They said it better <em>than we ever could.</em></h2>
+            <p className="cro2-vtestim-sub">Real Desire customers sharing their experience in their own words.</p>
+            <p className="cro2-vtestim-tip">Tap a video to turn on the sound.</p>
+          </div>
           <div className="pdp-vtestim-grid">
             {[
               {
@@ -1508,10 +1512,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     style={{ cursor: "pointer" }}
                   />
                   <span className="pdp-vtestim-logo">D∃</span>
+                  <p className="pdp-vtestim-name">{v.name}</p>
                 </div>
-                <p className="pdp-vtestim-name">{v.name}</p>
               </div>
             ))}
+          </div>
           </div>
           <p className="cro2-swipe-hint" aria-hidden>Swipe to see more →</p>
           <div className="pain-dark-curve" aria-hidden="true" />
