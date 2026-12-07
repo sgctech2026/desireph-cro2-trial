@@ -9,72 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProductsRouteImport } from './routes/products'
-import { Route as OurStoryRouteImport } from './routes/our-story'
-import { Route as OurScienceRouteImport } from './routes/our-science'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as Cro2RouteImport } from './routes/cro2'
-import { Route as CompleteRouteImport } from './routes/complete'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProductsIndexRouteImport } from './routes/products.index'
-import { Route as ProductsDswRouteImport } from './routes/products.dsw'
-import { Route as ProductsDesireForMenRouteImport } from './routes/products.desire-for-men'
-import { Route as ProductsDesireForCouple2bottles159800RouteImport } from './routes/products.desire-for-couple-2bottles-1-598-00'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CompleteRouteImport } from './routes/complete'
+import { Route as Cro2RouteImport } from './routes/cro2'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as OurScienceRouteImport } from './routes/our-science'
+import { Route as OurStoryRouteImport } from './routes/our-story'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ApiDownloadRouteImport } from './routes/api/download'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsDesireForCouple2bottles159800RouteImport } from './routes/products.desire-for-couple-2bottles-1-598-00'
+import { Route as ProductsDesireForMenRouteImport } from './routes/products.desire-for-men'
+import { Route as ProductsDswRouteImport } from './routes/products.dsw'
 
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OurStoryRoute = OurStoryRouteImport.update({
-  id: '/our-story',
-  path: '/our-story',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OurScienceRoute = OurScienceRouteImport.update({
-  id: '/our-science',
-  path: '/our-science',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Cro2Route = Cro2RouteImport.update({
-  id: '/cro2',
-  path: '/cro2',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompleteRoute = CompleteRouteImport.update({
-  id: '/complete',
-  path: '/complete',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -82,24 +37,64 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompleteRoute = CompleteRouteImport.update({
+  id: '/complete',
+  path: '/complete',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cro2Route = Cro2RouteImport.update({
+  id: '/cro2',
+  path: '/cro2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurScienceRoute = OurScienceRouteImport.update({
+  id: '/our-science',
+  path: '/our-science',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurStoryRoute = OurStoryRouteImport.update({
+  id: '/our-story',
+  path: '/our-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDownloadRoute = ApiDownloadRouteImport.update({
+  id: '/api/download',
+  path: '/api/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => ProductsRoute,
-} as any)
-const ProductsDswRoute = ProductsDswRouteImport.update({
-  id: '/dsw',
-  path: '/dsw',
-  getParentRoute: () => ProductsRoute,
-} as any)
-const ProductsDesireForMenRoute = ProductsDesireForMenRouteImport.update({
-  id: '/desire-for-men',
-  path: '/desire-for-men',
   getParentRoute: () => ProductsRoute,
 } as any)
 const ProductsDesireForCouple2bottles159800Route =
@@ -108,10 +103,15 @@ const ProductsDesireForCouple2bottles159800Route =
     path: '/desire-for-couple-2bottles-1-598-00',
     getParentRoute: () => ProductsRoute,
   } as any)
-const ApiDownloadRoute = ApiDownloadRouteImport.update({
-  id: '/api/download',
-  path: '/api/download',
-  getParentRoute: () => rootRouteImport,
+const ProductsDesireForMenRoute = ProductsDesireForMenRouteImport.update({
+  id: '/desire-for-men',
+  path: '/desire-for-men',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const ProductsDswRoute = ProductsDswRouteImport.update({
+  id: '/dsw',
+  path: '/dsw',
+  getParentRoute: () => ProductsRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -248,74 +248,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/our-story': {
-      id: '/our-story'
-      path: '/our-story'
-      fullPath: '/our-story'
-      preLoaderRoute: typeof OurStoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/our-science': {
-      id: '/our-science'
-      path: '/our-science'
-      fullPath: '/our-science'
-      preLoaderRoute: typeof OurScienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cro2': {
-      id: '/cro2'
-      path: '/cro2'
-      fullPath: '/cro2'
-      preLoaderRoute: typeof Cro2RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/complete': {
-      id: '/complete'
-      path: '/complete'
-      fullPath: '/complete'
-      preLoaderRoute: typeof CompleteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -325,11 +262,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/complete': {
+      id: '/complete'
+      path: '/complete'
+      fullPath: '/complete'
+      preLoaderRoute: typeof CompleteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cro2': {
+      id: '/cro2'
+      path: '/cro2'
+      fullPath: '/cro2'
+      preLoaderRoute: typeof Cro2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-science': {
+      id: '/our-science'
+      path: '/our-science'
+      fullPath: '/our-science'
+      preLoaderRoute: typeof OurScienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-story': {
+      id: '/our-story'
+      path: '/our-story'
+      fullPath: '/our-story'
+      preLoaderRoute: typeof OurStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/download': {
+      id: '/api/download'
+      path: '/api/download'
+      fullPath: '/api/download'
+      preLoaderRoute: typeof ApiDownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/': {
@@ -339,11 +346,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIndexRouteImport
       parentRoute: typeof ProductsRoute
     }
-    '/products/dsw': {
-      id: '/products/dsw'
-      path: '/dsw'
-      fullPath: '/products/dsw'
-      preLoaderRoute: typeof ProductsDswRouteImport
+    '/products/desire-for-couple-2bottles-1-598-00': {
+      id: '/products/desire-for-couple-2bottles-1-598-00'
+      path: '/desire-for-couple-2bottles-1-598-00'
+      fullPath: '/products/desire-for-couple-2bottles-1-598-00'
+      preLoaderRoute: typeof ProductsDesireForCouple2bottles159800RouteImport
       parentRoute: typeof ProductsRoute
     }
     '/products/desire-for-men': {
@@ -353,19 +360,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsDesireForMenRouteImport
       parentRoute: typeof ProductsRoute
     }
-    '/products/desire-for-couple-2bottles-1-598-00': {
-      id: '/products/desire-for-couple-2bottles-1-598-00'
-      path: '/desire-for-couple-2bottles-1-598-00'
-      fullPath: '/products/desire-for-couple-2bottles-1-598-00'
-      preLoaderRoute: typeof ProductsDesireForCouple2bottles159800RouteImport
+    '/products/dsw': {
+      id: '/products/dsw'
+      path: '/dsw'
+      fullPath: '/products/dsw'
+      preLoaderRoute: typeof ProductsDswRouteImport
       parentRoute: typeof ProductsRoute
-    }
-    '/api/download': {
-      id: '/api/download'
-      path: '/api/download'
-      fullPath: '/api/download'
-      preLoaderRoute: typeof ApiDownloadRouteImport
-      parentRoute: typeof rootRouteImport
     }
   }
 }
