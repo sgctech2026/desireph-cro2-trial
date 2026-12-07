@@ -13311,3 +13311,82 @@
   transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
 .cro2-sci-lab-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* cro2: Our commitment to you */
+.cro2-commit { padding: 3.5rem 1.25rem; background: #fff; font-family: 'Montserrat', sans-serif; }
+.cro2-commit-card {
+  position: relative; overflow: hidden;
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: 280px 1fr; gap: 2.5rem; align-items: center;
+  padding: 2.75rem 3rem; border-radius: 28px;
+  background:
+    radial-gradient(60% 80% at 15% 60%, rgba(225, 25, 47, 0.35), transparent 70%),
+    radial-gradient(50% 60% at 100% 0%, rgba(225, 25, 47, 0.25), transparent 70%),
+    linear-gradient(135deg, #1a0306 0%, #0d0002 55%, #2a050b 100%);
+  border: 1px solid rgba(255, 80, 90, 0.35);
+  box-shadow: 0 20px 60px rgba(120, 0, 15, 0.35), inset 0 0 0 1px rgba(255,255,255,0.03);
+  color: #fff;
+}
+.cro2-commit-shield {
+  display: flex; align-items: center; justify-content: center;
+  width: 220px; height: 220px; margin: 0 auto; border-radius: 50%;
+  color: #ff5a64;
+  background: radial-gradient(circle, rgba(225,25,47,0.45) 0%, rgba(225,25,47,0.12) 55%, transparent 72%);
+  filter: drop-shadow(0 0 24px rgba(255, 60, 75, 0.55));
+}
+.cro2-commit-eyebrow {
+  display: flex; align-items: center; gap: 16px;
+  margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.85);
+}
+.cro2-commit-eyebrow::after { content: ""; width: 200px; max-width: 40%; height: 1px; background: rgba(255,255,255,0.35); }
+.cro2-commit-title {
+  margin: 4px 0 1.5rem; font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 900; font-style: italic;
+  line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; color: #f2f2f2;
+}
+.cro2-commit-title em { color: #ff2b3d; }
+.cro2-commit-list { list-style: none; margin: 0; padding: 0; }
+.cro2-commit-list li { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 0; }
+.cro2-commit-list li + li { border-top: 1px solid rgba(255,255,255,0.15); }
+.cro2-commit-list li > div { padding-left: 1.25rem; border-left: 1px solid rgba(255,255,255,0.3); }
+.cro2-commit-icon {
+  flex: 0 0 auto; width: 64px; height: 64px; border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #b3101f, #5c0610); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.cro2-commit-list h3 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 800; color: #fff; }
+.cro2-commit-list p { margin: 0; font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.85); }
+.cro2-commit-btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-top: 1.25rem; padding: 14px 30px; border-radius: 999px;
+  background: linear-gradient(180deg, #e0192f 0%, #a30b1b 100%);
+  border: 1px solid rgba(255,120,130,0.6);
+  box-shadow: 0 10px 30px rgba(225, 25, 47, 0.45);
+  color: #fff; font-size: 1.1rem; font-weight: 800; text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.cro2-commit-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(225, 25, 47, 0.6); }
+.cro2-commit-msgr { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: #fff; color: #c8102e; }
+.cro2-commit-btn > span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,0.5); }
+@media (max-width: 900px) {
+  .cro2-commit { padding: 2.5rem 14px; }
+  .cro2-commit-card { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.75rem 1.25rem 2rem; border-radius: 22px; }
+  .cro2-commit-shield { width: 130px; height: 130px; }
+  .cro2-commit-shield svg { width: 90px; height: 90px; }
+  .cro2-commit-eyebrow { justify-content: center; font-size: 0.9rem; }
+  .cro2-commit-eyebrow::after { display: none; }
+  .cro2-commit-title { text-align: center; margin-bottom: 0.75rem; }
+  .cro2-commit-list li { gap: 0.85rem; align-items: flex-start; }
+  .cro2-commit-list li > div { padding-left: 0; border-left: 0; }
+  .cro2-commit-icon { width: 46px; height: 46px; border-radius: 12px; }
+  .cro2-commit-icon svg { width: 22px; height: 22px; }
+  .cro2-commit-list h3 { font-size: 1.05rem; }
+  .cro2-commit-list p { font-size: 0.9rem; }
+  .cro2-commit-btn { display: flex; justify-content: center; font-size: 0.95rem; padding: 13px 16px; gap: 10px; }
+  .cro2-commit-btn > span { padding-left: 10px; }
+}
+@media (max-width: 900px) {
+  .cro2-commit-btn { white-space: nowrap; font-size: 0.9rem; padding: 12px 14px; gap: 8px; }
+  .cro2-commit-btn > span { padding-left: 8px; }
+  .cro2-commit-msgr { width: 26px; height: 26px; padding: 4px; }
+}
