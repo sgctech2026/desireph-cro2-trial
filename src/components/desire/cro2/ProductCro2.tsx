@@ -978,26 +978,18 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             {/* Info */}
             <div className="pdp-info cro2-info" id="buy">
               <div className="pdp-header">
-                <div className="pdp-rating tp-rating cro2-rating" aria-label="Rated 4.8 out of 5 stars">
-                  <span className="tp-label" style={{ background: "transparent", color: "#000" }}>Great</span>
-                  <span className="tp-stars" aria-hidden="true">
-                    {[0, 1, 2, 3].map((i) => (
-                      <span key={i} className="tp-star tp-star-full">
-                        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                          <polygon fill="#fff" points="12,3.5 14.6,9.4 21,10.1 16.2,14.4 17.6,20.6 12,17.4 6.4,20.6 7.8,14.4 3,10.1 9.4,9.4" />
-                        </svg>
+                <div className="cro2-rating-gold" aria-label="Rated 4.8 out of 5 stars">
+                  <span className="cro2-gold-stars" aria-hidden="true">
+                    {[1, 1, 1, 1, 0.8].map((fill, i) => (
+                      <span key={i} className="cro2-gold-star">
+                        <svg viewBox="0 0 24 24" className="is-empty"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+                        <span className="cro2-gold-star-fill" style={{ width: `${fill * 100}%` }}>
+                          <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+                        </span>
                       </span>
                     ))}
-                    <span className="tp-star tp-star-half">
-                      <span className="tp-star-half-fill" />
-                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                        <polygon fill="#fff" points="12,3.5 14.6,9.4 21,10.1 16.2,14.4 17.6,20.6 12,17.4 6.4,20.6 7.8,14.4 3,10.1 9.4,9.4" />
-                      </svg>
-                    </span>
                   </span>
-                  <a href="#reviews" className="pdp-review-count">
-                    <strong>4.8</strong> · 16,225 verified reviews
-                  </a>
+                  <a href="#reviews" className="cro2-rating-link">4.8 · 16,225 verified reviews</a>
                 </div>
                 <p className="cro2-hero-product">
                   Desire for {variant === "her" ? "Women" : variant === "couple" ? "Couples" : "Men"}

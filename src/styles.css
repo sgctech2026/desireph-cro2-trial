@@ -13018,3 +13018,18 @@
   .cro2-page .cro2-eta p, .cro2-page .cro2-cod-note { font-size: 13px; }
 }
 .cro2-page .cro2-eta strong { white-space: nowrap; }
+
+/* /cro2 top rating: gold stars (last one 80% for 4.8) + underlined count */
+.cro2-rating-gold { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.cro2-gold-stars { display: inline-flex; gap: 3px; }
+.cro2-gold-star { position: relative; display: inline-block; width: 19px; height: 19px; }
+.cro2-gold-star svg { display: block; width: 19px; height: 19px; }
+.cro2-gold-star svg path { fill: #f2a516; }
+.cro2-gold-star svg.is-empty path { fill: #e8dcc8; }
+.cro2-gold-star-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.cro2-rating-link { font-size: 14.5px; font-weight: 500; color: #3a3330; text-decoration: underline; text-underline-offset: 3px; }
+.cro2-rating-link:hover { color: var(--red); }
+@media (max-width: 480px) {
+  .cro2-gold-star, .cro2-gold-star svg { width: 17px; height: 17px; }
+  .cro2-rating-link { font-size: 13.5px; }
+}
