@@ -13846,3 +13846,14 @@
             mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
   }
 }
+
+/* cro2 final CTA on phones: smaller jars, placed right under the heading */
+@media (max-width: 900px) {
+  .cro2-page .cro2-final-copy { display: contents; }
+  .cro2-page .cro2-final-copy > * { order: 2; }
+  .cro2-page .cro2-final-brand { order: 0; }
+  .cro2-page .cro2-final-title { order: 1; }
+  .cro2-page .cro2-final-jars { order: 1; height: 170px; max-width: 250px; margin: 0.75rem auto 1rem; }
+  .cro2-page .cro2-final-jars img { bottom: 6px; }
+  .cro2-page .cro2-final-jars .is-her { bottom: 24px; }
+}
