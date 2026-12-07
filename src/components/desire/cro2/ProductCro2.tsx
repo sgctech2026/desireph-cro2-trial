@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, CalendarDays, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, CalendarDays, Star, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -1346,6 +1346,28 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           </div>
         </section>
 
+
+        {/* Trust strip between the hero and the stories (client copy) */}
+        <section className="cro2-proof-strip" aria-label="Why customers trust Desire">
+          <ul>
+            <li>
+              <Star size={24} fill="currentColor" strokeWidth={0} aria-hidden />
+              <div><strong>16,225 reviews</strong><span>4.8 average rating</span></div>
+            </li>
+            <li>
+              <FlaskConical size={24} aria-hidden />
+              <div><strong>3 independent labs</strong><span>Eurofins · Vitaquest · Light Labs</span></div>
+            </li>
+            <li>
+              <ShieldCheck size={24} aria-hidden />
+              <div><strong>FDA-licensed importer</strong><span>LTO <em className="cro2-proof-nowrap">CFRR-RIVA-FI-1669496</em></span></div>
+            </li>
+            <li>
+              <Zap size={24} aria-hidden />
+              <div><strong>Feel it in 2 weeks</strong><span>with daily use</span></div>
+            </li>
+          </ul>
+        </section>
 
         {/* ── 1. Proof first: real stories, then real couples on video ── */}
         <section className="real-stories-section" style={{ position: "relative", isolation: "isolate" }}>
