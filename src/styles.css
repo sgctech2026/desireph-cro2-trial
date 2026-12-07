@@ -13911,3 +13911,9 @@
 @media (max-width: 768px) {
   .cro2-page .cro2-stories-carousel:not(.cro2-reviews-carousel) .cro2-stories-arrow { top: calc(50% - 10px); }
 }
+
+/* cro2 video testimonials on phones: gentler top and bottom curves */
+@media (max-width: 768px) {
+  .cro2-page .cro2-vtestim-divider { height: 30px; }
+  .cro2-page .cro2-vtestim-dark .pain-dark-curve { height: 30px; }
+}
