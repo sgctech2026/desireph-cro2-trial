@@ -13575,3 +13575,8 @@
 .cro2-final { background: #fff; }
 .cro2-footer-certs { padding: 1.5rem 0 0.5rem; }
 .cro2-footer-certs { padding: 1.5rem 0 1.75rem; }
+
+/* cro2: brand values, less space above the heading now that the lights and bridge pill are gone */
+.cro2-page .brand-values-section .brand-values-content { padding-top: 110px !important; }
+.cro2-page .brand-values-section .bv-header { margin-top: 0 !important; }
+@media (max-width: 768px) { .cro2-page .brand-values-section .brand-values-content { padding-top: 72px !important; } }
