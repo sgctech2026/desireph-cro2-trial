@@ -13427,3 +13427,6 @@
 .cro2-page .cro2-commit-eyebrow::after,
 .cro2-footer .cro2-footer-heading::after { display: none !important; }
 .cro2-page hr.cro2-pick-divider { display: none; }
+
+/* cro2: no slanted (italic) text anywhere on the page */
+.cro2-page, .cro2-page *, .cro2-footer, .cro2-footer * { font-style: normal !important; }

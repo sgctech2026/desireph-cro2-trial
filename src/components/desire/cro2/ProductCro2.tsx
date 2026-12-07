@@ -1697,27 +1697,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             <div className="comparison-table" role="table" aria-label="Desire vs traditional pill enhancers comparison">
               <div className="comparison-thead" role="row">
                 <div className="comp-th desire" role="columnheader" style={{ position: "relative", overflow: "visible" }}>
-                  <img
-                    className="comp-desire-img"
-                    src="https://desirephilippines.b-cdn.net/Shop%20Page/6th%20-%20Why%20Choose%20Desire/313131%20(1).webp"
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                  />
                   <div className="comp-th-eyebrow">Recommended</div>
                   <div className="comp-th-name">Desire <em>for Couples</em></div>
                   <div className="comp-th-tag">Daily Wellness</div>
                 </div>
                 <div className="comp-th others" role="columnheader" style={{ position: "relative", overflow: "visible" }}>
-                  <img
-                    className="comp-others-img"
-                    src="https://desirephilippines.b-cdn.net/Shop%20Page/6th%20-%20Why%20Choose%20Desire/Other%20Brands.webp"
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                  />
                   <div className="comp-th-eyebrow">Traditional</div>
                   <div className="comp-th-name">Leading Pill Enhancer</div>
                   <div className="comp-th-tag">Quick Fix</div>
