@@ -2129,7 +2129,7 @@ const PAIN_PICKS: { key: string; label: string; icon: LucideIcon; root: Struggle
   },
   {
     key: "confidence",
-    label: "Lack of bedroom confidence",
+    label: "Bedroom confidence",
     icon: Flame,
     root: "spark",
     problem: "Doubt shows up before you do, so intimacy starts to feel like a test instead of a connection.",
