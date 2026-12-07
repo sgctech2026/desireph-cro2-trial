@@ -1065,8 +1065,8 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
 
   // Phones: the story cards show one at a time, with arrows at the sides (wraps around at the ends).
   const storiesRef = useRef<HTMLDivElement>(null);
-  const stepStories = (dir: 1 | -1) => {
-    const el = storiesRef.current;
+  const reviewsRef = useRef<HTMLDivElement>(null);
+  const stepStories = (dir: 1 | -1, el: HTMLDivElement | null = storiesRef.current) => {
     if (!el || el.children.length < 2) return;
     const step = (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
     const max = el.scrollWidth - el.clientWidth;
@@ -1656,7 +1656,14 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             <h2 className="cro2-h2">Loved by <em>16,225 customers</em></h2>
             <p className="cro2-section-sub">Husbands, wives and couples who take Desire every day, in their own words.</p>
           </div>
-          <div className="reviews-grid" aria-label="Customer reviews">
+          <div className="cro2-stories-carousel cro2-reviews-carousel">
+          <button type="button" className="cro2-stories-arrow is-prev" aria-label="Previous review" onClick={() => stepStories(-1, reviewsRef.current)}>
+            <ChevronLeft size={22} strokeWidth={2.5} aria-hidden />
+          </button>
+          <button type="button" className="cro2-stories-arrow is-next" aria-label="Next review" onClick={() => stepStories(1, reviewsRef.current)}>
+            <ChevronRight size={22} strokeWidth={2.5} aria-hidden />
+          </button>
+          <div className="reviews-grid" aria-label="Customer reviews" ref={reviewsRef}>
             {REVIEWS.map((r, i) => (
               <article key={i} className="review-card" data-review-index={i}>
                 <div className="review-top">
@@ -1672,6 +1679,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 <p className="review-author">{r.author}</p>
               </article>
             ))}
+          </div>
           </div>
         </section>
         {/* ── 2. Problem: they pick what they feel, we answer it ── */}
