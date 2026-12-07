@@ -13730,3 +13730,24 @@
 @media (max-width: 768px) {
   .cro2-page .cro2-promise-inner { padding: 2.25rem 1.1rem 2rem; border-radius: 22px; }
 }
+
+/* cro2 gallery: phones get swipeable slides with dots instead of the big image + thumbnails */
+.cro2-page .cro2-slides-wrap { display: none; }
+@media (max-width: 768px) {
+  .cro2-page .cro2-gallery .pdp-gallery-main { display: none; }
+  .cro2-page .cro2-slides-wrap { display: block; }
+  .cro2-page .cro2-slides {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-radius: 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .cro2-page .cro2-slides::-webkit-scrollbar { display: none; }
+  .cro2-page .cro2-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 1 / 1; }
+  .cro2-page .cro2-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cro2-page .cro2-slides-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+  .cro2-page .cro2-slides-dot {
+    width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px;
+    background: rgba(163, 11, 27, 0.22); cursor: pointer; transition: width .25s ease, background .25s ease;
+  }
+  .cro2-page .cro2-slides-dot.is-on { width: 22px; background: #c8102e; }
+}

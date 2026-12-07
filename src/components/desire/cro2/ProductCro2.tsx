@@ -1032,6 +1032,27 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
     navigate({ to: "/cart", search: { from: "cro2" } });
   };
 
+  // Phones: the gallery is a swipeable row of slides (scroll-snap) with dots instead of thumbnails.
+  const slidesRef = useRef<HTMLDivElement>(null);
+  const slideIdx = () => {
+    const el = slidesRef.current;
+    return el && el.clientWidth ? Math.round(el.scrollLeft / el.clientWidth) : 0;
+  };
+  const onSlidesScroll = () => {
+    const i = slideIdx();
+    if (i !== currentImg && i >= 0 && i < PRODUCT_IMAGES.length) setCurrentImg(i);
+  };
+  const goToSlide = (i: number) => {
+    const el = slidesRef.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    setCurrentImg(i);
+  };
+  // Keep the slides in step when the image changes from elsewhere (e.g. switching Him / Her / Couple).
+  useEffect(() => {
+    const el = slidesRef.current;
+    if (el && el.offsetParent && slideIdx() !== currentImg) el.scrollTo({ left: currentImg * el.clientWidth });
+  }, [currentImg, PRODUCT_IMAGES]);
+
   const prev = () => setCurrentImg((p) => (p - 1 + PRODUCT_IMAGES.length) % PRODUCT_IMAGES.length);
   const next = () => setCurrentImg((p) => (p + 1) % PRODUCT_IMAGES.length);
 
@@ -1108,6 +1129,34 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     />
                   </div>
                   </div>
+              </div>
+              <div className="cro2-slides-wrap">
+                <div className="cro2-slides" ref={slidesRef} onScroll={onSlidesScroll} aria-label="Product images">
+                  {PRODUCT_IMAGES.map((img, idx) => (
+                    <div key={img.src} className="cro2-slide" aria-label={`Image ${idx + 1} of ${PRODUCT_IMAGES.length}`}>
+                      <img
+                        src={img.src}
+                        alt={img.label}
+                        decoding="async"
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        width={600}
+                        height={600}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="cro2-slides-dots">
+                  {PRODUCT_IMAGES.map((img, idx) => (
+                    <button
+                      key={img.src}
+                      type="button"
+                      className={`cro2-slides-dot${idx === currentImg ? " is-on" : ""}`}
+                      aria-label={`Show image ${idx + 1}`}
+                      aria-current={idx === currentImg}
+                      onClick={() => goToSlide(idx)}
+                    />
+                  ))}
+                </div>
               </div>
               {/* Hidden preloader: keeps every variant's images warm in the browser cache */}
               <div aria-hidden className="pdp-preloader">
