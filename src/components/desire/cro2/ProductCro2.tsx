@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -1053,6 +1053,19 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
     if (el && el.offsetParent && slideIdx() !== currentImg) el.scrollTo({ left: currentImg * el.clientWidth });
   }, [currentImg, PRODUCT_IMAGES]);
 
+  // Phones: the story cards show one at a time, with arrows at the sides (wraps around at the ends).
+  const storiesRef = useRef<HTMLDivElement>(null);
+  const stepStories = (dir: 1 | -1) => {
+    const el = storiesRef.current;
+    if (!el || el.children.length < 2) return;
+    const step = (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
+    const max = el.scrollWidth - el.clientWidth;
+    let to = el.scrollLeft + dir * step;
+    if (to > max + 4) to = 0;
+    else if (to < -4) to = max;
+    el.scrollTo({ left: to, behavior: "smooth" });
+  };
+
   const prev = () => setCurrentImg((p) => (p - 1 + PRODUCT_IMAGES.length) % PRODUCT_IMAGES.length);
   const next = () => setCurrentImg((p) => (p + 1) % PRODUCT_IMAGES.length);
 
@@ -1473,7 +1486,14 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
               Filipino couples share what changed once Desire became part of their daily routine.
             </p>
           </div>
-          <div className="stories-grid">
+          <div className="cro2-stories-carousel">
+          <button type="button" className="cro2-stories-arrow is-prev" aria-label="Previous story" onClick={() => stepStories(-1)}>
+            <ChevronLeft size={22} strokeWidth={2.5} aria-hidden />
+          </button>
+          <button type="button" className="cro2-stories-arrow is-next" aria-label="Next story" onClick={() => stepStories(1)}>
+            <ChevronRight size={22} strokeWidth={2.5} aria-hidden />
+          </button>
+          <div className="stories-grid" ref={storiesRef}>
             {[
               {
                 img: "https://desirephilippines.b-cdn.net/Shop%20Page/4th%20-%20Real%20Stories%20Section/story-1.webp",
@@ -1535,6 +1555,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 </div>
               </article>
             ))}
+          </div>
           </div>
           <p className="cro2-swipe-hint" aria-hidden>Swipe to see more →</p>
         </section>

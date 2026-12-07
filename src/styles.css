@@ -13765,3 +13765,24 @@
   .cro2-page .cro2-freebies-row .freebie-kind,
   .cro2-page .cro2-freebies-row .freebie-title { display: none; }
 }
+
+/* cro2 real stories on phones: one card at a time, arrows at the sides */
+.cro2-page .cro2-stories-carousel { position: relative; }
+.cro2-page .cro2-stories-arrow { display: none; }
+@media (max-width: 768px) {
+  .cro2-page .real-stories-section .stories-grid {
+    display: flex; margin: 0; padding: 0 0 0.5rem; gap: 16px; max-width: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .cro2-page .real-stories-section .story-card { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .cro2-page .cro2-stories-arrow {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; z-index: 3; top: 150px; transform: translateY(-50%);
+    width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+    background: #fff; color: #c8102e; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+  .cro2-page .cro2-stories-arrow.is-prev { left: -12px; }
+  .cro2-page .cro2-stories-arrow.is-next { right: -12px; }
+  .cro2-page .real-stories-section .cro2-swipe-hint { display: none; }
+}
