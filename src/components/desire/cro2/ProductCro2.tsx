@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, ChevronDown, Play, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
-import { addToCart } from "@/lib/cartStore";
+import { addToCart, setCart } from "@/lib/cartStore";
 import { SlideInX } from "@/components/desire/SlideInX";
 import pain1 from "@/assets/pain-1.webp";
 import pain2 from "@/assets/pain-2.webp";
@@ -1005,26 +1005,43 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
     e?.preventDefault();
     document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  // No upsell modal on /cro2: the bundle nudges above the CTA do that job, so checkout goes straight to the cart.
-  const handleCheckout = () => checkoutWith(bundle);
+  // Order Now: for 1 or 2 bottles of Him or Her, a pop-up first offers the other formula,
+  // which turns the order into the matching Couple Set (1 bottle -> 1 Set, 2 bottles -> 2 Sets).
+  // 3 bottles and Couple orders have no matching set, so they go straight to checkout.
+  // Checkout is direct: the cart is replaced with this one order and we skip the cart page.
+  const [upsellOpen, setUpsellOpen] = useState(false);
+  const upsellSets = variant !== "couple" && bundle.id <= BUNDLES_COUPLE.length ? bundle.id : 0;
+  const handleCheckout = () => {
+    if (upsellSets) setUpsellOpen(true);
+    else checkoutWith(bundle);
+  };
+  useEffect(() => {
+    if (!upsellOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setUpsellOpen(false); };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prevOverflow; window.removeEventListener("keydown", onKey); };
+  }, [upsellOpen]);
 
-  const checkoutWith = (bundle: (typeof BUNDLES)[number]) => {
+  const checkoutWith = (bundle: { id: number; name: string; price: number; original: number; supply: string }, orderVariant: "him" | "her" | "couple" = variant) => {
     const variantName =
-      variant === "her" ? "Desire for <em>Women</em>" :
-      variant === "couple" ? "Desire <em>for Couple</em>" :
+      orderVariant === "her" ? "Desire for <em>Women</em>" :
+      orderVariant === "couple" ? "Desire <em>for Couple</em>" :
       "Desire for <em>Men</em>";
     const variantTag =
-      variant === "her" ? "For Her" :
-      variant === "couple" ? "For Couple" :
+      orderVariant === "her" ? "For Her" :
+      orderVariant === "couple" ? "For Couple" :
       "For Him";
-    const image = PRODUCT_IMAGES[0].src;
-    const isCouple = variant === "couple";
+    const image = (orderVariant === "her" ? PRODUCT_IMAGES_HER : orderVariant === "couple" ? PRODUCT_IMAGES_COUPLE : PRODUCT_IMAGES_HIM)[0].src;
+    const isCouple = orderVariant === "couple";
     const coupleBaseSetPrice = 1598;
     const bundleSize = isCouple ? bundle.id : bundle.id;
     const isBundle = isCouple ? bundle.id > 1 : bundleSize > 1;
+    setCart([]);
     addToCart({
-      id: `${variant}-${bundle.id}`,
-      variant,
+      id: `${orderVariant}-${bundle.id}`,
+      variant: orderVariant,
       bundleId: bundle.id,
       name: variantName,
       meta: isCouple
@@ -1039,7 +1056,9 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
       originalPrice: bundle.original,
       bundleLabel: bundle.name,
     });
-    navigate({ to: "/cart", search: { from: "cro2" } });
+    setUpsellOpen(false);
+    document.body.style.overflow = "";
+    void navigate({ to: "/checkout", search: { restore: undefined } }).then(() => window.scrollTo(0, 0));
   };
 
   // Phones: the gallery is a swipeable row of slides (scroll-snap) with dots instead of thumbnails.
@@ -1913,6 +1932,49 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           </button>
         </span>
       </div>
+
+      {upsellOpen && upsellSets > 0 && (() => {
+        const other = variant === "her" ? "him" : "her";
+        const otherName = other === "her" ? "Desire for Her" : "Desire for Men";
+        const sets = BUNDLES_COUPLE[upsellSets - 1];
+        const otherRegular = BUNDLES_HIM[upsellSets - 1].price;
+        const addPrice = sets.price - bundle.price;
+        const best = BUNDLES_COUPLE[BUNDLES_COUPLE.length - 1];
+        const days = (supply: string) => `${parseInt(supply, 10)} days`;
+        return (
+          <div className="cro2-addon" role="dialog" aria-modal="true" aria-labelledby="cro2-addon-title" onClick={() => setUpsellOpen(false)}>
+            <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
+              <button type="button" className="cro2-addon-close" aria-label="Close" onClick={() => setUpsellOpen(false)}>×</button>
+              <p className="cro2-addon-eyebrow">Wait, before you check out</p>
+              <h3 id="cro2-addon-title" className="cro2-addon-title">{other === "her" ? "Want her to feel it too?" : "Want him to feel it too?"}</h3>
+              <div className="cro2-addon-offer">
+                <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={84} height={84} />
+                <p>
+                  Add <strong>{upsellSets > 1 ? `${upsellSets} ` : ""}{otherName}</strong> ({upsellSets} {upsellSets > 1 ? "bottles" : "bottle"}, {days(sets.supply)}) to the same parcel for just <strong>₱{addPrice.toLocaleString()}</strong>. Regular <s>₱{otherRegular.toLocaleString()}</s>. No extra shipping, one COD.
+                </p>
+              </div>
+              <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(sets, "couple")}>
+                Yes, add {upsellSets > 1 ? `${upsellSets} ` : ""}{otherName} · +₱{addPrice.toLocaleString()}
+              </button>
+              {best.id !== sets.id && (
+                <>
+                  <p className="cro2-addon-or">or, for the best bonding</p>
+                  <button type="button" className="cro2-addon-best" onClick={() => checkoutWith(best, "couple")}>
+                    <img src="https://desirephilippines.b-cdn.net/HomePage/3.webp" alt="" width={52} height={52} />
+                    <span>
+                      <strong>Make it a Couple Set: {best.id} Him + {best.id} Her</strong>
+                      <span>₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books</span>
+                    </span>
+                  </button>
+                </>
+              )}
+              <button type="button" className="cro2-addon-no" onClick={() => checkoutWith(bundle)}>
+                No thanks, continue with my order
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       {vidModal && (
         <div className="cro2-vmodal" role="dialog" aria-modal="true" aria-label={vidModal.name} onClick={() => setVidModal(null)}>
