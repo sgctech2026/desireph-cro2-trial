@@ -1547,14 +1547,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           <div className="cro2-section-head">
             <div className="cro2-eyebrow"><span className="dot" aria-hidden />What couples are saying</div>
             <h2 className="cro2-h2">Loved by <em>16,225 customers</em></h2>
-            <div className="cro2-rev-stars" role="img" aria-label="Rated 4.8 out of 5 stars">
-              <span className="tp-stars" aria-hidden="true">
-                {[0, 1, 2, 3].map((i) => (
-                  <span key={i} className="tp-star tp-star-full"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#fff" points="12,3.5 14.6,9.4 21,10.1 16.2,14.4 17.6,20.6 12,17.4 6.4,20.6 7.8,14.4 3,10.1 9.4,9.4" /></svg></span>
-                ))}
-                <span className="tp-star tp-star-half"><span className="tp-star-half-fill" /><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="#fff" points="12,3.5 14.6,9.4 21,10.1 16.2,14.4 17.6,20.6 12,17.4 6.4,20.6 7.8,14.4 3,10.1 9.4,9.4" /></svg></span>
-              </span>
-            </div>
             <p className="cro2-section-sub">Husbands, wives and couples who take Desire every day, in their own words.</p>
           </div>
           <div className="reviews-grid" aria-label="Customer reviews">
