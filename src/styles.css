@@ -13062,3 +13062,13 @@
   .cro2-page .cro2-hero-quote blockquote { font-size: 13.5px; }
   .cro2-page .cro2-info .variant-segmented button { font-size: 13.5px; padding: 13px 6px; }
 }
+
+/* /cro2 hero quote: rotating slides stacked in one cell, soft crossfade */
+.cro2-page .cro2-hero-quote { display: grid; align-items: center; }
+.cro2-page .cro2-hero-quote-slide {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: 14px; margin: 0;
+  opacity: 0; transform: translateY(6px); transition: opacity .7s ease, transform .7s ease; pointer-events: none;
+}
+.cro2-page .cro2-hero-quote-slide.is-active { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 480px) { .cro2-page .cro2-hero-quote-slide { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cro2-page .cro2-hero-quote-slide { transition: none; transform: none; } }

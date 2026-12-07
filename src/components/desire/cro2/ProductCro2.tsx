@@ -774,6 +774,60 @@ function ScienceProofSection({ countdown, onClick }: { countdown: string | null;
   );
 }
 
+// Rotating customer quote under the hero copy: the variant's reviews (text unchanged), one every 5 seconds with a soft crossfade.
+// All quotes sit in one grid cell, so the card keeps the height of the longest one and nothing below it jumps.
+const HERO_QUOTE_PICK: Record<ProductVariant, string> = { him: "Rico Mendoza", her: "Liza Fernandez", couple: "Paolo Santiago" };
+const HERO_QUOTE_EXCERPT: Record<string, string> = {
+  // The excerpt the client chose for Rico (cut from his full review, words unchanged).
+  "Rico Mendoza": "After three weeks, I feel a noticeable difference in my performance and confidence. My wife is happy too.",
+};
+const shortName = (author: string) => {
+  // "Customer" is a placeholder surname in the data: show the given name as is.
+  if (author.endsWith(" Customer")) return author.replace(/ Customer$/, "");
+  const parts = author.split(" ");
+  if (parts.length < 2) return author;
+  const last = parts.length > 2 && /^(Dela|De|Del|San|Santa)$/.test(parts[parts.length - 2]) ? parts[parts.length - 2] : parts[parts.length - 1];
+  const first = parts.slice(0, parts.indexOf(last)).join(" ");
+  return `${first} ${last.charAt(0)}.`;
+};
+function HeroQuotes({ variant }: { variant: ProductVariant }) {
+  const label = variant === "her" ? "For Her" : variant === "couple" ? "For Couple" : "For Him";
+  const list = REVIEWS.filter((r) => r.variant === label)
+    .map((r) => ({
+      author: r.author,
+      name: shortName(r.author),
+      text: HERO_QUOTE_EXCERPT[r.author] ?? r.quote.map((q) => q.text).join("").trim().replace(/^"|"$/g, "").trim(),
+    }))
+    .sort((a, b) => (a.author === HERO_QUOTE_PICK[variant] ? -1 : b.author === HERO_QUOTE_PICK[variant] ? 1 : 0));
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => { setIdx(0); }, [variant]);
+  useEffect(() => {
+    if (paused || list.length < 2) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setIdx((i) => (i + 1) % list.length), 5000);
+    return () => clearInterval(id);
+  }, [paused, list.length, variant]);
+  return (
+    <div
+      className="cro2-hero-quote"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-live="polite"
+    >
+      {list.map((q, i) => (
+        <figure key={q.author} className={`cro2-hero-quote-slide${i === idx % list.length ? " is-active" : ""}`} aria-hidden={i !== idx % list.length}>
+          <span className="cro2-hero-quote-avatar" aria-hidden>{q.name.charAt(0)}</span>
+          <div>
+            <blockquote>“{q.text}”</blockquote>
+            <figcaption>{q.name} · Verified buyer</figcaption>
+          </div>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export function ProductCro2({ initialVariant = "him" }: { initialVariant?: ProductVariant } = {}) {
   const navigate = useNavigate();
   const [currentImg, setCurrentImg] = useState(0);
@@ -1006,24 +1060,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 <p className="pdp-desc">
                   The daily gummy 3,500+ Filipino couples trust to feel closer, more in the mood, and more connected, without harsh pills.
                 </p>
-                {(() => {
-                  // Short customer quote per variant (taken from the reviews below; the Him one is the excerpt the client picked).
-                  const q =
-                    variant === "her"
-                      ? { text: "After 40, akala ko tapos na yung passion. Desire proved me wrong. Mas masigla kami ngayon kaysa noong bagong kasal pa lang kami.", name: "Liza F." }
-                      : variant === "couple"
-                        ? { text: "Three months in and I can confidently say na worth every peso. Stamina, mood, confidence, lahat improved. Salamat Desire!", name: "Paolo S." }
-                        : { text: "After three weeks, I feel a noticeable difference in my performance and confidence. My wife is happy too.", name: "Rico M." };
-                  return (
-                    <figure className="cro2-hero-quote">
-                      <span className="cro2-hero-quote-avatar" aria-hidden>{q.name.charAt(0)}</span>
-                      <div>
-                        <blockquote>“{q.text}”</blockquote>
-                        <figcaption>{q.name} · Verified buyer</figcaption>
-                      </div>
-                    </figure>
-                  );
-                })()}
+                <HeroQuotes variant={variant} />
               </div>
 
               {/* Step 1, Variant */}
