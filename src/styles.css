@@ -13751,3 +13751,17 @@
   }
   .cro2-page .cro2-slides-dot.is-on { width: 22px; background: #c8102e; }
 }
+
+/* cro2 free e-books on phones: all six in one row, just the covers (no card bg/border) */
+@media (max-width: 768px) {
+  .cro2-page .freebies-grid.cro2-freebies-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .cro2-page .cro2-freebies-row .freebie-item,
+  .cro2-page .cro2-freebies-row .freebie-item.unlocked {
+    padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  }
+  .cro2-page .cro2-freebies-row .freebie-thumb,
+  .cro2-page .cro2-freebies-row .freebie-item.locked .freebie-thumb { background: transparent; border-radius: 4px; aspect-ratio: 1055 / 1491; }
+  .cro2-page .cro2-freebies-row .freebie-img { padding: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .cro2-page .cro2-freebies-row .freebie-kind,
+  .cro2-page .cro2-freebies-row .freebie-title { display: none; }
+}
