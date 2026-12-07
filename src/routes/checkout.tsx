@@ -27,10 +27,10 @@ import {
 } from "@/services/pancakeService";
 
 export const Route = createFileRoute("/checkout")({
-  // Opt-in: /checkout?from=cro2 shows the /cro2 checkout layout. Plain /checkout is unchanged.
-  validateSearch: (search: Record<string, unknown>): { restore?: string; from?: "cro2" } => ({
+  // Opt-in: /checkout?from=cro2 (or cro3) shows the CRO checkout layout. Plain /checkout is unchanged.
+  validateSearch: (search: Record<string, unknown>): { restore?: string; from?: "cro2" | "cro3" } => ({
     restore: typeof search.restore === "string" ? search.restore : undefined,
-    ...(search.from === "cro2" ? { from: "cro2" as const } : {}),
+    ...(search.from === "cro2" || search.from === "cro3" ? { from: search.from } : {}),
   }),
   head: () => ({
     meta: [
@@ -153,7 +153,8 @@ function CheckoutPage() {
   const cartItems = useCart();
   const navigate = useNavigate();
   const { restore, from } = Route.useSearch();
-  const isCro2 = from === "cro2";
+  const isCro2 = from === "cro2" || from === "cro3";
+  const shopPath = from === "cro3" ? "/cro3" : "/cro2";
   const [offerOn, setOfferOn] = useState(false);
   const offerBase = cartItems.length === 1 ? cartItems[0] : null;
   const offer =
@@ -501,7 +502,7 @@ function CheckoutPage() {
     return (
       <main className="co2-page">
         <header className="co2-top">
-          <Link to="/cro2" className="co2-back"><ChevronLeft size={16} aria-hidden /> Back</Link>
+          <Link to={shopPath} className="co2-back"><ChevronLeft size={16} aria-hidden /> Back</Link>
           <Link to="/" className="co2-logo" aria-label="DESIRE, home">
             <img src="https://desirephilippines.b-cdn.net/logo/black%20logo.webp" alt="DESIRE" width={130} height={30} />
           </Link>
@@ -611,7 +612,7 @@ function CheckoutPage() {
 
           <aside className="co2-card co2-summary">
             <h2 className="co2-summary-title">Your order</h2>
-            {items.length === 0 && <p className="co2-empty">Your cart is empty. <Link to="/cro2">Go back to the shop</Link></p>}
+            {items.length === 0 && <p className="co2-empty">Your cart is empty. <Link to={shopPath}>Go back to the shop</Link></p>}
             {items.map((item) => (
               <div key={item.id} className="co2-item">
                 <div className="co2-item-img">

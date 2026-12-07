@@ -15,6 +15,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CompleteRouteImport } from './routes/complete'
 import { Route as Cro2RouteImport } from './routes/cro2'
+import { Route as Cro3RouteImport } from './routes/cro3'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as LoginRouteImport } from './routes/login'
@@ -55,6 +56,11 @@ const CompleteRoute = CompleteRouteImport.update({
 const Cro2Route = Cro2RouteImport.update({
   id: '/cro2',
   path: '/cro2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cro3Route = Cro3RouteImport.update({
+  id: '/cro3',
+  path: '/cro3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/complete': typeof CompleteRoute
   '/cro2': typeof Cro2Route
+  '/cro3': typeof Cro3Route
   '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/login': typeof LoginRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/complete': typeof CompleteRoute
   '/cro2': typeof Cro2Route
+  '/cro3': typeof Cro3Route
   '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/login': typeof LoginRoute
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/complete': typeof CompleteRoute
   '/cro2': typeof Cro2Route
+  '/cro3': typeof Cro3Route
   '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/login': typeof LoginRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/complete'
     | '/cro2'
+    | '/cro3'
     | '/dashboard'
     | '/faq'
     | '/login'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/complete'
     | '/cro2'
+    | '/cro3'
     | '/dashboard'
     | '/faq'
     | '/login'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/complete'
     | '/cro2'
+    | '/cro3'
     | '/dashboard'
     | '/faq'
     | '/login'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   CompleteRoute: typeof CompleteRoute
   Cro2Route: typeof Cro2Route
+  Cro3Route: typeof Cro3Route
   DashboardRoute: typeof DashboardRoute
   FaqRoute: typeof FaqRoute
   LoginRoute: typeof LoginRoute
@@ -288,6 +301,13 @@ declare module '@tanstack/react-router' {
       path: '/cro2'
       fullPath: '/cro2'
       preLoaderRoute: typeof Cro2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cro3': {
+      id: '/cro3'
+      path: '/cro3'
+      fullPath: '/cro3'
+      preLoaderRoute: typeof Cro3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -396,6 +416,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   CompleteRoute: CompleteRoute,
   Cro2Route: Cro2Route,
+  Cro3Route: Cro3Route,
   DashboardRoute: DashboardRoute,
   FaqRoute: FaqRoute,
   LoginRoute: LoginRoute,
