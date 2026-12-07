@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, CalendarDays, Star, MessageCircle, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -1751,64 +1751,39 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         </section>
 
         {/* ── 8. Final offer ── */}
-        <section className="cta-30day-section" style={{ position: "relative", isolation: "isolate" }}>
-          <FloatingFlakes seed={181} count={14} edges behind />
-          <div className="cta-flex-layout" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "2rem", maxWidth: "1400px", margin: "0 auto" }}>
-            <SlideInX from="left" rotate={-12} style={{ flexShrink: 0 }}>
-              <img
-                src="https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/26.webp"
-                alt="Him"
-                style={{ width: "clamp(180px, 22vw, 340px)", height: "auto", display: "block" }}
-                loading="lazy"
-                decoding="async"
-              />
-            </SlideInX>
-            <div className="cta-wrap" style={{ flex: 1 }}>
-              <div className="cta-badge">
-                <span className="dot" aria-hidden />
-                Your 30-day reset
+        <section className="cro2-final" aria-labelledby="cro2-final-title">
+          <div className="cro2-final-inner">
+            <div className="cro2-final-copy">
+              <div className="cro2-final-brand">
+                <img src="https://desirephilippines.b-cdn.net/logo/white%20logo.webp" alt="DESIRE" width={150} height={35} loading="lazy" decoding="async" />
+                <span>For him &amp; for her</span>
               </div>
-              <h2 className="cta-headline">
+              <h2 id="cro2-final-title" className="cro2-final-title">
                 Start your 30 days.<br />
                 <em>Rediscover each other.</em>
               </h2>
-              <p className="cta-sub">
-                Take one serving a day, follow the guide, and give your body the full 30 days. The closeness you've been missing is closer than you think.
+              <p className="cro2-final-sub">
+                Take Desire daily, follow the guide, and give your body the full 30 days to feel the difference, together.
               </p>
+              <ul className="cro2-final-benefits">
+                <li><span><Zap size={26} aria-hidden /></span>More<br />drive</li>
+                <li><span><BatteryMedium size={26} aria-hidden /></span>Sustained<br />energy</li>
+                <li><span><Heart size={26} aria-hidden /></span>A closer<br />connection</li>
+              </ul>
+              <a href="#buy" className="cro2-final-btn" onClick={scrollToBuy}>
+                Try Desire Today <ArrowRight size={22} aria-hidden />
+              </a>
               {!saleEnded && saleCountdown && (
                 <p className="cro2-final-timer">
                   12.12 Christmas Sale ends in <strong>{saleCountdown}</strong>
                 </p>
               )}
-              <div className="cta-row">
-                <span className="cta-btn-wrap">
-                  <a href="#buy" className="cta-btn-primary" onClick={scrollToBuy}>Try Desire Today</a>
-                </span>
-              </div>
-              <div className="cta-trust">
-                <div className="cta-trust-item">
-                  <div className="cta-trust-icon"><Package size={18} aria-hidden /></div>
-                  <div className="cta-trust-label">Free<br />Shipping</div>
-                </div>
-                <div className="cta-trust-item">
-                  <div className="cta-trust-icon"><Lock size={18} aria-hidden /></div>
-                  <div className="cta-trust-label">Discreet<br />Package</div>
-                </div>
-                <div className="cta-trust-item">
-                  <div className="cta-trust-icon"><Zap size={18} aria-hidden /></div>
-                  <div className="cta-trust-label">Daily<br />Wellness</div>
-                </div>
-              </div>
             </div>
-            <SlideInX from="right" rotate={12} style={{ flexShrink: 0 }}>
-              <img
-                src="https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/27.webp"
-                alt="Her"
-                style={{ width: "clamp(180px, 22vw, 340px)", height: "auto", display: "block" }}
-                loading="lazy"
-                decoding="async"
-              />
-            </SlideInX>
+            <div className="cro2-final-jars" aria-hidden>
+              <img className="is-her" src={BOTTLE_HER} alt="" loading="lazy" decoding="async" />
+              <img className="is-him" src={BOTTLE_HIM} alt="" loading="lazy" decoding="async" />
+              <span className="cro2-final-plinth" />
+            </div>
           </div>
         </section>
       </main>
