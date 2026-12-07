@@ -12927,3 +12927,35 @@
   .cro2-page .cro2-sys-card-num { font-size: 1.05rem; }
   .cro2-page .cro2-sys-card-desc { font-size: 13.5px; }
 }
+
+/* /cro2 systems v4: middle-size type, compact cards, shorter dark panel (smaller jar) */
+.cro2-page .cro2-sys-card { gap: 8px; padding: 20px 24px 22px; }
+.cro2-page .cro2-sys-card-head { gap: 14px; }
+.cro2-page .cro2-sys-card-icon { width: 50px; height: 50px; border-radius: 14px; }
+.cro2-page .cro2-sys-card-icon svg { width: 24px; height: 24px; }
+.cro2-page .cro2-sys-card-head::after { height: 30px; }
+.cro2-page .cro2-sys-card-name { font-size: 1.3rem; font-weight: 700; }
+.cro2-page .cro2-sys-card-num { font-size: 1.4rem; }
+.cro2-page .cro2-sys-card-desc { font-size: 15px; line-height: 1.55; }
+.cro2-page .cro2-sys-intro { gap: 12px; padding: 24px 28px 22px; }
+.cro2-page .cro2-sys-kicker { margin-top: 6px; }
+.cro2-page .cro2-sys-title { font-size: 2rem; }
+.cro2-page .cro2-sys-text { font-size: 15px; }
+.cro2-page .cro2-sys-jar { flex: 1 1 auto; min-height: 120px; max-height: 175px; }
+.cro2-page .cro2-sys-jar img { max-height: 165px; }
+.cro2-page .cro2-sys-stats { padding-top: 14px; }
+.cro2-page .cro2-sys-stats strong { font-size: 2.2rem; }
+@media (max-width: 1024px) {
+  .cro2-page .cro2-sys-jar { flex: none; height: 140px; min-height: 0; }
+  .cro2-page .cro2-sys-jar img { max-height: 140px; }
+}
+@media (max-width: 860px) {
+  .cro2-page .cro2-sys-card { padding: 18px 20px 20px; }
+  .cro2-page .cro2-sys-card-icon { width: 44px; height: 44px; }
+  .cro2-page .cro2-sys-card-name { font-size: 1.15rem; }
+  .cro2-page .cro2-sys-card-num { font-size: 1.2rem; }
+  .cro2-page .cro2-sys-card-desc { font-size: 14.5px; }
+  .cro2-page .cro2-sys-title { font-size: 1.7rem; }
+  .cro2-page .cro2-sys-jar { height: 120px; }
+  .cro2-page .cro2-sys-jar img { max-height: 120px; }
+}
