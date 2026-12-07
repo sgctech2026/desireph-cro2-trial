@@ -13171,3 +13171,22 @@
   .cro2-howto-timeline li { gap: 14px; }
 }
 .cro2-howto-title em { white-space: nowrap; }
+
+/* Light Labs card trigger (opt-in layout="card"; used at the bottom of the /cro2 buy box) */
+.lab-card {
+  display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 16px;
+  background: #fff; border: 1px solid #ece3dc; border-radius: 14px; cursor: pointer; text-align: left; font: inherit;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.lab-card:hover { border-color: #d9c9c0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+.lab-card-logo { flex: 0 0 auto; width: 44px; height: 44px; object-fit: contain; }
+.lab-card-text { flex: 1; font-size: 14px; line-height: 1.5; color: #2b2522; }
+.lab-card-text strong { font-weight: 700; color: var(--ink); }
+.lab-card-link { display: block; margin-top: 2px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
+.lab-card-chev { flex: 0 0 auto; color: var(--ink); }
+.cro2-page .cro2-lab-card { margin-top: 18px; }
+@media (max-width: 480px) {
+  .lab-card { gap: 12px; padding: 12px 14px; }
+  .lab-card-logo { width: 38px; height: 38px; }
+  .lab-card-text { font-size: 13px; }
+}

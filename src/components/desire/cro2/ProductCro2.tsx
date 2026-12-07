@@ -1074,7 +1074,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                   <img key={img.src} src={img.src} alt="" decoding="async" loading="lazy" />
                 ))}
               </div>
-              <LabTestedBadge variant={variant} showFullResultsLink compact />
             </div>
 
             {/* Info */}
@@ -1331,6 +1330,10 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 <li><Package size={22} aria-hidden /> Discreet box</li>
                 <li><ShieldCheck size={22} aria-hidden /> Lab tested</li>
               </ul>
+
+              <div className="cro2-lab-card">
+                <LabTestedBadge variant={variant} showFullResultsLink compact layout="card" />
+              </div>
 
 
             </div>

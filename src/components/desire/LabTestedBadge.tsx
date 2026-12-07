@@ -84,12 +84,15 @@ export function LabTestedBadge({
   variant,
   showFullResultsLink = false,
   compact = false,
+  layout = "badge",
 }: {
   variant: ProductVariant;
   /** Adds a "View third party results" button inside the modal (used on /cro2). */
   showFullResultsLink?: boolean;
   /** Compact, no-scroll modal with a "See all" toggle for result rows (used on /cro2). */
   compact?: boolean;
+  /** "card": full-width trigger with logo, one line of copy and a "See results" link (opt-in, used on /cro2). */
+  layout?: "badge" | "card";
 }) {
   const [open, setOpen] = useState(false);
   const [formula, setFormula] = useState<Formula>(
@@ -104,6 +107,21 @@ export function LabTestedBadge({
 
   return (
     <>
+      {layout === "card" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="lab-card"
+          aria-label="View Light Labs test results"
+        >
+          <img src={lightLabsLogo} alt="" width={44} height={44} className="lab-card-logo" aria-hidden />
+          <span className="lab-card-text">
+            Tested by <strong>Light Labs</strong>, March 2026. Actives within label specs.
+            <span className="lab-card-link">See results</span>
+          </span>
+          <ChevronRight size={20} strokeWidth={2.5} className="lab-card-chev" aria-hidden />
+        </button>
+      ) : (
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -135,6 +153,7 @@ export function LabTestedBadge({
           <ChevronRight size={18} strokeWidth={2.5} />
         </span>
       </button>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
