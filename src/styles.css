@@ -13554,3 +13554,12 @@
   .cro2-final { padding: 2.5rem 14px; }
   .cro2-final-inner { padding: 2.25rem 1.25rem 2rem; border-radius: 22px; }
 }
+
+/* cro2: clinical results on white, centered */
+.cro2-page .cro2-sci { background: #fff; }
+.cro2-page .cro2-sci .cro2-sci-head { text-align: center; }
+.cro2-page .cro2-sci .cro2-sci-head .cro2-sci-rule { justify-content: center; margin: 0 auto; }
+.cro2-page .cro2-sci .cro2-sci-pill { justify-content: center; }
+.cro2-page .cro2-sci-stats-head { text-align: center; }
+.cro2-page .cro2-sci-stat { align-items: center; text-align: center; }
+.cro2-page .cro2-sci-lab { margin: 1.5rem auto 0; text-align: center; }
