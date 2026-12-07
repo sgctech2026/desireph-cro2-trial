@@ -697,22 +697,60 @@ const CS_STATS = [
 ];
 
 // /cro2 science block: clinical stats, certifications and the deal CTA in one panel.
-function ScienceProofSection({ countdown, onClick }: { countdown: string | null; onClick: (e: { preventDefault: () => void }) => void }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [animate, setAnimate] = useState(false);
+// Counts from the current value to `target` over `ms` (ease-out). Used to count up on enter, down to 0 on leave.
+function useCountTo(target: number, ms = 1400) {
+  const [value, setValue] = useState(0);
+  const valueRef = useRef(0);
+  useEffect(() => {
+    const from = valueRef.current;
+    if (from === target) return;
+    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { valueRef.current = target; setValue(target); return; }
+    const duration = target > from ? ms : ms * 0.6;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - k, 3);
+      const v = Math.round(from + (target - from) * eased);
+      valueRef.current = v;
+      setValue(v);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return value;
+}
 
+function SciStatCard({ stat, active, delay }: { stat: (typeof CS_STATS)[number]; active: boolean; delay: number }) {
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    if (!active) { setGo(false); return; }
+    const id = window.setTimeout(() => setGo(true), delay);
+    return () => window.clearTimeout(id);
+  }, [active, delay]);
+  const n = useCountTo(go ? stat.value : 0);
+  const Icon = stat.icon;
+  return (
+    <li className="cro2-sci-stat">
+      <span className="cro2-sci-stat-icon"><Icon size={20} aria-hidden /></span>
+      <strong className="cro2-sci-stat-num" aria-hidden>{n}%</strong>
+      <span className="cro2-sci-stat-label">{stat.label}</span>
+      <span className="sr-only">{stat.value}% reported {stat.label.toLowerCase()}</span>
+    </li>
+  );
+}
+
+function ScienceProofSection({ countdown, onClick, variant }: { countdown: string | null; onClick: (e: { preventDefault: () => void }) => void; variant: ProductVariant }) {
+  const ref = useRef<HTMLUListElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  // In view: count up. Out of view: count back down to 0, so it plays again next time.
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setAnimate(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.35 });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -727,33 +765,14 @@ function ScienceProofSection({ countdown, onClick }: { countdown: string | null;
           <p className="cro2-sci-rule"><span>3,500+ couples. 30 days. Here's what they reported.</span></p>
         </header>
 
-        <div className="cro2-sci-card" ref={ref}>
-          <div className="cro2-sci-card-head">
-            <h3>After 30 days <em>of Desire</em></h3>
-            <span className="cro2-sci-badge"><Check size={15} strokeWidth={3} aria-hidden /> Clinical Study</span>
-          </div>
-          <div className="cro2-sci-bars">
-            {CS_STATS.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div key={stat.id} className="cro2-sci-row">
-                  <span className="cro2-sci-icon"><Icon size={18} aria-hidden /></span>
-                  <span className="cro2-sci-label">{stat.label}</span>
-                  <div
-                    className="cro2-sci-track"
-                    role="progressbar"
-                    aria-label={`${stat.label}: ${stat.value}%`}
-                    aria-valuenow={stat.value}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <div className="cro2-sci-fill" style={{ width: animate ? `${stat.value}%` : "0%" }} />
-                  </div>
-                  <span className="cro2-sci-num">{stat.value}%</span>
-                </div>
-              );
-            })}
-          </div>
+        <p className="cro2-sci-stats-head">After 30 days <em>of Desire</em></p>
+        <ul className="cro2-sci-stats" ref={ref} aria-label="Reported after 30 days of Desire">
+          {CS_STATS.map((stat, i) => (
+            <SciStatCard key={stat.id} stat={stat} active={inView} delay={i * 120} />
+          ))}
+        </ul>
+        <div className="cro2-sci-lab">
+          <LabTestedBadge variant={variant} showFullResultsLink compact layout="card" />
         </div>
 
         <div className="cro2-sci-certs">
@@ -1645,7 +1664,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         </section>
 
         {/* ── 4. Backed by science: clinical stats + certifications ── */}
-        <ScienceProofSection countdown={saleEnded ? null : saleCountdown} onClick={scrollToBuy} />
+        <ScienceProofSection countdown={saleEnded ? null : saleCountdown} onClick={scrollToBuy} variant={variant} />
 
         {/* ── 5. Desire vs the usual pills ── */}
         {/* Comparison Table */}
