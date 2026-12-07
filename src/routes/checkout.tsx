@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/command";
 import { Check, ChevronsUpDown, Loader2, RefreshCw, ChevronLeft, Lock, Smartphone, Truck, Package } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { includedFreebies } from "@/components/desire/cro2/freebies";
 import {
   fetchVariations,
   fetchProvinces as fetchPancakeProvinces,
@@ -627,6 +628,35 @@ function CheckoutPage() {
                 </div>
               </div>
             ))}
+            {(() => {
+              const free = items.length === 1 ? includedFreebies(items[0].variant, items[0].bundleSize) : [];
+              if (free.length === 0) return null;
+              return (
+                <div className="co2-free">
+                  <p className="co2-free-title">Included free with your order</p>
+                  {free.filter((x) => x.id === "gift-box").map((x) => (
+                    <div key={x.id} className="co2-free-item is-box">
+                      <img src={x.img} alt="" width={38} height={34} loading="lazy" decoding="async" />
+                      <span className="co2-free-name">{x.title}<small>Packed and ready to give</small></span>
+                      <strong>FREE</strong>
+                    </div>
+                  ))}
+                  {(() => {
+                    const books = free.filter((x) => x.id !== "gift-box");
+                    if (books.length === 0) return null;
+                    return (
+                      <div className="co2-free-item is-books">
+                        <span className="co2-free-covers" aria-hidden>
+                          {books.map((b) => <img key={b.id} src={b.img} alt="" width={26} height={36} loading="lazy" decoding="async" />)}
+                        </span>
+                        <span className="co2-free-name">{books.length} e-books<small>{books.map((b) => b.title).join(", ")}</small></span>
+                        <strong>FREE</strong>
+                      </div>
+                    );
+                  })()}
+                </div>
+              );
+            })()}
             <div className="co2-rows">
               <div><span>Subtotal</span><span>₱{fmt(subtotal)}</span></div>
               {original > subtotal && <div className="is-save"><span>You save</span><span>−₱{fmt(original - subtotal)}</span></div>}

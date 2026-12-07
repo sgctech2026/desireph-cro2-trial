@@ -14241,3 +14241,20 @@
   .cro2-addon-unlock-item figcaption { font-size: 9.5px; }
   .cro2-addon-unlock-sum { font-size: 12px; margin-top: 8px; }
 }
+
+/* cro2 checkout summary: free items included with the order */
+.co2-free { margin: 4px 0 12px; padding: 10px 12px; border-radius: 12px; background: #fbf6f1; border: 1px dashed rgba(26, 18, 16, 0.15); }
+.co2-free-title { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8a5a12; }
+.co2-free-item { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.co2-free-item + .co2-free-item { border-top: 1px solid rgba(26, 18, 16, 0.06); }
+.co2-free-item img { flex: 0 0 auto; width: 28px; height: 38px; object-fit: cover; border-radius: 3px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); }
+.co2-free-item.is-box img { width: 38px; height: 34px; object-fit: contain; border-radius: 0; box-shadow: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25)); }
+.co2-free-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; font-weight: 600; color: #1a1210; line-height: 1.25; }
+.co2-free-name small { font-size: 11px; font-weight: 500; color: #8a817b; }
+.co2-free-item strong { font-size: 12px; font-weight: 800; color: #1f7a4d; }
+.co2-free-item.is-books { align-items: flex-start; }
+.co2-free-covers { flex: 0 0 auto; display: flex; padding-top: 2px; }
+.co2-free-covers img { width: 24px; height: 34px; }
+.co2-free-covers img + img { margin-left: -14px; }
+.co2-free-item.is-books .co2-free-name small { margin-top: 2px; line-height: 1.35; }
+.co2-free-item.is-books strong { padding-top: 2px; }

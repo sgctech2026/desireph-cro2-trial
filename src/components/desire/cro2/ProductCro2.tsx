@@ -4,6 +4,7 @@ import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Packag
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart, setCart } from "@/lib/cartStore";
+import { FREEBIES, FREEBIES_TOTAL_WORTH, GIFT_BOX_IMG, hasGiftBox } from "@/components/desire/cro2/freebies";
 import { SlideInX } from "@/components/desire/SlideInX";
 import pain1 from "@/assets/pain-1.webp";
 import pain2 from "@/assets/pain-2.webp";
@@ -68,18 +69,6 @@ const BUNDLES_COUPLE = [
 
 // Freebies that progressively unlock as the customer upgrades bundles.
 // 1 Bottle: all locked. 2 Bottles: first 3 unlocked. 3 Bottles & Couple: all unlocked.
-const FREEBIES = [
-  { id: "ebook-1", title: "Stay in Love Forever", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/Stay%20in%20Love%20Forever%20-%20Desire%20Ebook%204%20(1).webp", unlockHim: 2, unlockCouple: 1 },
-  { id: "ebook-2", title: "The Art of Foreplay", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/The%20Art%20of%20Foreplay%20-%20Desire%20Ebook%203%20(1).webp", unlockHim: 2, unlockCouple: 1 },
-  { id: "ebook-3", title: "The Relationship Recharge", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/ChatGPT%20Image%20May%2013%2C%202026%2C%2003_47_13%20PM%20(1).webp", unlockHim: 2, unlockCouple: 1 },
-  { id: "ebook-4", title: "The Male Performance Blueprint", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/The%20Male%20Performance%20Blueprint%20-%20Desire%20Ebook%202%20(1).webp", unlockHim: 3, unlockCouple: 2 },
-  { id: "ebook-5", title: "The Secret Pleasure Guide for Men", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/The%20Secret%20Pleasure%20Guide%20for%20Men%20-%20Desire%20Ebook%201%20(1).webp", unlockHim: 3, unlockCouple: 2 },
-  { id: "ebook-6", title: "The Art of Seduction for Couples", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/ChatGPT%20Image%20May%2013%2C%202026%2C%2003_46_54%20PM%20(1).webp", unlockHim: 3, unlockCouple: 2 },
-] as const;
-const FREEBIES_TOTAL_WORTH = 2500;
-// DESIRE gift box (cut-out). Comes with 2+ bottles and with every Couple set.
-const GIFT_BOX_IMG = "/images/cro2/gift-box.webp";
-const hasGiftBox = (variant: string, bundleId: number) => variant === "couple" || bundleId >= 2;
 
 
 // Cut-out jar images (transparent background), same ones the homepage hero uses.
