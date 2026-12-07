@@ -13033,3 +13033,32 @@
   .cro2-gold-star, .cro2-gold-star svg { width: 17px; height: 17px; }
   .cro2-rating-link { font-size: 13.5px; }
 }
+
+/* /cro2 hero quote card (replaces the COD / Doctor-Formulated badges) */
+.cro2-page .cro2-hero-quote {
+  display: flex; align-items: center; gap: 14px; margin: 1.1rem 0 0; padding: 14px 16px;
+  background: #fff; border: 1px solid #ece3dc; border-radius: 16px;
+}
+.cro2-page .cro2-hero-quote-avatar {
+  flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(150deg, #2a0b10, #8e0716); color: #fff; font-weight: 800; font-size: 17px;
+}
+.cro2-page .cro2-hero-quote blockquote { margin: 0; font-size: 14.5px; line-height: 1.5; color: #2b2522; }
+.cro2-page .cro2-hero-quote figcaption { margin-top: 4px; font-size: 13px; font-weight: 600; color: #8a7f78; }
+
+/* /cro2 variant toggle: light track, white active pill, red active label, Him first */
+.cro2-page .cro2-info .variant-segmented { background: #f4ecea; border: 0; border-radius: 16px; padding: 5px; }
+.cro2-page .cro2-info .variant-segmented .slider {
+  background: #fff; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+.cro2-page .cro2-info .variant-segmented.him .slider { transform: translateX(0); }
+.cro2-page .cro2-info .variant-segmented.her .slider { transform: translateX(100%); }
+.cro2-page .cro2-info .variant-segmented.couple .slider { transform: translateX(200%); }
+.cro2-page .cro2-info .variant-segmented button { padding: 15px 8px; font-size: 14.5px; font-weight: 700; color: #3a3330; }
+.cro2-page .cro2-info .variant-segmented button.active { color: var(--red); }
+@media (max-width: 480px) {
+  .cro2-page .cro2-hero-quote { gap: 12px; padding: 12px 14px; }
+  .cro2-page .cro2-hero-quote-avatar { width: 40px; height: 40px; font-size: 15px; }
+  .cro2-page .cro2-hero-quote blockquote { font-size: 13.5px; }
+  .cro2-page .cro2-info .variant-segmented button { font-size: 13.5px; padding: 13px 6px; }
+}

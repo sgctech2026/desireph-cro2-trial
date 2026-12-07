@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, Stethoscope, ShieldCheck, ChevronRight, Smartphone, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -1006,23 +1006,33 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 <p className="pdp-desc">
                   The daily gummy 3,500+ Filipino couples trust to feel closer, more in the mood, and more connected, without harsh pills.
                 </p>
-                <div className="pdp-trust-badges cro2-badges">
-                  <span className="pdp-trust-badge">
-                    <Wallet size={15} aria-hidden /> COD Available
-                  </span>
-                  <span className="pdp-trust-badge">
-                    <Stethoscope size={15} aria-hidden /> Doctor-Formulated
-                  </span>
-                </div>
+                {(() => {
+                  // Short customer quote per variant (taken from the reviews below; the Him one is the excerpt the client picked).
+                  const q =
+                    variant === "her"
+                      ? { text: "After 40, akala ko tapos na yung passion. Desire proved me wrong. Mas masigla kami ngayon kaysa noong bagong kasal pa lang kami.", name: "Liza F." }
+                      : variant === "couple"
+                        ? { text: "Three months in and I can confidently say na worth every peso. Stamina, mood, confidence, lahat improved. Salamat Desire!", name: "Paolo S." }
+                        : { text: "After three weeks, I feel a noticeable difference in my performance and confidence. My wife is happy too.", name: "Rico M." };
+                  return (
+                    <figure className="cro2-hero-quote">
+                      <span className="cro2-hero-quote-avatar" aria-hidden>{q.name.charAt(0)}</span>
+                      <div>
+                        <blockquote>“{q.text}”</blockquote>
+                        <figcaption>{q.name} · Verified buyer</figcaption>
+                      </div>
+                    </figure>
+                  );
+                })()}
               </div>
 
               {/* Step 1, Variant */}
               <div className={`variant-segmented ${variant}`} role="tablist" aria-label="Pick your variant">
                 <span className="slider" aria-hidden />
                 {[
-                  { id: "her", label: "For Her", icon: "♀" },
-                  { id: "him", label: "For Him", icon: "♂" },
-                  { id: "couple", label: "For Couple", icon: "♥" },
+                  { id: "him", label: "For Him" },
+                  { id: "her", label: "For Her" },
+                  { id: "couple", label: "Couple Set" },
                 ].map((v) => (
                   <button
                     key={v.id}
@@ -1035,7 +1045,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     aria-pressed={variant === v.id}
                     type="button"
                   >
-                    <span className="icon" aria-hidden>{v.icon}</span>
                     {v.label}
                   </button>
                 ))}
