@@ -1782,7 +1782,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             <div className="cro2-final-jars" aria-hidden>
               <img className="is-her" src={BOTTLE_HER} alt="" loading="lazy" decoding="async" />
               <img className="is-him" src={BOTTLE_HIM} alt="" loading="lazy" decoding="async" />
-              <span className="cro2-final-plinth" />
             </div>
           </div>
         </section>

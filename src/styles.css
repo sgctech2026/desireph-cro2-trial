@@ -13563,3 +13563,12 @@
 .cro2-page .cro2-sci-stats-head { text-align: center; }
 .cro2-page .cro2-sci-stat { align-items: center; text-align: center; }
 .cro2-page .cro2-sci-lab { margin: 1.5rem auto 0; text-align: center; }
+/* cro2 final CTA: no plinth under the jars */
+.cro2-final-jars { height: 400px; }
+.cro2-final-jars img { bottom: 30px; }
+.cro2-final-jars .is-her { bottom: 70px; }
+@media (max-width: 900px) {
+  .cro2-final-jars { height: 220px; }
+  .cro2-final-jars img { bottom: 10px; }
+  .cro2-final-jars .is-her { bottom: 36px; }
+}
