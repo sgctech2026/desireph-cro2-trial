@@ -13414,3 +13414,8 @@
   .cro2-page .cro2-bundle-save-sep { display: none; }
   .cro2-page .cro2-bundle-days { white-space: nowrap; }
 }
+
+/* cro2 footer: small certification badges above the copyright line */
+.cro2-footer-certs { display: flex; justify-content: center; padding: 1.25rem 0 0.25rem; }
+.cro2-footer-certs img { display: block; width: 240px; max-width: 70%; height: auto; opacity: 0.9; }
+@media (max-width: 480px) { .cro2-footer-certs img { width: 200px; } }

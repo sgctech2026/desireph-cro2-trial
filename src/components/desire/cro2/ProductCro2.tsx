@@ -774,19 +774,6 @@ function ScienceProofSection({ countdown, onClick, variant }: { countdown: strin
           <Link to="/our-science" className="cro2-sci-lab-btn">See our lab results <ChevronRight size={18} strokeWidth={2.5} aria-hidden /></Link>
         </div>
 
-        <div className="cro2-sci-certs">
-          <p className="cro2-sci-rule cro2-sci-eyebrow"><span>Quality you can trust</span></p>
-          <h3 className="cro2-sci-certs-title">Certified. Tested. <em>Trusted.</em></h3>
-          <img
-            className="cro2-sci-badges"
-            src="https://desirephilippines.b-cdn.net/HomePage%20V2/6th%20-%20The%20Science%20Behind/24.webp"
-            alt="FDA, GMP, HALAL, ISO 9001 certifications"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
-        <BackToBuy countdown={countdown} onClick={onClick} />
       </div>
     </section>
   );
