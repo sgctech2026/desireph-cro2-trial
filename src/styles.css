@@ -13430,3 +13430,19 @@
 
 /* cro2: no slanted (italic) text anywhere on the page */
 .cro2-page, .cro2-page *, .cro2-footer, .cro2-footer * { font-style: normal !important; }
+
+/* cro2: every section mini heading = plain red caps, no dot, no pill border or background */
+.cro2-page :is(.stories-eyebrow, .cro2-eyebrow, .cro2-sys-eyebrow, .bv-eyebrow, .cro2-sci-pill, .comparison-eyebrow, .cro2-howto-eyebrow, .cta-badge, .cro2-hero-product) {
+  background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  padding: 0 !important;
+  color: var(--red) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.2em !important; text-transform: uppercase !important;
+}
+.cro2-page :is(.stories-eyebrow, .cro2-eyebrow, .cro2-sys-eyebrow, .bv-eyebrow, .cro2-sci-pill, .comparison-eyebrow, .cro2-howto-eyebrow, .cta-badge, .cro2-hero-product) :is(.dot, .bridge-dot, svg) { display: none !important; }
+.cro2-page :is(.stories-eyebrow, .cro2-eyebrow, .cro2-sys-eyebrow, .bv-eyebrow, .cro2-sci-pill, .comparison-eyebrow, .cro2-howto-eyebrow, .cta-badge, .cro2-hero-product)::before,
+.cro2-page :is(.stories-eyebrow, .cro2-eyebrow, .cro2-sys-eyebrow, .bv-eyebrow, .cro2-sci-pill, .comparison-eyebrow, .cro2-howto-eyebrow, .cta-badge, .cro2-hero-product)::after { display: none !important; }
+/* on the dark sections a brighter red stays readable */
+.cro2-page .cro2-eyebrow--dark, .cro2-page .brand-values-section .bv-eyebrow { color: #ff4d5a !important; }
+/* the red "Why couples choose Desire" pill sat right above "Our promise to you": keep one mini heading */
+.cro2-page .brand-values-bridge { display: none !important; }
