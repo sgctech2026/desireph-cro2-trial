@@ -13906,3 +13906,8 @@
   }
   .cro2-page .cro2-sys .cro2-swipe-hint { display: none; }
 }
+
+/* cro2 real stories: arrows at the card's vertical middle */
+@media (max-width: 768px) {
+  .cro2-page .cro2-stories-carousel:not(.cro2-reviews-carousel) .cro2-stories-arrow { top: calc(50% - 10px); }
+}
