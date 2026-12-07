@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, CalendarDays, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -769,6 +769,54 @@ function ScienceProofSection({ countdown, onClick }: { countdown: string | null;
         </div>
 
         <BackToBuy countdown={countdown} onClick={onClick} />
+      </div>
+    </section>
+  );
+}
+
+// "How to use" + "The 90-day challenge" (client copy, /cro2 only).
+function HowToUseSection() {
+  const steps = [
+    { badge: "2", title: "Take 2 gummies daily", text: "For consistent support and better results." },
+    { badge: "+2", title: "Stay consistent", text: "Keep it in your daily routine for best results." },
+  ];
+  const days = [
+    { range: "Days 1–30", text: "Help kickstart your drive, energy, and mood." },
+    { range: "Days 31–60", text: "Feel more balanced, confident, and in control." },
+    { range: "Days 61–90", text: "Experience fuller benefits and lasting support with consistent daily use." },
+  ];
+  return (
+    <section className="cro2-howto" aria-labelledby="cro2-howto-title">
+      <div className="cro2-howto-inner">
+        <div className="cro2-howto-col">
+          <p className="cro2-howto-eyebrow is-red">How to use</p>
+          <h2 id="cro2-howto-title" className="cro2-howto-title">Two gummies. <em>That's it.</em></h2>
+          <div className="cro2-howto-steps">
+            {steps.map((s, i) => (
+              <div key={s.title} className={`cro2-howto-step${i === 0 ? " is-main" : ""}`}>
+                <span className="cro2-howto-badge">{s.badge}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="cro2-howto-col">
+          <p className="cro2-howto-eyebrow">The 90-day challenge</p>
+          <ol className="cro2-howto-timeline">
+            {days.map((d) => (
+              <li key={d.range}>
+                <span className="cro2-howto-dot"><CalendarDays size={22} aria-hidden /></span>
+                <div>
+                  <h3>{d.range}</h3>
+                  <p>{d.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -1638,6 +1686,9 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           </div>
         </section>
 
+
+        {/* How to use + 90-day challenge, right before the FAQ */}
+        <HowToUseSection />
 
         {/* ── 7. Objections ── */}
         {/* FAQ, its own section near the end */}

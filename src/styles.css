@@ -13104,3 +13104,70 @@
   .cro2-page .cro2-supply-head h3 { font-size: 16px; }
   .cro2-page .cro2-supply-head span { font-size: 13px; }
 }
+
+/* /cro2 How to use + 90-day challenge */
+.cro2-howto { padding: 5rem 1.5rem; background: #fff; }
+.cro2-howto-inner {
+  max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+.cro2-howto-col { padding: 0 3.5rem; }
+.cro2-howto-col:first-child { padding-left: 0; }
+.cro2-howto-col + .cro2-howto-col { border-left: 1px solid #e6dcd6; padding-right: 0; }
+.cro2-howto-eyebrow {
+  display: flex; align-items: center; gap: 18px; margin: 0 0 1.25rem;
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink);
+}
+.cro2-howto-eyebrow.is-red { color: var(--red); }
+.cro2-howto-eyebrow::before, .cro2-howto-eyebrow::after { content: ""; flex: 0 0 44px; height: 1.5px; background: #9a918b; }
+.cro2-howto-col + .cro2-howto-col .cro2-howto-eyebrow { justify-content: center; }
+.cro2-howto-col + .cro2-howto-col .cro2-howto-eyebrow::before,
+.cro2-howto-col + .cro2-howto-col .cro2-howto-eyebrow::after { flex: 1 1 0; max-width: 70px; }
+.cro2-howto-title {
+  margin: 0 0 1.6rem; font-family: "Montserrat", sans-serif; font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink);
+}
+.cro2-howto-title em { font-style: italic; color: var(--red); }
+.cro2-howto-steps { display: grid; gap: 14px; }
+.cro2-howto-step {
+  display: flex; align-items: center; gap: 20px; padding: 20px 24px; border-radius: 18px;
+  background: #f7f3f1;
+}
+.cro2-howto-step.is-main { background: linear-gradient(110deg, #fdeaec 0%, #fff6f6 100%); }
+.cro2-howto-badge {
+  flex: 0 0 auto; display: grid; place-items: center; width: 62px; height: 62px;
+  border-radius: 14px; background: #fde3e6; color: var(--red);
+  font-family: "Montserrat", sans-serif; font-size: 1.85rem; font-weight: 900; letter-spacing: -0.03em;
+}
+.cro2-howto-step > div { padding-left: 18px; border-left: 1.5px solid #e3d6d0; }
+.cro2-howto-step h3 { margin: 0 0 4px; font-family: "Montserrat", sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.cro2-howto-step p { margin: 0; font-size: 15px; line-height: 1.5; color: #4a4440; }
+.cro2-howto-timeline { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 26px; position: relative; }
+.cro2-howto-timeline::before { content: ""; position: absolute; left: 27px; top: 30px; bottom: 30px; width: 1.5px; background: #d9cfca; }
+.cro2-howto-timeline li { position: relative; display: flex; align-items: flex-start; gap: 20px; }
+.cro2-howto-dot {
+  position: relative; z-index: 1; flex: 0 0 auto; display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--red); color: #fff; box-shadow: 0 8px 18px rgba(200,16,46,0.25);
+}
+.cro2-howto-timeline h3 { margin: 4px 0 4px; font-family: "Montserrat", sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.cro2-howto-timeline p { margin: 0; font-size: 15px; line-height: 1.55; color: #4a4440; }
+@media (max-width: 900px) {
+  .cro2-howto { padding: 3.25rem 1.25rem; }
+  .cro2-howto-inner { grid-template-columns: 1fr; gap: 2.75rem; }
+  .cro2-howto-col, .cro2-howto-col:first-child { padding: 0; }
+  .cro2-howto-col + .cro2-howto-col { border-left: 0; border-top: 1px solid #e6dcd6; padding-top: 2.5rem; }
+  .cro2-howto-col:first-child .cro2-howto-eyebrow { justify-content: center; }
+  .cro2-howto-title { text-align: center; }
+}
+@media (max-width: 480px) {
+  .cro2-howto-eyebrow { font-size: 11px; letter-spacing: 0.24em; gap: 12px; }
+  .cro2-howto-eyebrow::before, .cro2-howto-eyebrow::after { flex-basis: 28px; }
+  .cro2-howto-step { gap: 14px; padding: 16px; }
+  .cro2-howto-badge { width: 52px; height: 52px; font-size: 1.55rem; }
+  .cro2-howto-step > div { padding-left: 14px; }
+  .cro2-howto-step h3, .cro2-howto-timeline h3 { font-size: 1.08rem; }
+  .cro2-howto-step p, .cro2-howto-timeline p { font-size: 14px; }
+  .cro2-howto-dot { width: 46px; height: 46px; }
+  .cro2-howto-timeline::before { left: 22px; }
+  .cro2-howto-timeline li { gap: 14px; }
+}
+.cro2-howto-title em { white-space: nowrap; }
