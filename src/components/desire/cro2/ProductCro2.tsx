@@ -2004,6 +2004,8 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         const best = BUNDLES_COUPLE[BUNDLES_COUPLE.length - 1];
         const days = (supply: string) => `${parseInt(supply, 10)} days`;
         const giftUpgrade = !hasGiftBox(variant, bundle.id);
+        // E-books this order doesn't have yet but the couple set unlocks.
+        const newBooks = FREEBIES.filter((fb) => bundle.id < fb.unlockHim && sets.id >= fb.unlockCouple);
         return (
           <div className="cro2-addon" role="dialog" aria-modal="true" aria-labelledby="cro2-addon-title" onClick={() => setUpsellOpen(false)}>
             <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
@@ -2032,10 +2034,28 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                   </ul>
                 </div>
               </div>
-              {giftUpgrade && (
-                <div className="cro2-addon-books cro2-addon-giftrow">
-                  <img src={GIFT_BOX_IMG} alt="DESIRE gift box" width={64} height={56} />
-                  <p><strong>Upgrade and it comes in the DESIRE gift box, free.</strong> Our black "One love, one desire" box, ready to give.</p>
+              {(newBooks.length > 0 || giftUpgrade) && (
+                <div className="cro2-addon-unlock">
+                  <p className="cro2-addon-unlock-title"><Gift aria-hidden /> Add it and you also get, free:</p>
+                  <div className="cro2-addon-unlock-items">
+                    {newBooks.map((fb) => (
+                      <figure key={fb.id} className="cro2-addon-unlock-item">
+                        <img src={fb.img} alt="" width={52} height={74} />
+                        <figcaption>{fb.title}</figcaption>
+                      </figure>
+                    ))}
+                    {giftUpgrade && (
+                      <figure className="cro2-addon-unlock-item is-box">
+                        <img src={GIFT_BOX_IMG} alt="" width={84} height={74} />
+                        <figcaption>DESIRE gift box</figcaption>
+                      </figure>
+                    )}
+                  </div>
+                  <p className="cro2-addon-unlock-sum">
+                    {newBooks.length > 0 && <><strong>{newBooks.length} {bundle.id > 1 ? "more " : ""}e-books</strong>{giftUpgrade ? " + " : ""}</>}
+                    {giftUpgrade && <strong>the DESIRE gift box</strong>}
+                    {newBooks.length > 0 && FREEBIES.every((fb) => sets.id >= fb.unlockCouple) && <>, so you get all {FREEBIES.length}</>}.
+                  </p>
                 </div>
               )}
               <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(sets, "couple")}>
