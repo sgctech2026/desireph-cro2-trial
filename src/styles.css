@@ -13532,3 +13532,6 @@
 .cro2-final-title { font-size: clamp(2rem, 3.6vw, 3.25rem); }
 .cro2-final-title em { white-space: nowrap; }
 @media (max-width: 480px) { .cro2-final-title em { white-space: normal; } }
+
+/* cro2: systems hero card, centered text */
+.cro2-page .cro2-sys-kicker, .cro2-page .cro2-sys-title, .cro2-page .cro2-sys-text { display: block; text-align: center; margin-left: auto; margin-right: auto; }
