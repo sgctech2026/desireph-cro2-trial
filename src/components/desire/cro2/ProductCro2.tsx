@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, Stethoscope, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, Stethoscope, ShieldCheck, ChevronRight, Smartphone, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -806,9 +806,12 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
     setCurrentImg(0);
   }, [variant]);
 
-  // Reset to the popular bundle when variant changes (couple has 2 tiers, others have 3)
+  // Reset to the popular bundle when variant changes (couple has 2 tiers, others have 3),
+  // unless a click asked for a specific tier (the couple cross-sell opens on 1 set).
+  const nextBundleRef = useRef<number | null>(null);
   useEffect(() => {
-    setSelectedBundle(variant === "couple" ? 2 : 3);
+    setSelectedBundle(nextBundleRef.current ?? (variant === "couple" ? 2 : 3));
+    nextBundleRef.current = null;
   }, [variant]);
 
   const bundle = BUNDLES.find((b) => b.id === selectedBundle) ?? BUNDLES[BUNDLES.length - 1];
@@ -833,48 +836,26 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
     };
   }, []);
 
-  // Upsell modal: shown on Check Out when a bigger bundle (with more freebies) exists.
-  const [upsellOpen, setUpsellOpen] = useState(false);
-  // Set after "Yes, upgrade" when a further tier is still on offer: the modal stays open for the next step.
-  const [upsellUpgraded, setUpsellUpgraded] = useState<string | null>(null);
+  // Estimated delivery window, worked out on the client from today's date (Metro Manila 2-4 days, provincial 4-8 days).
+  const [deliveryEta, setDeliveryEta] = useState<{ mm: string; prov: string } | null>(null);
+  useEffect(() => {
+    const day = (n: number) => { const x = new Date(); x.setDate(x.getDate() + n); return x; };
+    const range = (a: number, b: number) => {
+      const s = day(a), e = day(b);
+      const mon = (x: Date) => x.toLocaleDateString("en-US", { month: "short" });
+      return mon(s) === mon(e) ? `${mon(s)} ${s.getDate()}–${e.getDate()}` : `${mon(s)} ${s.getDate()} – ${mon(e)} ${e.getDate()}`;
+    };
+    setDeliveryEta({ mm: range(2, 4), prov: range(4, 8) });
+  }, []);
   const { ended: saleEnded, countdown: saleCountdown } = useSaleCountdown();
   const scrollToBuy = (e?: { preventDefault: () => void }) => {
     e?.preventDefault();
     document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  const unlockKey = variant === "couple" ? "unlockCouple" : "unlockHim";
-  const upsellNext = BUNDLES.find((b) => b.id === bundle.id + 1);
-  const upsellUnlocks = upsellNext
-    ? FREEBIES.filter((f) => bundle.id < f[unlockKey] && upsellNext.id >= f[unlockKey])
-    : [];
-  const productLabel =
-    variant === "her" ? "Desire for Women" :
-    variant === "couple" ? "Desire for Couple" :
-    "Desire for Men";
-
-  useEffect(() => {
-    if (!upsellOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setUpsellOpen(false); };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [upsellOpen]);
-
-  const handleCheckout = () => {
-    if (upsellNext && upsellUnlocks.length > 0) {
-      setUpsellUpgraded(null);
-      setUpsellOpen(true);
-      return;
-    }
-    checkoutWith(bundle);
-  };
+  // No upsell modal on /cro2: the bundle nudges above the CTA do that job, so checkout goes straight to the cart.
+  const handleCheckout = () => checkoutWith(bundle);
 
   const checkoutWith = (bundle: (typeof BUNDLES)[number]) => {
-    setUpsellOpen(false);
     const variantName =
       variant === "her" ? "Desire for <em>Women</em>" :
       variant === "couple" ? "Desire <em>for Couple</em>" :
@@ -1132,8 +1113,23 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                       })}
                     </div>
 
-                    {/* Freebies grid with locked/unlocked states */}
-                    <div className={`freebies-panel ${unlockedFreebies.length === totalFreebies ? "all-unlocked" : ""}`}>
+                    {(() => {
+                      const topTier = BUNDLES[BUNDLES.length - 1];
+                      const topLabel = topTier.tierLabel.toLowerCase();
+                      if (unlockedFreebies.length === 0) {
+                        return (
+                          <p className="cro2-tier-nudge">
+                            <strong>Get {totalFreebies} free e-books (worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()})</strong> and save ₱{(topTier.original - topTier.price).toLocaleString()} with {topLabel}. That's just ₱{topTier.perDay}/day.{" "}
+                            <button type="button" onClick={() => setSelectedBundle(topTier.id)}>Switch to {topLabel}</button>
+                          </p>
+                        );
+                      }
+                      return null;
+                    })()}
+
+                    {/* Freebies grid with locked/unlocked states (hidden until at least one is unlocked) */}
+                    {unlockedFreebies.length > 0 && (
+                    <div className={`freebies-panel cro2-freebies-panel ${unlockedFreebies.length === totalFreebies ? "all-unlocked" : ""}`}>
                       <div className="freebies-head">
                         <span className="freebies-title">
                           <Gift size={17} aria-hidden /> You're getting these FREE:
@@ -1168,11 +1164,39 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                         })}
                       </div>
                       {nextTier && nextUnlocks.length > 0 && (
-                        <div className="freebies-foot">
-                          🔓 Upgrade to <strong>{nextTier.tierLabel}</strong> to unlock {nextUnlocks.length} more freebie{nextUnlocks.length > 1 ? "s" : ""}.
-                        </div>
+                        <p className="cro2-freebies-more">
+                          Get all {totalFreebies} e-books (worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}) with {BUNDLES[BUNDLES.length - 1].tierLabel.toLowerCase()}.{" "}
+                          <button type="button" onClick={() => setSelectedBundle(BUNDLES[BUNDLES.length - 1].id)}>
+                            Switch to {BUNDLES[BUNDLES.length - 1].tierLabel.toLowerCase()}
+                          </button>
+                        </p>
                       )}
                     </div>
+                    )}
+
+                    {variant === "couple" ? (
+                      <div className="cro2-cross-card is-note">
+                        <Heart size={20} aria-hidden />
+                        <p>
+                          <strong>Each set = 2 bottles, one for each of you.</strong> Desire for Him (energy and drive) + Desire for Her (mood and desire). One parcel, one COD.
+                        </p>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="cro2-cross-card"
+                        onClick={() => {
+                          nextBundleRef.current = 1;
+                          setVariant("couple");
+                        }}
+                      >
+                        <Heart size={20} aria-hidden />
+                        <p>
+                          <strong>{variant === "her" ? "Want him to feel it too?" : "Want her to feel it too?"}</strong> Get the Couple Set (Him + Her) for ₱{BUNDLES_COUPLE[0].price.toLocaleString()}.
+                        </p>
+                        <ChevronRight size={20} aria-hidden className="cro2-cross-chev" />
+                      </button>
+                    )}
                   </>
                 );
               })()}
@@ -1186,6 +1210,21 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 <span className="cro2-cta-main">Order Now · Pay on Delivery</span>
                 <span className="cro2-cta-sub">{bundle.tierLabel} · ₱{bundle.price.toLocaleString()}</span>
               </button>
+
+              <p className="cro2-cod-note">Pay the rider when it arrives. Free shipping. Plain outer box.</p>
+
+              <div className="cro2-eta">
+                <p>
+                  <Truck size={19} aria-hidden />
+                  <span>
+                    Estimated delivery{deliveryEta ? <>: Metro Manila <strong>{deliveryEta.mm}</strong> · Provincial <strong>{deliveryEta.prov}</strong></> : <>: Metro Manila <strong>2–4 days</strong> · Provincial <strong>4–8 days</strong></>}
+                  </span>
+                </p>
+                <p>
+                  <Smartphone size={19} aria-hidden />
+                  <span>We'll text you to confirm. Keep your phone on so the rider can reach you.</span>
+                </p>
+              </div>
 
               <ul className="cro2-trust-line" aria-label="Why order with us">
                 <li><ShieldCheck size={15} aria-hidden /> Secure checkout</li>
@@ -1644,98 +1683,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
           </button>
         </span>
       </div>
-
-      {upsellOpen && upsellNext && (
-        <div className="cro2-upsell-backdrop" onClick={() => setUpsellOpen(false)}>
-          <div
-            className="cro2-upsell"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cro2-upsell-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="cro2-upsell-close"
-              onClick={() => setUpsellOpen(false)}
-              aria-label="Close"
-            >
-              ×
-            </button>
-
-            {upsellUpgraded ? (
-              <div className="cro2-upsell-upgraded" role="status">
-                <Check size={16} strokeWidth={3} aria-hidden /> Upgraded to {upsellUpgraded}
-              </div>
-            ) : (
-              <div className="cro2-upsell-eyebrow">Wait! Before you check out</div>
-            )}
-            <h2 id="cro2-upsell-title" className="cro2-upsell-title">
-              Unlock {upsellUnlocks.length} more FREEBIE{upsellUnlocks.length > 1 ? "S" : ""}, worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}!
-            </h2>
-            <p className="cro2-upsell-sub">
-              Only <strong>₱{(upsellNext.price - bundle.price).toLocaleString()} more</strong>. Upgrade to {upsellNext.tierLabel} and unlock everything.
-            </p>
-
-            <div className="cro2-upsell-freebies">
-              {upsellUnlocks.map((f) => (
-                <figure key={f.id} className="cro2-upsell-freebie">
-                  <img src={f.img} alt={f.title} loading="lazy" />
-                  <figcaption>{f.title}</figcaption>
-                </figure>
-              ))}
-            </div>
-
-            <div className="cro2-upsell-compare">
-              <div className="cro2-upsell-row">
-                <span className="cro2-upsell-row-label">Your order</span>
-                <span className="cro2-upsell-row-name">
-                  {productLabel} · {bundle.name}
-                  <small>{bundle.supply}</small>
-                </span>
-                <span className="cro2-upsell-row-price">
-                  ₱{bundle.price.toLocaleString()}
-                  <s>₱{bundle.original.toLocaleString()}</s>
-                </span>
-              </div>
-              <div className="cro2-upsell-row is-upgrade">
-                <span className="cro2-upsell-row-label">Upgrade</span>
-                <span className="cro2-upsell-row-name">
-                  {productLabel} · {upsellNext.name}
-                  <small>{upsellNext.supply} + {upsellUnlocks.length} free e-book{upsellUnlocks.length > 1 ? "s" : ""}</small>
-                </span>
-                <span className="cro2-upsell-row-price">
-                  ₱{upsellNext.price.toLocaleString()}
-                  <s>₱{upsellNext.original.toLocaleString()}</s>
-                </span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="cro2-upsell-yes"
-              onClick={() => {
-                const after = BUNDLES.find((b) => b.id === upsellNext.id + 1);
-                const afterUnlocks = after
-                  ? FREEBIES.filter((f) => upsellNext.id < f[unlockKey] && after.id >= f[unlockKey])
-                  : [];
-                setSelectedBundle(upsellNext.id);
-                if (after && afterUnlocks.length > 0) {
-                  // Keep the modal open and offer the next tier.
-                  setUpsellUpgraded(upsellNext.tierLabel);
-                  return;
-                }
-                checkoutWith(upsellNext);
-              }}
-            >
-              Yes, upgrade to {upsellNext.tierLabel} · ₱{upsellNext.price.toLocaleString()} →
-            </button>
-            <button type="button" className="cro2-upsell-no" onClick={() => checkoutWith(bundle)}>
-              No thanks, continue with {bundle.tierLabel} · ₱{bundle.price.toLocaleString()}
-            </button>
-          </div>
-        </div>
-      )}
 
       {zoomedFreebie && (
         <div

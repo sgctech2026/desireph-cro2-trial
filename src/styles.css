@@ -12976,3 +12976,45 @@
   .cro2-cta--cod .cro2-cta-main { font-size: 15.5px; }
   .cro2-cta--cod .cro2-cta-sub { font-size: 12px; }
 }
+
+/* /cro2 buy box nudges (replace the upsell modal) */
+.cro2-page .cro2-tier-nudge {
+  margin: 0 0 14px; padding: 14px 16px; border-radius: 14px;
+  border: 1.5px dashed #ecb9be; background: #fff6f6;
+  font-size: 14.5px; line-height: 1.55; color: #3a3330;
+}
+.cro2-page .cro2-tier-nudge strong { color: var(--ink); font-weight: 700; }
+.cro2-page .cro2-tier-nudge button,
+.cro2-page .cro2-freebies-more button {
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700;
+  color: var(--red); text-decoration: underline; text-underline-offset: 3px;
+}
+.cro2-page .cro2-freebies-panel .freebie-item.locked { opacity: 0.28; }
+.cro2-page .cro2-freebies-more { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: #4a4440; text-align: center; }
+
+.cro2-page .cro2-cross-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; margin: 0 0 16px; padding: 14px 16px;
+  border: 0; border-radius: 14px; background: #f4ecea; color: #3a3330; text-align: left; font: inherit; cursor: pointer;
+  transition: background .2s ease;
+}
+.cro2-page button.cro2-cross-card:hover { background: #efe3e0; }
+.cro2-page .cro2-cross-card > svg:first-child { flex: 0 0 auto; color: var(--red); }
+.cro2-page .cro2-cross-card p { margin: 0; flex: 1; font-size: 14.5px; line-height: 1.5; }
+.cro2-page .cro2-cross-card strong { color: var(--ink); font-weight: 700; }
+.cro2-page .cro2-cross-chev { flex: 0 0 auto; color: var(--ink); }
+.cro2-page .cro2-cross-card.is-note { cursor: default; }
+
+.cro2-page .cro2-cod-note { margin: 12px 0 14px; text-align: center; font-size: 14px; color: #5a524c; }
+.cro2-page .cro2-eta {
+  display: grid; gap: 10px; margin: 0 0 6px; padding: 14px 16px; border-radius: 14px;
+  background: #fff; border: 1px solid #ece3dc;
+}
+.cro2-page .cro2-eta p { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-size: 14px; line-height: 1.5; color: #3a3330; }
+.cro2-page .cro2-eta p svg { flex: 0 0 auto; margin-top: 1px; color: #1f8a4c; }
+.cro2-page .cro2-eta p + p svg { color: var(--ink); }
+.cro2-page .cro2-eta strong { color: var(--ink); font-weight: 700; }
+@media (max-width: 480px) {
+  .cro2-page .cro2-tier-nudge, .cro2-page .cro2-cross-card p { font-size: 13.5px; }
+  .cro2-page .cro2-eta p, .cro2-page .cro2-cod-note { font-size: 13px; }
+}
+.cro2-page .cro2-eta strong { white-space: nowrap; }
