@@ -13244,3 +13244,5 @@
 /* cro2: square story photos so the cards are shorter */
 .cro2-page .real-stories-section .story-photo { aspect-ratio: 1 / 1; }
 .cro2-page .real-stories-section .story-photo img { object-position: center 30%; }
+.cro2-page .real-stories-section .photo-headline em,
+.cro2-page .real-stories-section .quote-text em { font-style: normal; }
