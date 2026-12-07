@@ -1101,6 +1101,10 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                   : [];
                 return (
                   <>
+                    <div className="cro2-supply-head">
+                      <h3>Choose your supply</h3>
+                      <span>2 gummies a day</span>
+                    </div>
                     <div className="bundle-list">
                       {BUNDLES.map((b) => {
                         const isActive = selectedBundle === b.id;
