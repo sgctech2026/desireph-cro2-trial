@@ -2003,6 +2003,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         const addPrice = sets.price - bundle.price;
         const best = BUNDLES_COUPLE[BUNDLES_COUPLE.length - 1];
         const days = (supply: string) => `${parseInt(supply, 10)} days`;
+        const giftUpgrade = !hasGiftBox(variant, bundle.id);
         return (
           <div className="cro2-addon" role="dialog" aria-modal="true" aria-labelledby="cro2-addon-title" onClick={() => setUpsellOpen(false)}>
             <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
@@ -2010,7 +2011,15 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
               <p className="cro2-addon-eyebrow">Wait, before you check out</p>
               <h3 id="cro2-addon-title" className="cro2-addon-title">Want {other === "her" ? "her" : "him"} to <em>feel it too?</em></h3>
               <div className="cro2-addon-card">
-                <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={140} height={140} />
+                {giftUpgrade ? (
+                  <span className="cro2-addon-card-media">
+                    <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={140} height={140} />
+                    <img className="cro2-addon-card-gift" src={GIFT_BOX_IMG} alt="" width={70} height={61} />
+                    <span className="cro2-addon-card-gifttag">+ Gift box</span>
+                  </span>
+                ) : (
+                  <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={140} height={140} />
+                )}
                 <div className="cro2-addon-card-body">
                   <p className="cro2-addon-card-text">Add <strong>{upsellSets > 1 ? `${upsellSets} ` : ""}{otherName}</strong> ({upsellSets} {upsellSets > 1 ? "bottles" : "bottle"}, {days(sets.supply)}) to the same parcel for just</p>
                   <div className="cro2-addon-prices">
@@ -2021,10 +2030,15 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                   <ul className="cro2-addon-perks">
                     <li><Truck aria-hidden /> No extra shipping</li>
                     <li><Wallet aria-hidden /> One COD</li>
-                    {!hasGiftBox(variant, bundle.id) && <li className="is-gift"><Gift aria-hidden /> Free gift box</li>}
                   </ul>
                 </div>
               </div>
+              {giftUpgrade && (
+                <div className="cro2-addon-books cro2-addon-giftrow">
+                  <img src={GIFT_BOX_IMG} alt="DESIRE gift box" width={64} height={56} />
+                  <p><strong>Upgrade and it comes in the DESIRE gift box, free.</strong> Our black "One love, one desire" box, ready to give.</p>
+                </div>
+              )}
               <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(sets, "couple")}>
                 Yes, add {upsellSets > 1 ? `${upsellSets} ` : ""}{otherName} · ₱{addPrice.toLocaleString()} <ArrowRight aria-hidden />
               </button>

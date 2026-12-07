@@ -14203,3 +14203,19 @@
 .cro2-page .cro2-giftbox-banner { background: linear-gradient(90deg, #fbf4ee, #fdecee); border: 1px solid rgba(200, 16, 46, 0.18); color: #3a332f; }
 .cro2-page .cro2-giftbox-banner strong { color: #c8102e; }
 .cro2-page .cro2-giftbox-banner img { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+
+/* cro2 pop-up: gift box as part of the 1-bottle upgrade */
+.cro2-addon-card-media { position: relative; flex: 0 0 140px; width: 140px; padding-right: 18px; border-right: 1px solid rgba(26, 18, 16, 0.15); box-sizing: content-box; }
+.cro2-addon-card-media > img:first-child { display: block; width: 140px; height: 140px; object-fit: contain; }
+.cro2-addon .cro2-addon-card-gift { position: absolute; right: 6px; bottom: -4px; width: 72px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3)); }
+.cro2-addon-card-gifttag { position: absolute; top: -4px; left: -6px; padding: 3px 9px; border-radius: 999px; background: #c8102e; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 4px 10px rgba(200, 16, 46, 0.3); }
+.cro2-addon .cro2-addon-giftrow { background: linear-gradient(90deg, #fbf4ee, #fdecee); border-style: solid; }
+.cro2-addon .cro2-addon-giftrow img { flex: 0 0 auto; width: 58px; height: auto; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25)); }
+@media (max-width: 480px) {
+  .cro2-addon-card-media { flex-basis: 70px; width: 70px; padding-right: 10px; }
+  .cro2-addon-card-media > img:first-child { width: 70px; height: 84px; }
+  .cro2-addon .cro2-addon-card-gift { width: 44px; right: 2px; bottom: -6px; }
+  .cro2-addon-card-gifttag { font-size: 9.5px; padding: 2px 6px; left: -4px; top: -8px; }
+  .cro2-addon .cro2-addon-giftrow img { width: 46px; }
+  .cro2-addon .cro2-addon-giftrow p { font-size: 12px; }
+}
