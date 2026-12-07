@@ -2014,7 +2014,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 {giftUpgrade ? (
                   <span className="cro2-addon-card-media">
                     <img src={other === "her" ? BOTTLE_HER : BOTTLE_HIM} alt="" width={140} height={140} />
-                    <img className="cro2-addon-card-gift" src={GIFT_BOX_IMG} alt="" width={70} height={61} />
                     <span className="cro2-addon-card-gifttag">+ Gift box</span>
                   </span>
                 ) : (
