@@ -13535,3 +13535,22 @@
 
 /* cro2: systems hero card, centered text */
 .cro2-page .cro2-sys-kicker, .cro2-page .cro2-sys-title, .cro2-page .cro2-sys-text { display: block; text-align: center; margin-left: auto; margin-right: auto; }
+
+/* cro2: final CTA as a rounded card on the cream background (not full width); FAQ on white */
+.cro2-page .cro2-faq-section { background: #fff; }
+.cro2-final { background: var(--cream); padding: 4rem 1.25rem; overflow: visible; }
+.cro2-final::after { display: none; }
+.cro2-final-inner {
+  overflow: hidden; border-radius: 28px;
+  padding: 4rem 3.5rem;
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 90px),
+    radial-gradient(55% 90% at 78% 55%, rgba(225, 25, 47, 0.55), transparent 70%),
+    radial-gradient(40% 70% at 0% 0%, rgba(160, 10, 25, 0.55), transparent 70%),
+    linear-gradient(120deg, #3a0208 0%, #1a0104 45%, #4a0610 100%);
+  box-shadow: 0 24px 60px rgba(90, 0, 12, 0.3);
+}
+@media (max-width: 900px) {
+  .cro2-final { padding: 2.5rem 14px; }
+  .cro2-final-inner { padding: 2.25rem 1.25rem 2rem; border-radius: 22px; }
+}
