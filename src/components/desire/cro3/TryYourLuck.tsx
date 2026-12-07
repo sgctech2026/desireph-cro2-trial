@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
-// /cro3 only: full-screen "Try Your Luck" pop-up. Opens ~3s after the page loads,
-// once per browser session (add ?luck=1 to the URL to see it again).
+// /cro3 only: full-screen "Try Your Luck" pop-up. Opens ~3s after every page load.
 // The shopper flips the 4 mystery cards; three of them show the heart gummy, so every
 // player matches 3 and wins LUCK_PRIZE. For now the prize is only shown, not applied at checkout.
 
 // Prize shown to every player. Not yet deducted at checkout.
 export const LUCK_PRIZE = "₱100 OFF";
 
-const SEEN_KEY = "cro3_luck_seen";
 const OPEN_DELAY_MS = 3000;
 const HEART = "/images/cro3/gummy-heart.webp";
 const BOLT = "/images/cro3/gummy-bolt.webp";
@@ -28,20 +26,7 @@ export function TryYourLuck() {
   const flips = useRef(0);
 
   useEffect(() => {
-    const force = new URLSearchParams(window.location.search).get("luck") === "1";
-    try {
-      if (!force && sessionStorage.getItem(SEEN_KEY)) return;
-    } catch {
-      /* storage blocked: still show it */
-    }
-    const t = window.setTimeout(() => {
-      setOpen(true);
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {
-        /* ignore */
-      }
-    }, OPEN_DELAY_MS);
+    const t = window.setTimeout(() => setOpen(true), OPEN_DELAY_MS);
     return () => window.clearTimeout(t);
   }, []);
 
