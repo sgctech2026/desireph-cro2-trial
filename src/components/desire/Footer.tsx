@@ -172,6 +172,13 @@ function Cro2Footer({ onCtaClick }: { onCtaClick: (e: { preventDefault: () => vo
           </div>
         </div>
 
+        <div className="cro2-footer-bottom">
+          <p>Copyright © 2026 Desire Philippines.</p>
+          <div className="cro2-footer-legal">
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms-of-sale">Terms of sale</a>
+          </div>
+        </div>
         <div className="cro2-footer-certs">
           <img
             src="https://desirephilippines.b-cdn.net/HomePage%20V2/6th%20-%20The%20Science%20Behind/24.webp"
@@ -179,14 +186,6 @@ function Cro2Footer({ onCtaClick }: { onCtaClick: (e: { preventDefault: () => vo
             loading="lazy"
             decoding="async"
           />
-        </div>
-
-        <div className="cro2-footer-bottom">
-          <p>Copyright © 2026 Desire Philippines.</p>
-          <div className="cro2-footer-legal">
-            <a href="/privacy">Privacy policy</a>
-            <a href="/terms-of-sale">Terms of sale</a>
-          </div>
         </div>
       </div>
     </footer>
