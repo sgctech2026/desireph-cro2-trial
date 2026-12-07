@@ -783,35 +783,32 @@ function ScienceProofSection({ countdown, onClick, variant }: { countdown: strin
 const MESSENGER_URL = "https://m.me/DesireGummiesPH";
 function CommitmentSection() {
   return (
-    <section className="cro2-commit" aria-labelledby="cro2-commit-title">
-      <div className="cro2-commit-card">
-        <div className="cro2-commit-shield" aria-hidden>
-          <ShieldCheck size={150} strokeWidth={1.4} />
+    <section className="cro2-promise" aria-labelledby="cro2-promise-title">
+      <div className="cro2-promise-inner">
+        <div className="cro2-promise-head">
+          <span className="cro2-promise-badge" aria-hidden><ShieldCheck size={30} strokeWidth={1.8} /></span>
+          <p className="cro2-eyebrow">Our commitment to you</p>
+          <h2 id="cro2-promise-title" className="cro2-promise-title">Give it 30 days. <em>We'll be right here.</em></h2>
         </div>
-        <div className="cro2-commit-body">
-          <p className="cro2-commit-eyebrow">Our</p>
-          <h2 id="cro2-commit-title" className="cro2-commit-title">Commitment to <em>you</em></h2>
-          <ul className="cro2-commit-list">
-            <li>
-              <span className="cro2-commit-icon"><CalendarDays size={26} aria-hidden /></span>
-              <div>
-                <h3>We Commit When You Commit.</h3>
-                <p>Take Desire daily, follow the guide, and give your body the full 30 days.</p>
-              </div>
-            </li>
-            <li>
-              <span className="cro2-commit-icon"><MessageCircle size={26} aria-hidden /></span>
-              <div>
-                <h3>Still Not Feeling It? Talk to Us.</h3>
-                <p>If you took it daily for 30 days and still don’t feel a positive change in your mood, energy, or drive, we’ll respond within 24 hours and help make it right.</p>
-              </div>
-            </li>
-          </ul>
-          <a className="cro2-commit-btn" href={MESSENGER_URL} target="_blank" rel="noopener noreferrer">
+        <div className="cro2-promise-grid">
+          <article className="cro2-promise-card">
+            <span className="cro2-promise-icon"><CalendarDays size={22} aria-hidden /></span>
+            <h3>We commit when you commit.</h3>
+            <p>Take Desire daily, follow the guide, and give your body the full 30 days.</p>
+          </article>
+          <article className="cro2-promise-card">
+            <span className="cro2-promise-icon"><MessageCircle size={22} aria-hidden /></span>
+            <h3>Still not feeling it? Talk to us.</h3>
+            <p>If you took it daily for 30 days and still don’t feel a positive change in your mood, energy, or drive, we’ll respond within 24 hours and help make it right.</p>
+          </article>
+        </div>
+        <div className="cro2-promise-cta">
+          <a className="cro2-promise-btn" href={MESSENGER_URL} target="_blank" rel="noopener noreferrer">
             <svg className="cro2-commit-msgr" viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.88.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm6 7.46-2.94 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.18.69.63Z"/></svg>
-            <span>Message Us on Messenger</span>
-            <ArrowRight size={20} aria-hidden />
+            <span>Message us on Messenger</span>
+            <ArrowRight size={18} aria-hidden />
           </a>
+          <p className="cro2-promise-note">We reply within 24 hours.</p>
         </div>
       </div>
     </section>

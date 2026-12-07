@@ -13595,3 +13595,52 @@
 .cro2-footer .cro2-footer-certs img { height: auto; aspect-ratio: 1344 / 274; }
 .cro2-page .brand-values-section .brand-values-content { padding-top: 160px !important; }
 @media (max-width: 768px) { .cro2-page .brand-values-section .brand-values-content { padding-top: 104px !important; } }
+
+/* cro2: Our commitment to you (redesign: light, sentence case, matches the other sections) */
+.cro2-promise { background: #fff; padding: 4.5rem 1.25rem; font-family: 'Montserrat', sans-serif; }
+.cro2-promise-inner { max-width: 980px; margin: 0 auto; }
+.cro2-promise-head { text-align: center; margin-bottom: 2.25rem; }
+.cro2-promise-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; margin-bottom: 1rem; border-radius: 50%;
+  background: #fdf0f0; color: var(--red);
+  box-shadow: 0 0 0 8px rgba(219, 38, 38, 0.06);
+}
+.cro2-promise-head .cro2-eyebrow { margin-bottom: 0.75rem; }
+.cro2-promise-title {
+  margin: 0; font-size: clamp(1.85rem, 3.3vw, 2.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+  color: var(--ink); text-transform: none;
+}
+.cro2-promise-title em { color: var(--red); }
+.cro2-promise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cro2-promise-card {
+  padding: 1.75rem 1.75rem 1.85rem; border-radius: 20px;
+  background: #fff; border: 1px solid #efe7e3; box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+}
+.cro2-promise-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 12px; margin-bottom: 1rem;
+  background: #fdf0f0; color: var(--red);
+}
+.cro2-promise-card h3 { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: 800; color: var(--ink); text-transform: none; }
+.cro2-promise-card p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: #5a514b; }
+.cro2-promise-cta { margin-top: 2rem; text-align: center; }
+.cro2-promise-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 28px; border-radius: 999px;
+  background: linear-gradient(180deg, #e0192f 0%, #a30b1b 100%);
+  box-shadow: 0 10px 26px rgba(225, 25, 47, 0.35);
+  color: #fff; font-size: 1rem; font-weight: 800; text-decoration: none; text-transform: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.cro2-promise-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(225, 25, 47, 0.45); }
+.cro2-promise-btn .cro2-commit-msgr { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: #fff; color: #c8102e; }
+.cro2-promise-note { margin: 0.75rem 0 0; font-size: 13px; color: #8a817b; }
+@media (max-width: 768px) {
+  .cro2-promise { padding: 3rem 14px; }
+  .cro2-promise-grid { grid-template-columns: 1fr; gap: 12px; }
+  .cro2-promise-card { padding: 1.35rem 1.25rem; border-radius: 16px; }
+  .cro2-promise-card h3 { font-size: 1.05rem; }
+  .cro2-promise-card p { font-size: 0.92rem; }
+  .cro2-promise-btn { display: flex; justify-content: center; white-space: nowrap; font-size: 0.95rem; padding: 14px 18px; }
+}
