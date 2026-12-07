@@ -77,6 +77,9 @@ const FREEBIES = [
   { id: "ebook-6", title: "The Art of Seduction for Couples", kind: "E-Book", img: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/E-books/ChatGPT%20Image%20May%2013%2C%202026%2C%2003_46_54%20PM%20(1).webp", unlockHim: 3, unlockCouple: 2 },
 ] as const;
 const FREEBIES_TOTAL_WORTH = 2500;
+// DESIRE gift box (cut-out). Comes with 2+ bottles and with every Couple set.
+const GIFT_BOX_IMG = "/images/cro2/gift-box.webp";
+const hasGiftBox = (variant: string, bundleId: number) => variant === "couple" || bundleId >= 2;
 
 
 // Cut-out jar images (transparent background), same ones the homepage hero uses.
@@ -1334,6 +1337,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                                     </span>
                                   ) : null;
                                 })()}
+                                {hasGiftBox(variant, b.id) && (
+                                  <span className="cro2-bundle-giftbox">
+                                    <img src={GIFT_BOX_IMG} alt="" width={22} height={19} loading="lazy" /> + FREE gift box
+                                  </span>
+                                )}
                               </div>
                               <div className="bundle-prices">
                                 <div className="bundle-price">₱{b.price.toLocaleString()}</div>
@@ -1351,7 +1359,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                       if (unlockedFreebies.length === 0) {
                         return (
                           <p className="cro2-tier-nudge">
-                            <strong>Get {totalFreebies} free e-books (worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()})</strong> and save ₱{(topTier.original - topTier.price).toLocaleString()} with {topLabel}. That's just ₱{topTier.perDay}/day.{" "}
+                            <strong>Get {totalFreebies} free e-books (worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}) + a free gift box</strong> and save ₱{(topTier.original - topTier.price).toLocaleString()} with {topLabel}. That's just ₱{topTier.perDay}/day.{" "}
                             <button type="button" onClick={() => setSelectedBundle(topTier.id)}>Switch to {topLabel}</button>
                           </p>
                         );
@@ -1370,6 +1378,12 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                           {unlockedFreebies.length} of {totalFreebies} — Worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}
                         </span>
                       </div>
+                      {hasGiftBox(variant, selectedBundle) && (
+                        <div className="cro2-giftbox-banner">
+                          <img src={GIFT_BOX_IMG} alt="DESIRE gift box" width={96} height={84} loading="lazy" />
+                          <p><strong>Plus the DESIRE gift box, free.</strong> Your order comes packed in our black "One love, one desire" box. Ready to give.</p>
+                        </div>
+                      )}
                       <div className="freebies-grid cro2-freebies-row">
                         {FREEBIES.map((f) => {
                           const unlocked = selectedBundle >= f[unlockKey];
@@ -2007,6 +2021,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                   <ul className="cro2-addon-perks">
                     <li><Truck aria-hidden /> No extra shipping</li>
                     <li><Wallet aria-hidden /> One COD</li>
+                    {!hasGiftBox(variant, bundle.id) && <li className="is-gift"><Gift aria-hidden /> Free gift box</li>}
                   </ul>
                 </div>
               </div>
@@ -2021,7 +2036,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     <span className="cro2-addon-best-body">
                       <span className="cro2-addon-best-kicker">Make it a Couple Set:</span>
                       <strong>{best.id} Him + {best.id} Her</strong>
-                      <span className="cro2-addon-best-meta">₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books</span>
+                      <span className="cro2-addon-best-meta">₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books · gift box</span>
                     </span>
                     <ArrowRight className="cro2-addon-best-arrow" aria-hidden />
                   </button>

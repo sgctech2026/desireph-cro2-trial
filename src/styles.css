@@ -14182,3 +14182,24 @@
 @media (max-width: 480px) {
   .cro2-addon .cro2-addon-no { padding: 13px 14px; font-size: 14.5px; }
 }
+
+/* cro2: DESIRE gift box (2+ bottles, every couple set) */
+.cro2-page .cro2-bundle-giftbox { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 5px; padding: 3px 10px 3px 6px; border-radius: 8px; background: #1a1210; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.cro2-page .cro2-bundle-giftbox img { width: 22px; height: auto; display: block; }
+.cro2-page .cro2-giftbox-banner { display: flex; align-items: center; gap: 14px; margin: 4px 0 12px; padding: 10px 14px; border-radius: 14px; background: linear-gradient(90deg, #1a1210, #3a1218); color: #f3ebe6; }
+.cro2-page .cro2-giftbox-banner img { flex: 0 0 auto; width: 84px; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.cro2-page .cro2-giftbox-banner p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.cro2-page .cro2-giftbox-banner strong { color: #fff; font-weight: 800; }
+.cro2-addon-perks li.is-gift { color: #c8102e; font-weight: 700; }
+.cro2-addon-perks li.is-gift svg { color: #c8102e; }
+@media (max-width: 480px) {
+  .cro2-page .cro2-bundle-giftbox { font-size: 11px; padding: 2px 7px 2px 5px; gap: 4px; }
+  .cro2-page .cro2-bundle-giftbox img { width: 18px; }
+  .cro2-page .cro2-giftbox-banner { gap: 10px; padding: 8px 12px; }
+  .cro2-page .cro2-giftbox-banner img { width: 64px; }
+  .cro2-page .cro2-giftbox-banner p { font-size: 12px; }
+}
+.cro2-page .cro2-bundle-giftbox { background: #f4efe9; color: #1a1210; border: 1px solid rgba(26, 18, 16, 0.14); }
+.cro2-page .cro2-giftbox-banner { background: linear-gradient(90deg, #fbf4ee, #fdecee); border: 1px solid rgba(200, 16, 46, 0.18); color: #3a332f; }
+.cro2-page .cro2-giftbox-banner strong { color: #c8102e; }
+.cro2-page .cro2-giftbox-banner img { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
