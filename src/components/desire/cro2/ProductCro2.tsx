@@ -1,6 +1,6 @@
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, type LucideIcon } from "lucide-react";
+import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, Smartphone, Banknote, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
 import { addToCart } from "@/lib/cartStore";
@@ -1251,6 +1251,15 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
 
               <p className="cro2-cod-note">Pay the rider when it arrives. Free shipping. Plain outer box.</p>
 
+              {variant !== "couple" && (
+                <p className="cro2-gift-note">
+                  <Gift size={19} aria-hidden />
+                  <span>
+                    <strong>{variant === "her" ? "Buying it for your wife?" : "Buying it for your husband?"}</strong> Order under your own name and number. It arrives in a plain box, so it can be a surprise.
+                  </span>
+                </p>
+              )}
+
               <div className="cro2-eta">
                 <p>
                   <Truck size={19} aria-hidden />
@@ -1264,10 +1273,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                 </p>
               </div>
 
-              <ul className="cro2-trust-line" aria-label="Why order with us">
-                <li><ShieldCheck size={15} aria-hidden /> Secure checkout</li>
-                <li><Package size={15} aria-hidden /> Discreet packaging</li>
-                <li><Wallet size={15} aria-hidden /> Cash on delivery</li>
+              <ul className="cro2-trust-icons" aria-label="Why order with us">
+                <li><Banknote size={22} aria-hidden /> Cash on Delivery</li>
+                <li><Truck size={22} aria-hidden /> Free shipping</li>
+                <li><Package size={22} aria-hidden /> Discreet box</li>
+                <li><ShieldCheck size={22} aria-hidden /> Lab tested</li>
               </ul>
 
 
