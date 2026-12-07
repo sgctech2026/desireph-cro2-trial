@@ -14158,3 +14158,20 @@
   .cro2-addon .cro2-addon-eyebrow { padding: 0 34px; gap: 8px; letter-spacing: 0.1em; white-space: nowrap; }
   .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { width: 14px; }
 }
+
+/* cro2 checkout: one-time offer box */
+.co2-offer { position: relative; margin-top: 16px; padding: 22px 14px 14px; border: 2px dashed #e5c26a; border-radius: 14px; background: #fff8e6; }
+.co2-offer-tag { position: absolute; top: -12px; left: 14px; padding: 3px 10px; border-radius: 4px; background: #9a6b12; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.co2-offer-check { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e5c26a; border-radius: 10px; background: #fff; cursor: pointer; }
+.co2-offer-check input { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: #c8102e; cursor: pointer; }
+.co2-offer-check span { font-size: 15px; font-weight: 800; color: #1a1210; }
+.co2-offer-check em { font-style: normal; color: #c8102e; }
+.co2-offer-body { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.co2-offer-body img { flex: 0 0 72px; width: 72px; height: 72px; object-fit: contain; border-radius: 10px; background: #f3ebe0; }
+.co2-offer-body p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #4a423d; }
+.co2-offer-body s { color: #8a817b; }
+@media (max-width: 480px) {
+  .co2-offer-check span { font-size: 14px; }
+  .co2-offer-body img { flex-basis: 60px; width: 60px; height: 60px; }
+  .co2-offer-body p { font-size: 12.5px; }
+}

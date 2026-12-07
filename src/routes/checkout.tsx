@@ -139,11 +139,46 @@ function LocationCombobox({
 
 /* ── Checkout Page ────────────────────────────────────── */
 
+// /cro2 only: one-time checkout offer for a single 1-bottle Him/Her order.
+// Ticking it turns the order into a Couple 1 Set at the bottle price + CRO2_OFFER_PRICE.
+const CRO2_OFFER_PRICE = 599;
+const CRO2_OFFER_IMG = {
+  her: "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/27.webp",
+  him: "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/26.webp",
+};
+const CRO2_COUPLE_IMG = "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/3.webp";
+
 function CheckoutPage() {
-  const items = useCart();
+  const cartItems = useCart();
   const navigate = useNavigate();
   const { restore, from } = Route.useSearch();
   const isCro2 = from === "cro2";
+  const [offerOn, setOfferOn] = useState(false);
+  const offerBase = cartItems.length === 1 ? cartItems[0] : null;
+  const offer =
+    isCro2 && offerBase && offerBase.qty === 1 && offerBase.bundleSize === 1 &&
+    (offerBase.variant === "him" || offerBase.variant === "her")
+      ? {
+          other: offerBase.variant === "him" ? ("her" as const) : ("him" as const),
+          regular: offerBase.basePrice,
+          item: {
+            ...offerBase,
+            id: "couple-1",
+            variant: "couple" as const,
+            bundleId: 1,
+            bundleSize: 1,
+            isBundle: false,
+            name: "Desire <em>for Couple</em>",
+            meta: "1 Set (1 Men + 1 Women) · 30-day supply",
+            tag: "For Couple",
+            unitPrice: offerBase.unitPrice + CRO2_OFFER_PRICE,
+            originalPrice: offerBase.originalPrice * 2, // same as Couple 1 Set on /cro2 (₱3,596)
+            image: CRO2_COUPLE_IMG,
+            bundleLabel: "1 Bottle Men + 1 Bottle Women",
+          },
+        }
+      : null;
+  const items = offer && offerOn ? [offer.item] : cartItems;
 
   // Restore a cart from an abandoned-cart email link
   // (?restore=1%20M:1,2%20WM:2). Rebuild it, replace the current cart, then
@@ -540,6 +575,22 @@ function CheckoutPage() {
                   <p className="co2-pay-meta">Pay the rider when your parcel arrives. Nothing to pay now.</p>
                 </div>
               </div>
+
+              {offer && (
+                <div className="co2-offer">
+                  <span className="co2-offer-tag">One-time offer</span>
+                  <label className="co2-offer-check">
+                    <input type="checkbox" checked={offerOn} onChange={(e) => setOfferOn(e.target.checked)} />
+                    <span>Yes! Add <em>{offer.other === "her" ? "Desire for Her" : "Desire for Him"}</em> for just ₱{fmt(CRO2_OFFER_PRICE)}</span>
+                  </label>
+                  <div className="co2-offer-body">
+                    <img src={CRO2_OFFER_IMG[offer.other]} alt="" width={72} height={72} loading="lazy" />
+                    <p>
+                      {offer.other === "her" ? "Her" : "His"} own formula, so you can take the 30-day challenge together. Regular <s>₱{fmt(offer.regular)}</s>. Ships in the same parcel, no extra shipping. Only on this page.
+                    </p>
+                  </div>
+                </div>
+              )}
 
               <button type="submit" className="co2-place" disabled={!canPlaceOrder || submitting} aria-disabled={!canPlaceOrder || submitting}>
                 <span className="co2-place-main">{submitting ? "Placing order…" : "Place order"}</span>
