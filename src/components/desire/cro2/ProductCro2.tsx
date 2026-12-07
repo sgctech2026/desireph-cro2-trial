@@ -772,7 +772,7 @@ function ScienceProofSection({ countdown, onClick, variant }: { countdown: strin
           ))}
         </ul>
         <div className="cro2-sci-lab">
-          <LabTestedBadge variant={variant} showFullResultsLink compact layout="card" />
+          <Link to="/our-science" className="cro2-sci-lab-btn">See our lab results <ChevronRight size={18} strokeWidth={2.5} aria-hidden /></Link>
         </div>
 
         <div className="cro2-sci-certs">

@@ -13303,3 +13303,11 @@
   .cro2-sci-stat-num { font-size: 2.1rem; }
   .cro2-sci-stat-label { font-size: 0.85rem; }
 }
+.cro2-sci-lab-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 12px 22px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: #fff; color: var(--ink);
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.cro2-sci-lab-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
