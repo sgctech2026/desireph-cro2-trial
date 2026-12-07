@@ -13876,3 +13876,33 @@
   .cro2-page .cro2-comp-toggle svg { transition: transform .25s ease; }
   .cro2-page .cro2-comp-toggle svg.is-up { transform: rotate(180deg); }
 }
+
+/* cro2 six systems on phones: a stacked list, icon left, name + text right, number top right */
+@media (max-width: 768px) {
+  .cro2-page .cro2-sys-grid {
+    display: flex; flex-direction: column; gap: 10px;
+    margin: 14px 0 0; padding: 0; overflow: visible;
+  }
+  .cro2-page .cro2-sys-card {
+    flex: none; position: relative;
+    display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; row-gap: 3px; align-items: start;
+    padding: 14px 46px 14px 14px; border-radius: 18px;
+    background: #fff; border: 1px solid #f1e9e6; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  }
+  .cro2-page .cro2-sys-card:hover { transform: none; }
+  .cro2-page .cro2-sys-card-head { display: contents; }
+  .cro2-page .cro2-sys-card-head::after { display: none; }
+  .cro2-page .cro2-sys-card-icon {
+    grid-column: 1; grid-row: 1 / span 2; align-self: center;
+    width: 52px; height: 52px; border-radius: 14px;
+    background: #fdf0f0; box-shadow: 0 4px 10px rgba(200, 16, 46, 0.12);
+  }
+  .cro2-page .cro2-sys-card-icon svg { width: 24px; height: 24px; }
+  .cro2-page .cro2-sys-card-name { grid-column: 2; grid-row: 1; font-size: 1.05rem; font-weight: 800; }
+  .cro2-page .cro2-sys-card-desc { grid-column: 2; grid-row: 2; font-size: 13px; line-height: 1.45; }
+  .cro2-page .cro2-sys-card-num {
+    position: absolute; top: 14px; right: 14px; margin: 0; padding: 0;
+    font-size: 1rem; font-weight: 800; color: #c4baba;
+  }
+  .cro2-page .cro2-sys .cro2-swipe-hint { display: none; }
+}
