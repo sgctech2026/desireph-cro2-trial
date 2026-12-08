@@ -369,9 +369,20 @@ function CheckoutPage() {
     city !== null &&
     barangay !== null;
 
+  // Short order label on the /cro2 Place Order button, e.g. "3 Bottles" or "Couple 2 Sets".
+  const placeLabel = items.length === 1
+    ? items[0].variant === "couple"
+      ? `Couple ${items[0].bundleSize} ${items[0].bundleSize > 1 ? "Sets" : "Set"}`
+      : `${items[0].bundleSize} ${items[0].bundleSize > 1 ? "Bottles" : "Bottle"}`
+    : "";
+
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canPlaceOrder || submitting) return;
+    if (!canPlaceOrder || submitting) {
+      // The /cro2 button stays clickable while the form is incomplete, so say what is missing.
+      if (isCro2 && !submitting) toast.error("Please fill in your name, mobile number and delivery address first.");
+      return;
+    }
 
     /* ── Validate phone ── */
     let cleanPhone = phone.trim().replace(/[\s\-()]/g, "");
@@ -639,9 +650,9 @@ function CheckoutPage() {
                 </div>
               )}
 
-              <button type="submit" className="co2-place" disabled={!canPlaceOrder || submitting} aria-disabled={!canPlaceOrder || submitting}>
-                <span className="co2-place-main">{submitting ? "Placing order…" : "Place order"}</span>
-                <span className="co2-place-sub">Pay ₱{fmt(total)} on delivery</span>
+              <button type="submit" className={`co2-place${canPlaceOrder ? "" : " is-incomplete"}`} disabled={submitting} aria-disabled={!canPlaceOrder || submitting}>
+                <span className="co2-place-main">{submitting ? "Placing order…" : "Place Order · Pay on Delivery"}</span>
+                <span className="co2-place-sub">{placeLabel ? `${placeLabel} · ` : ""}₱{fmt(total)}</span>
               </button>
 
               <ul className="co2-trust">
