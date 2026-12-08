@@ -702,10 +702,16 @@ function ClinicalStatsSection() {
   );
 }
 
-export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: ProductVariant } = {}) {
+// onVariantChange: the shop is one URL (/products/desire-for-men?variant=her|couple); the route keeps ?variant= in step with the tabs.
+export function ProductDesireMen({
+  initialVariant = "him",
+  onVariantChange,
+}: { initialVariant?: ProductVariant; onVariantChange?: (v: ProductVariant) => void } = {}) {
   const navigate = useNavigate();
   const [currentImg, setCurrentImg] = useState(0);
   const [variant, setVariant] = useState<ProductVariant>(initialVariant);
+  // URL changed (back/forward, or a link with ?variant=): follow it.
+  useEffect(() => { setVariant(initialVariant); }, [initialVariant]);
   const [selectedBundle, setSelectedBundle] = useState(initialVariant === "couple" ? 2 : 3);
   const [zoomedFreebie, setZoomedFreebie] = useState<{ img: string; title: string } | null>(null);
   const { d, h, m } = useCountdown(48);
@@ -929,7 +935,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
                     onClick={() => {
                       const v2 = v.id as ProductVariant;
                       setVariant(v2);
-                      navigate({ to: VARIANT_ROUTES[v2] as "/products/desire-for-men" });
+                      if (onVariantChange) onVariantChange(v2);
+                      else navigate({ to: VARIANT_ROUTES[v2] as "/products/desire-for-men" });
                     }}
                     aria-pressed={variant === v.id}
                     type="button"
