@@ -660,8 +660,16 @@ function CheckoutPage() {
             {items.length === 0 && <p className="co2-empty">Your cart is empty. <Link to={shopPath}>Go back to the shop</Link></p>}
             {items.map((item) => (
               <div key={item.id} className="co2-item">
-                <div className="co2-item-img">
-                  <img src={item.image} alt="" loading="lazy" decoding="async" />
+                <div className={`co2-item-img${item.variant === "couple" ? " is-jars" : ""}`}>
+                  {item.variant === "couple" ? (
+                    <span className={`co2-item-jars n-${item.bundleSize > 1 ? 2 : 1}`} aria-hidden>
+                      {(item.bundleSize > 1 ? ["him", "him", "her", "her"] as const : ["him", "her"] as const).map((v, i) => (
+                        <img key={i} src={CRO2_OFFER_IMG[v]} alt="" width={40} height={40} />
+                      ))}
+                    </span>
+                  ) : (
+                    <img src={item.image} alt="" loading="lazy" decoding="async" />
+                  )}
                   <span className="co2-item-qty">{item.qty}</span>
                 </div>
                 <div className="co2-item-info">
