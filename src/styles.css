@@ -15248,3 +15248,8 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 }
 /* cro2/cro3: six gallery slides (gift box is slide 5), so six thumbnails in one row */
 .cro2-page .cro2-gallery .pdp-thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; }
+/* cro2/cro3: Light Labs card stands out more as a button: thicker red border, tinted fill, red "See results", red chevron circle */
+.cro2-page .lab-card { border: 2px solid #c8102e; background: linear-gradient(180deg, #fff 0%, #fdeef0 100%); box-shadow: 0 8px 20px rgba(200, 16, 46, 0.12); }
+.cro2-page .lab-card:hover { border-color: #9e0a20; box-shadow: 0 10px 24px rgba(200, 16, 46, 0.2); }
+.cro2-page .lab-card-link { color: #c8102e; font-weight: 700; text-decoration-thickness: 1.5px; }
+.cro2-page .lab-card-chev { box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 999px; background: #c8102e; color: #fff; }
