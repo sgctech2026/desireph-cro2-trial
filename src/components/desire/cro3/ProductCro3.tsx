@@ -1271,7 +1271,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
                             ? [...Array(b.id).fill(BOTTLE_HIM), ...Array(b.id).fill(BOTTLE_HER)]
                             : Array.from({ length: b.id }, () => (variant === "her" ? BOTTLE_HER : BOTTLE_HIM));
                         return (
-                          <div key={b.id}>
+                          <div key={b.id} className={`cro2-bundle-wrap${isActive ? " is-active" : ""}`}>
                             <div
                               className={`bundle-card cro2-bundle-card ${isActive ? "active" : ""}`}
                               onClick={() => setSelectedBundle(b.id)}
@@ -1329,12 +1329,9 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
                                   );
                                 })()}
                             </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {(() => {
+                            {isActive && (
+                              <div className="cro2-bundle-extra">
+{(() => {
                       const topTier = BUNDLES[BUNDLES.length - 1];
                       const topLabel = topTier.tierLabel.toLowerCase();
                       if (unlockedFreebies.length === 0) {
@@ -1347,8 +1344,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
                       }
                       return null;
                     })()}
-
-                    {/* Freebies: one row — gift box (when included) | stacked e-book covers + count | worth (all 6) or "get all 6" */}
+{/* Freebies: one row — gift box (when included) | stacked e-book covers + count | worth (all 6) or "get all 6" */}
                     {unlockedFreebies.length > 0 && (() => {
                       const allIn = unlockedFreebies.length === totalFreebies;
                       const top = BUNDLES[BUNDLES.length - 1];
@@ -1381,6 +1377,16 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
                         </div>
                       );
                     })()}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    
+
+                    
 
                     {variant === "couple" ? (
                       <div className="cro2-cross-card is-note">

@@ -15199,3 +15199,22 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 
 /* cro2/cro3: the selected bundle drops its "+ free e-books + gift box" chip; the FREE box below shows it instead */
 .cro2-page .cro2-bundle-card.active .cro2-bundle-chips { display: none; }
+
+/* cro2/cro3: the FREE box (or the 1-bottle upgrade nudge) sits inside the selected bundle's frame.
+   The wrapper takes over the red border/shadow; the card and the extra panel share it. */
+.cro2-page .cro2-bundle-wrap.is-active { border: 2px solid #c8102e; border-radius: 20px; background: #fdeef0; box-shadow: 0 14px 34px rgba(200, 16, 46, 0.14); }
+.cro2-page .cro2-bundle-wrap.is-active > .cro2-bundle-card { border-color: transparent; box-shadow: none; border-radius: 18px 18px 0 0; }
+.cro2-page .cro2-bundle-extra { padding: 0 12px 14px; }
+.cro2-page .cro2-bundle-extra .cro2-free2 { margin: 0; }
+.cro2-page .cro2-bundle-extra .cro2-free2-title { font-size: 14.5px; margin-bottom: 8px; }
+.cro2-page .cro2-bundle-extra .cro2-free2-row { background: #fff; border-width: 1.5px; }
+.cro2-page .cro2-bundle-extra .cro2-tier-nudge { margin: 0; }
+.cro2-page .bundle-list .cro2-bundle-wrap.is-active > .bundle-card.cro2-bundle-card.active { border-color: transparent; box-shadow: none; border-radius: 18px 18px 0 0; }
+.cro2-page .cro2-bundle-wrap.is-active > .cro2-bundle-card { border-color: transparent !important; box-shadow: none !important; }
+.cro2-page .cro2-bundle-extra .cro2-free2-item { flex: 1 1 0; min-width: 0; }
+.cro2-page .cro2-bundle-extra .cro2-free2-text strong { white-space: normal; }
+.cro2-page .cro2-bundle-extra .cro2-free2-box { width: 52px; }
+.cro2-page .cro2-bundle-extra .cro2-free2-books { width: 54px; }
+.cro2-page .cro2-bundle-extra .cro2-free2-text strong { font-size: 13.5px; line-height: 1.15; }
+.cro2-page .cro2-bundle-extra .cro2-free2-text em { font-size: 12.5px; }
+.cro2-page .cro2-bundle-extra .cro2-free2-row { gap: 10px; }
