@@ -702,7 +702,8 @@ function ClinicalStatsSection() {
   );
 }
 
-export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: ProductVariant } = {}) {
+// variantPath: when set (the archived copy at /shop-old), the For Him/Her/Couple tabs stay on that path (?variant=) instead of opening the shop URLs.
+export function ProductDesireMen({ initialVariant = "him", variantPath }: { initialVariant?: ProductVariant; variantPath?: "/shop-old" } = {}) {
   const navigate = useNavigate();
   const [currentImg, setCurrentImg] = useState(0);
   const [variant, setVariant] = useState<ProductVariant>(initialVariant);
@@ -929,7 +930,8 @@ export function ProductDesireMen({ initialVariant = "him" }: { initialVariant?: 
                     onClick={() => {
                       const v2 = v.id as ProductVariant;
                       setVariant(v2);
-                      navigate({ to: VARIANT_ROUTES[v2] as "/products/desire-for-men" });
+                      if (variantPath) navigate({ to: variantPath, search: v2 === "him" ? {} : { variant: v2 } });
+                      else navigate({ to: VARIANT_ROUTES[v2] as "/products/desire-for-men" });
                     }}
                     aria-pressed={variant === v.id}
                     type="button"

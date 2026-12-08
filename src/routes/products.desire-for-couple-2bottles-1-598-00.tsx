@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ProductDesireMen } from "./products";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute(
-  "/products/desire-for-couple-2bottles-1-598-00",
-)({
-  head: () => ({
-    meta: [
-      { title: "Desire for Couple, 2-Bottle Bundle (₱1,598)" },
-      {
-        name: "description",
-        content:
-          "Desire for Couple: 1 Bottle Men + 1 Bottle Women for ₱1,598. Daily wellness gummies for Filipino couples.",
-      },
-      { property: "og:title", content: "Desire for Couple Bundle" },
-      {
-        property: "og:description",
-        content: "Couple bundle: ₱1,598. Backed by research. Free, discreet shipping.",
-      },
-    ],
-  }),
-  component: () => <ProductDesireMen initialVariant="couple" />,
+// Old couple product URL (still in ads and links): the shop is one page now, so it opens
+// /products/desire-for-men?variant=couple, keeping fbclid, utm_* and any other query params.
+export const Route = createFileRoute("/products/desire-for-couple-2bottles-1-598-00")({
+  beforeLoad: ({ search }) => {
+    throw redirect({
+      to: "/products/desire-for-men",
+      search: { ...(search as Record<string, unknown>), variant: "couple" },
+      replace: true,
+    });
+  },
+  component: () => null,
 });
