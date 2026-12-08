@@ -14915,3 +14915,8 @@
 @media (max-width: 640px) {
   .cro2-page .pdp-hero { padding-top: 0; }
 }
+
+/* cro2/cro3 mobile: proof-strip titles on one line with "..." too */
+@media (max-width: 640px) {
+  .cro2-proof-strip li > div > strong { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
