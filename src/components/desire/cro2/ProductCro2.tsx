@@ -1957,7 +1957,9 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
               <p className="cro2-addon-eyebrow"><span>Wait, before you check out</span></p>
               <h3 id="cro2-addon-title" className="cro2-addon-title">Make it <em>{days} days</em> for both of you?</h3>
               <div className="cro2-addon-card">
-                <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={140} height={140} />
+                <span className={`cro2-addon-jars n-${1}`} aria-hidden>
+                  {[...Array(1).fill(BOTTLE_HIM), ...Array(1).fill(BOTTLE_HER)].map((src, i) => <img key={i} src={src} alt="" width={80} height={80} />)}
+                </span>
                 <div className="cro2-addon-card-body">
                   <p className="cro2-addon-card-text">Add <strong>one more set</strong> (1 Him + 1 Her) to the same parcel for just</p>
                   <div className="cro2-addon-prices">
@@ -2057,7 +2059,9 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
               {/* Same order as the Yes button (the matching Couple bundle), shown as a bundle card. */}
               <p className="cro2-addon-or">or, for the best bonding</p>
               <button type="button" className="cro2-addon-best" onClick={() => checkoutWith(sets, "couple")}>
-                <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={120} height={120} />
+                <span className={`cro2-addon-jars n-${sets.id}`} aria-hidden>
+                  {[...Array(sets.id).fill(BOTTLE_HIM), ...Array(sets.id).fill(BOTTLE_HER)].map((src, i) => <img key={i} src={src} alt="" width={80} height={80} />)}
+                </span>
                 <span className="cro2-addon-best-body">
                   <span className="cro2-addon-best-kicker">Make it a Couple Set:</span>
                   <strong>{sets.id} Him + {sets.id} Her</strong>

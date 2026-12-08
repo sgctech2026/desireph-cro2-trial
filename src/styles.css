@@ -14642,3 +14642,61 @@
 .co2-offer.is-on .co2-offer-check input { accent-color: #1e8e3e; }
 .co2-offer.is-on .co2-offer-check em { color: #1e8e3e; }
 .co2-offer.is-on .co2-offer-body img { background: #e1f3e6; }
+
+/* cro2/cro3 pop-up: couple offers show the actual jars (1+1 or 2+2) instead of the couple photo */
+.cro2-addon-jars { flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: center; box-sizing: content-box; }
+.cro2-addon-jars img { position: relative; display: block; width: auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.22)); }
+.cro2-addon-jars img + img { margin-left: -14px; }
+.cro2-addon-jars.n-2 img + img { margin-left: -22px; }
+.cro2-addon-jars.n-2 img:nth-child(3) { margin-left: -10px; }
+.cro2-addon-card > .cro2-addon-jars { width: 112px; padding-right: 16px; border-right: 1px solid rgba(26, 18, 16, 0.15); }
+.cro2-addon-card > .cro2-addon-jars img { height: 82px; }
+.cro2-addon .cro2-addon-best > .cro2-addon-jars { width: 110px; }
+.cro2-addon .cro2-addon-best > .cro2-addon-jars img { height: 62px; }
+.cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img { height: 52px; }
+.cro2-addon .cro2-addon-best > .cro2-addon-jars img { transition: transform 0.25s ease; }
+.cro2-addon .cro2-addon-best:hover > .cro2-addon-jars img, .cro2-addon .cro2-addon-best:focus-visible > .cro2-addon-jars img { transform: translateY(-2px); }
+@media (max-width: 640px) {
+  .cro2-addon-card > .cro2-addon-jars { width: 72px; padding-right: 10px; }
+  .cro2-addon-card > .cro2-addon-jars img { height: 56px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars { width: 76px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars img { height: 46px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img { height: 38px; }
+  .cro2-addon-jars.n-2 img + img { margin-left: -18px; }
+}
+.co2-offer-jars { flex: 0 0 72px; width: 72px; height: 72px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; border-radius: 10px; background: #f3ebe0; }
+.co2-offer-jars img { width: auto; height: 50px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2)); }
+.co2-offer-jars img + img { margin-left: -12px; }
+.co2-offer.is-on .co2-offer-jars { background: #e1f3e6; }
+@media (max-width: 480px) {
+  .co2-offer-jars { flex-basis: 60px; width: 60px; height: 60px; }
+  .co2-offer-jars img { height: 42px; }
+}
+.co2-offer-body .co2-offer-jars img { flex: 0 0 auto; width: auto; height: 50px; border-radius: 0; background: none; object-fit: contain; }
+@media (max-width: 480px) { .co2-offer-body .co2-offer-jars img { height: 42px; } }
+.cro2-addon .cro2-addon-best > .cro2-addon-jars { flex-direction: row; gap: 0; }
+@media (min-width: 641px) {
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars { width: 118px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img { height: 46px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img + img { margin-left: -18px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img:nth-child(3) { margin-left: -8px; }
+}
+@media (max-width: 640px) {
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars { width: 84px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img { height: 34px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img + img { margin-left: -14px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img:nth-child(3) { margin-left: -6px; }
+}
+@media (min-width: 641px) {
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars { width: 132px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img { height: 44px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img + img { margin-left: -24px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img:nth-child(3) { margin-left: -12px; }
+}
+@media (max-width: 640px) {
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars { width: 96px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img { height: 32px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img + img { margin-left: -18px; }
+  .cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 img:nth-child(3) { margin-left: -8px; }
+}
+.cro2-addon .cro2-addon-best > .cro2-addon-jars.n-2 { width: auto; min-width: 0; }

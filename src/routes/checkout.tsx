@@ -624,7 +624,14 @@ function CheckoutPage() {
                     <span>Yes! Add {offer.lead}<em>{offer.what}</em> for just ₱{fmt(offer.add)}</span>
                   </label>
                   <div className="co2-offer-body">
-                    <img src={offer.img} alt="" width={72} height={72} loading="lazy" />
+                    {offer.kind === "couple" ? (
+                      <span className="co2-offer-jars" aria-hidden>
+                        <img src={CRO2_OFFER_IMG.him} alt="" width={60} height={60} />
+                        <img src={CRO2_OFFER_IMG.her} alt="" width={60} height={60} />
+                      </span>
+                    ) : (
+                      <img src={offer.img} alt="" width={72} height={72} loading="lazy" />
+                    )}
                     <p>
                       {offer.blurb} Regular <s>₱{fmt(offer.regular)}</s>. Ships in the same parcel, no extra shipping. Only on this page.
                     </p>
