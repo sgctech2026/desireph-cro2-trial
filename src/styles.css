@@ -15236,3 +15236,5 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
   .cro2-page .bundle-list .cro2-bottles.count-4 img { height: 35px; }
   .cro2-page .bundle-list .cro2-bottles.count-4 img + img { margin-left: -18px; }
 }
+/* cro2/cro3: no white line under the selected card (its gradient was repeating into the transparent bottom border) */
+.cro2-page .bundle-list .cro2-bundle-wrap.is-active > .bundle-card.cro2-bundle-card { background-origin: border-box !important; background-repeat: no-repeat !important; }
