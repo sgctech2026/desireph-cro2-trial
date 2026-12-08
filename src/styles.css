@@ -14937,3 +14937,50 @@
   .cro2-page .cro2-sci::after { left: -25%; right: -25%; height: 30px; }
   .cro2-page .cro2-sci::before { left: -25%; right: -25%; height: 30px; }
 }
+
+/* cro2/cro3: How to use, redesigned to the mockup (centered head, gummy dose card, 90-day challenge box) */
+.cro2-howto2 { padding: 4.5rem 1.25rem; background: #fff; }
+.cro2-howto2-inner { max-width: 880px; margin: 0 auto; text-align: center; }
+.cro2-howto2-eyebrow { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 0 0.9rem; color: var(--red); font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; }
+.cro2-howto2-eyebrow::before, .cro2-howto2-eyebrow::after { content: ""; width: 56px; height: 2px; background: var(--red); }
+.cro2-howto2-title { margin: 0 0 2rem; font-family: "Montserrat", sans-serif; font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.cro2-howto2-title em { font-style: normal; color: var(--red); }
+.cro2-howto2-dose { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 0 auto 2.75rem; text-align: left; }
+.cro2-howto2-img { flex: 0 0 auto; display: grid; place-items: center; width: 220px; height: 150px; border-radius: 24px; background: #fdeef1; overflow: hidden; }
+.cro2-howto2-img img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 70%, transparent 100%); }
+.cro2-howto2-dose-text { padding-left: 28px; border-left: 1.5px solid #e3d6d0; }
+.cro2-howto2-dose-text h3 { margin: 0 0 6px; font-family: "Montserrat", sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); text-transform: none; }
+.cro2-howto2-dose-text h3 em { font-style: normal; color: var(--red); }
+.cro2-howto2-dose-text p { margin: 0; font-size: 1.05rem; color: #4a4440; }
+.cro2-howto2-challenge { position: relative; padding: 46px 20px 26px; border: 1.5px solid #f4d9dd; border-radius: 26px; background: linear-gradient(180deg, #fdeef0 0%, #fff7f8 100%); }
+.cro2-howto2-pill { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; margin: 0; transform: translateY(-50%); }
+.cro2-howto2-pill::before, .cro2-howto2-pill::after { content: ""; flex: 1; height: 2px; background: var(--red); }
+.cro2-howto2-pill span { padding: 10px 34px; border-radius: 999px; background: linear-gradient(180deg, #d81a33, #b00d26); color: #fff; font-family: "Montserrat", sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.cro2-howto2-days { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.cro2-howto2-days li { padding: 0 18px; }
+.cro2-howto2-days li + li { border-left: 1.5px solid #e8d3d6; }
+.cro2-howto2-dot { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-bottom: 10px; border-radius: 50%; background: var(--red); color: #fff; }
+.cro2-howto2-dot svg { width: 24px; height: 24px; }
+.cro2-howto2-days h3 { margin: 0 0 6px; font-family: "Montserrat", sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--ink); text-transform: none; }
+.cro2-howto2-days p { margin: 0; font-size: 15px; line-height: 1.45; color: #4a4440; }
+@media (max-width: 640px) {
+  .cro2-howto2 { padding: 3rem 1rem; }
+  .cro2-howto2-eyebrow { gap: 12px; font-size: 11.5px; letter-spacing: 0.26em; }
+  .cro2-howto2-eyebrow::before, .cro2-howto2-eyebrow::after { width: 34px; }
+  .cro2-howto2-title { margin-bottom: 1.5rem; font-size: 1.85rem; }
+  .cro2-howto2-dose { gap: 14px; margin-bottom: 2.25rem; }
+  .cro2-howto2-img { width: 118px; height: 88px; border-radius: 18px; }
+  .cro2-howto2-dose-text { padding-left: 14px; }
+  .cro2-howto2-dose-text h3 { font-size: 1.2rem; }
+  .cro2-howto2-dose-text p { font-size: 13.5px; line-height: 1.4; }
+  .cro2-howto2-challenge { padding: 36px 6px 18px; border-radius: 20px; }
+  .cro2-howto2-pill span { padding: 8px 18px; font-size: 12px; letter-spacing: 0.1em; }
+  .cro2-howto2-days li { padding: 0 6px; }
+  .cro2-howto2-dot { width: 38px; height: 38px; margin-bottom: 8px; }
+  .cro2-howto2-dot svg { width: 19px; height: 19px; }
+  .cro2-howto2-days h3 { font-size: 0.98rem; white-space: nowrap; }
+  .cro2-howto2-days p { font-size: 12.5px; }
+}
+@media (max-width: 640px) {
+  .cro2-howto2-title { font-size: clamp(1.4rem, 7vw, 1.75rem); white-space: nowrap; letter-spacing: -0.025em; }
+}
