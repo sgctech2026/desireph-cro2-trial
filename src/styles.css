@@ -15106,3 +15106,8 @@
   .cro2-chat-fab-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cro2-chat-fab-icon { width: 28px; height: 28px; }
 }
+
+/* cro2/cro3 mobile: "What's holding your intimacy back" section full width, square corners */
+@media (max-width: 640px) {
+  .cro2-page .pdp-silent.cro2-pick { margin-left: 0; margin-right: 0; width: auto; max-width: none; border-radius: 0; border-left: 0; border-right: 0; }
+}
