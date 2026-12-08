@@ -1931,27 +1931,26 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
       <Footer cro2={{ onCtaClick: scrollToBuy }} />
 
       {/* Mobile sticky checkout bar */}
-      <div className="pdp-mobile-sticky" role="region" aria-label="Quick checkout">
-        <div className="pdp-mobile-sticky-info">
-          {!saleEnded && saleCountdown && (
-            <span className="cro2-sticky-timer">12.12 Sale ends in <strong>{saleCountdown}</strong></span>
-          )}
-          <span className="pdp-mobile-sticky-title">{bundle.name}</span>
-          <span className="pdp-mobile-sticky-price">
-            ₱{bundle.price.toLocaleString()}
-            <span className="pdp-mobile-sticky-original">₱{bundle.original.toLocaleString()}</span>
-          </span>
-        </div>
-        <span className="pdp-mobile-sticky-btn-wrap">
-          <button
-            type="button"
-            className="pdp-mobile-sticky-btn"
-            onClick={handleCheckout}
-            aria-label="Check out"
-          >
-            CHECKOUT
+      <div className="pdp-mobile-sticky cro2-sticky" role="region" aria-label="Quick checkout">
+        {!saleEnded && saleCountdown && (
+          <p className="cro2-sticky-sale">
+            <Clock aria-hidden /> 12.12 Sale ends in <strong>{saleCountdown}</strong>
+          </p>
+        )}
+        <div className="cro2-sticky-row">
+          <div className="cro2-sticky-info">
+            <span className="cro2-sticky-title">
+              {variant === "couple" ? `Couple ${bundle.tierLabel}` : bundle.name} <span aria-hidden>•</span> {bundle.supply}
+            </span>
+            <span className="cro2-sticky-price">
+              <strong>₱{bundle.price.toLocaleString()}</strong>
+              <s>₱{bundle.original.toLocaleString()}</s>
+            </span>
+          </div>
+          <button type="button" className="cro2-sticky-btn" onClick={handleCheckout} aria-label="Check out">
+            Checkout <ArrowRight aria-hidden />
           </button>
-        </span>
+        </div>
       </div>
 
       {upsellOpen && coupleUpgrade && (() => {
