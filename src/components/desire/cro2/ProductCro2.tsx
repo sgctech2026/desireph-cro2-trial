@@ -1990,7 +1990,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
         const sets = BUNDLES_COUPLE[upsellSets - 1];
         const otherRegular = BUNDLES_HIM[upsellSets - 1].price;
         const addPrice = sets.price - bundle.price;
-        const best = BUNDLES_COUPLE[BUNDLES_COUPLE.length - 1];
         const days = (supply: string) => `${parseInt(supply, 10)} days`;
         const giftUpgrade = !hasGiftBox(variant, bundle.id);
         // E-books this order doesn't have yet but the couple set unlocks.
@@ -2050,20 +2049,17 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
               <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(sets, "couple")}>
                 Yes, add {upsellSets > 1 ? `${upsellSets} ` : ""}{otherName} · ₱{addPrice.toLocaleString()} <ArrowRight aria-hidden />
               </button>
-              {best.id !== sets.id && (
-                <>
-                  <p className="cro2-addon-or">or, for the best bonding</p>
-                  <button type="button" className="cro2-addon-best" onClick={() => checkoutWith(best, "couple")}>
-                    <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={120} height={120} />
-                    <span className="cro2-addon-best-body">
-                      <span className="cro2-addon-best-kicker">Make it a Couple Set:</span>
-                      <strong>{best.id} Him + {best.id} Her</strong>
-                      <span className="cro2-addon-best-meta">₱{best.price.toLocaleString()} · {days(best.supply)} for both of you · {FREEBIES.length} free e-books · gift box</span>
-                    </span>
-                    <ArrowRight className="cro2-addon-best-arrow" aria-hidden />
-                  </button>
-                </>
-              )}
+              {/* Same order as the Yes button (the matching Couple bundle), shown as a bundle card. */}
+              <p className="cro2-addon-or">or, for the best bonding</p>
+              <button type="button" className="cro2-addon-best" onClick={() => checkoutWith(sets, "couple")}>
+                <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={120} height={120} />
+                <span className="cro2-addon-best-body">
+                  <span className="cro2-addon-best-kicker">Make it a Couple Set:</span>
+                  <strong>{sets.id} Him + {sets.id} Her</strong>
+                  <span className="cro2-addon-best-meta">₱{sets.price.toLocaleString()} · {days(sets.supply)} for both of you · {FREEBIES.filter((fb) => sets.id >= fb.unlockCouple).length} free e-books · gift box</span>
+                </span>
+                <ArrowRight className="cro2-addon-best-arrow" aria-hidden />
+              </button>
               <button type="button" className="cro2-addon-no" onClick={() => checkoutWith(bundle)}>
                 No thanks, continue with my order
               </button>
