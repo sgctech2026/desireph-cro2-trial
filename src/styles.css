@@ -15092,3 +15092,6 @@
 
 /* cro2/cro3 Our promise cards: on hover the icon stays red (box gets a slightly deeper pink), never white */
 .cro2-page .brand-values-section .bv-card:hover .bv-icon { background: #fbe1e4; color: var(--red); border-color: rgba(219, 38, 38, 0.45); box-shadow: 0 8px 18px rgba(219, 38, 38, 0.18); }
+
+/* cro2/cro3 final CTA: jars now orbit via FinalJarsOrbit (JS); drop the old CSS swap animation */
+.cro2-final-jars .is-him, .cro2-final-jars .is-her { animation: none; }

@@ -2,6 +2,7 @@
 // put /cro3-only style changes under .cro3-page so /cro2 stays as it is.
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { FinalJarsOrbit } from "@/components/desire/cro2/FinalJarsOrbit";
 import { Brain, Heart, Zap, Activity, Droplet, Flame, Sun, Shield, Award, Package, Lock, TrendingUp, BedDouble, Smile, FlaskConical, Check, FileBadge, Truck, Clock, ArrowRight, Droplets, Sparkles, BatteryLow, Thermometer, Frown, Snail, Hourglass, ArrowDown, Plus, Gift, Wallet, ShieldCheck, ChevronRight, ChevronLeft, ChevronDown, Play, Smartphone, Banknote, CalendarDays, Star, MessageCircle, BatteryMedium, type LucideIcon } from "lucide-react";
 import { ProductNav } from "@/components/desire/ProductNav";
 import { Footer } from "@/components/desire/Footer";
@@ -1928,10 +1929,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
                 </p>
               )}
             </div>
-            <div className="cro2-final-jars" aria-hidden>
-              <img className="is-her" src={BOTTLE_HER} alt="" loading="lazy" decoding="async" />
-              <img className="is-him" src={BOTTLE_HIM} alt="" loading="lazy" decoding="async" />
-            </div>
+            <FinalJarsOrbit him={BOTTLE_HIM} her={BOTTLE_HER} />
           </div>
         </section>
       </main>
