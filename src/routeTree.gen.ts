@@ -22,7 +22,6 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OurScienceRouteImport } from './routes/our-science'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as ProductsRouteImport } from './routes/products'
-import { Route as ShopOldRouteImport } from './routes/shop-old'
 import { Route as ApiDownloadRouteImport } from './routes/api/download'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsDesireForCouple2bottles159800RouteImport } from './routes/products.desire-for-couple-2bottles-1-598-00'
@@ -94,11 +93,6 @@ const ProductsRoute = ProductsRouteImport.update({
   path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopOldRoute = ShopOldRouteImport.update({
-  id: '/shop-old',
-  path: '/shop-old',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiDownloadRoute = ApiDownloadRouteImport.update({
   id: '/api/download',
   path: '/api/download',
@@ -140,7 +134,6 @@ export interface FileRoutesByFullPath {
   '/our-science': typeof OurScienceRoute
   '/our-story': typeof OurStoryRoute
   '/products': typeof ProductsRouteWithChildren
-  '/shop-old': typeof ShopOldRoute
   '/api/download': typeof ApiDownloadRoute
   '/products/desire-for-couple-2bottles-1-598-00': typeof ProductsDesireForCouple2bottles159800Route
   '/products/desire-for-men': typeof ProductsDesireForMenRoute
@@ -160,7 +153,6 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/our-science': typeof OurScienceRoute
   '/our-story': typeof OurStoryRoute
-  '/shop-old': typeof ShopOldRoute
   '/api/download': typeof ApiDownloadRoute
   '/products/desire-for-couple-2bottles-1-598-00': typeof ProductsDesireForCouple2bottles159800Route
   '/products/desire-for-men': typeof ProductsDesireForMenRoute
@@ -182,7 +174,6 @@ export interface FileRoutesById {
   '/our-science': typeof OurScienceRoute
   '/our-story': typeof OurStoryRoute
   '/products': typeof ProductsRouteWithChildren
-  '/shop-old': typeof ShopOldRoute
   '/api/download': typeof ApiDownloadRoute
   '/products/desire-for-couple-2bottles-1-598-00': typeof ProductsDesireForCouple2bottles159800Route
   '/products/desire-for-men': typeof ProductsDesireForMenRoute
@@ -205,7 +196,6 @@ export interface FileRouteTypes {
     | '/our-science'
     | '/our-story'
     | '/products'
-    | '/shop-old'
     | '/api/download'
     | '/products/desire-for-couple-2bottles-1-598-00'
     | '/products/desire-for-men'
@@ -225,7 +215,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/our-science'
     | '/our-story'
-    | '/shop-old'
     | '/api/download'
     | '/products/desire-for-couple-2bottles-1-598-00'
     | '/products/desire-for-men'
@@ -246,7 +235,6 @@ export interface FileRouteTypes {
     | '/our-science'
     | '/our-story'
     | '/products'
-    | '/shop-old'
     | '/api/download'
     | '/products/desire-for-couple-2bottles-1-598-00'
     | '/products/desire-for-men'
@@ -268,7 +256,6 @@ export interface RootRouteChildren {
   OurScienceRoute: typeof OurScienceRoute
   OurStoryRoute: typeof OurStoryRoute
   ProductsRoute: typeof ProductsRouteWithChildren
-  ShopOldRoute: typeof ShopOldRoute
   ApiDownloadRoute: typeof ApiDownloadRoute
 }
 
@@ -365,13 +352,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shop-old': {
-      id: '/shop-old'
-      path: '/shop-old'
-      fullPath: '/shop-old'
-      preLoaderRoute: typeof ShopOldRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/download': {
       id: '/api/download'
       path: '/api/download'
@@ -443,7 +423,6 @@ const rootRouteChildren: RootRouteChildren = {
   OurScienceRoute: OurScienceRoute,
   OurStoryRoute: OurStoryRoute,
   ProductsRoute: ProductsRouteWithChildren,
-  ShopOldRoute: ShopOldRoute,
   ApiDownloadRoute: ApiDownloadRoute,
 }
 export const routeTree = rootRouteImport

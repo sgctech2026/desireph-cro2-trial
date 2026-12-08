@@ -28,9 +28,9 @@ import {
 
 export const Route = createFileRoute("/checkout")({
   // Opt-in: /checkout?from=cro2 (or cro3) shows the CRO checkout layout. Plain /checkout is unchanged.
-  validateSearch: (search: Record<string, unknown>): { restore?: string; from?: "cro2" | "cro3" | "shop" } => ({
+  validateSearch: (search: Record<string, unknown>): { restore?: string; from?: "cro2" | "cro3" } => ({
     restore: typeof search.restore === "string" ? search.restore : undefined,
-    ...(search.from === "cro2" || search.from === "cro3" || search.from === "shop" ? { from: search.from } : {}),
+    ...(search.from === "cro2" || search.from === "cro3" ? { from: search.from } : {}),
   }),
   head: () => ({
     meta: [
@@ -219,8 +219,8 @@ function CheckoutPage() {
   const cartItems = useCart();
   const navigate = useNavigate();
   const { restore, from } = Route.useSearch();
-  const isCro2 = from === "cro2" || from === "cro3" || from === "shop";
-  const shopPath = from === "cro3" ? "/cro3" : from === "shop" ? "/products/desire-for-men" : "/cro2";
+  const isCro2 = from === "cro2" || from === "cro3";
+  const shopPath = from === "cro3" ? "/cro3" : "/cro2";
   const [offerOn, setOfferOn] = useState(false);
   const offerBase = cartItems.length === 1 ? cartItems[0] : null;
   const offer = isCro2 && offerBase && offerBase.qty === 1 ? buildCro2Offer(offerBase) : null;

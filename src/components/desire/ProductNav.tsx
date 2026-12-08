@@ -29,7 +29,7 @@ function Logo() {
 }
 
 // cartFrom (CRO pages only): the cart icon opens /cart?from=cro2|cro3. Without it the link is plain /cart, as before.
-export function ProductNav({ cartFrom }: { cartFrom?: "cro2" | "cro3" | "shop" } = {}) {
+export function ProductNav({ cartFrom }: { cartFrom?: "cro2" | "cro3" } = {}) {
   const { pathname } = useLocation();
   const cartItems = useCart();
   const CART_COUNT = cartItems.reduce((sum, i) => sum + i.qty, 0);

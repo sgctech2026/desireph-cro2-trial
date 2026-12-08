@@ -888,19 +888,10 @@ function HeroQuotes({ variant }: { variant: ProductVariant }) {
   );
 }
 
-// from: "cro2" on /cro2, "shop" on the shop URL (/products/desire-for-men), so cart and checkout lead back to the right page.
-// onVariantChange: the route keeps ?variant= in the URL in step with the For Him/Her/Couple tabs.
-export function ProductCro2({
-  initialVariant = "him",
-  from = "cro2",
-  onVariantChange,
-}: { initialVariant?: ProductVariant; from?: "cro2" | "shop"; onVariantChange?: (v: ProductVariant) => void } = {}) {
+export function ProductCro2({ initialVariant = "him" }: { initialVariant?: ProductVariant } = {}) {
   const navigate = useNavigate();
   const [currentImg, setCurrentImg] = useState(0);
-  const [variant, setVariantState] = useState<ProductVariant>(initialVariant);
-  const setVariant = (v: ProductVariant) => { setVariantState(v); onVariantChange?.(v); };
-  // URL changed (back/forward, or a link with ?variant=): follow it.
-  useEffect(() => { setVariantState(initialVariant); }, [initialVariant]);
+  const [variant, setVariant] = useState<ProductVariant>(initialVariant);
   const [selectedBundle, setSelectedBundle] = useState(initialVariant === "couple" ? 2 : 3);
   const [zoomedFreebie, setZoomedFreebie] = useState<{ img: string; title: string } | null>(null);
   // Phones: the video testimonials are four small tiles; tapping one opens it big, with sound.
@@ -1041,7 +1032,7 @@ export function ProductCro2({
     });
     setUpsellOpen(false);
     document.body.style.overflow = "";
-    void navigate({ to: "/checkout", search: { from } }).then(() => window.scrollTo(0, 0));
+    void navigate({ to: "/checkout", search: { from: "cro2" } }).then(() => window.scrollTo(0, 0));
   };
 
   // Phones: the gallery is a swipeable row of slides (scroll-snap) with dots instead of thumbnails.
@@ -1110,7 +1101,7 @@ export function ProductCro2({
       {/* Section 1: Sale bar with live countdown */}
       <SaleBar />
 
-      <ProductNav cartFrom={from} />
+      <ProductNav cartFrom="cro2" />
 
       <main className="pdp-main cro2-page">
         {/* Section 3: Hero */}

@@ -22,9 +22,8 @@ const resolveCartImage = (item: CartItem) => {
 
 const fmt = (n: number) => n.toLocaleString("en-PH");
 
-export function Cro2Cart({ from = "cro2" }: { from?: "cro2" | "cro3" | "shop" } = {}) {
-  // from=shop: the shop (/products/desire-for-men) now uses the /cro2 design and this cart.
-  const shopPath = from === "cro3" ? "/cro3" : from === "shop" ? "/products/desire-for-men" : "/cro2";
+export function Cro2Cart({ from = "cro2" }: { from?: "cro2" | "cro3" } = {}) {
+  const shopPath = from === "cro3" ? "/cro3" : "/cro2";
   const navigate = useNavigate();
   const items = useCart();
   const [pendingChange, setPendingChange] = useState<{ item: CartItem; delta: number } | null>(null);

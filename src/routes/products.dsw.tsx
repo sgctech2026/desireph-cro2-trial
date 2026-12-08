@@ -1,14 +1,21 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { ProductDesireMen } from "./products";
 
-// Old her product URL (still in ads and links): the shop is one page now, so it opens
-// /products/desire-for-men?variant=her, keeping fbclid, utm_* and any other query params.
 export const Route = createFileRoute("/products/dsw")({
-  beforeLoad: ({ search }) => {
-    throw redirect({
-      to: "/products/desire-for-men",
-      search: { ...(search as Record<string, unknown>), variant: "her" },
-      replace: true,
-    });
-  },
-  component: () => null,
+  head: () => ({
+    meta: [
+      { title: "Desire for Women, Daily Gummies for Mood, Energy & Connection" },
+      {
+        name: "description",
+        content:
+          "Desire for Women: clinically-backed daily gummies that help Filipino women feel lighter, more present, and more connected.",
+      },
+      { property: "og:title", content: "Desire for Women, Daily Gummies" },
+      {
+        property: "og:description",
+        content: "Backed by research. Loved by Filipino women. Free, discreet shipping.",
+      },
+    ],
+  }),
+  component: () => <ProductDesireMen initialVariant="her" />,
 });
