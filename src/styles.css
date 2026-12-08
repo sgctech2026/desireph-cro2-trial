@@ -14779,3 +14779,12 @@
 @media (max-width: 640px) {
   html:has(.cro2-page), html:has(.cro2-page) body { overflow-x: clip; }
 }
+
+/* cro2/cro3 mobile: "Six systems" cards stack as you scroll (each card sticks under the nav and the next one slides over it).
+   overflow:hidden on the section/main would stop sticky, so they use clip instead. */
+@media (max-width: 640px) {
+  .cro2-page.pdp-main { overflow-x: clip; overflow-y: visible; }
+  .cro2-page .cro2-sys { overflow: clip; }
+  .cro2-page .cro2-sys-grid { gap: 14px; padding-bottom: 8px; }
+  .cro2-page .cro2-sys-card { position: sticky; top: calc(88px + var(--i, 0) * 12px); background: #fff; box-shadow: 0 -4px 18px rgba(26, 18, 16, 0.07), 0 8px 22px rgba(26, 18, 16, 0.06); }
+}

@@ -2316,7 +2316,7 @@ function SystemsSection({ initialVariant = "him" }: { initialVariant?: "him" | "
           {systems.map((s, idx) => {
             const Icon = s.icon;
             return (
-              <article className="cro2-sys-card" key={`${variant}-${s.id}`}>
+              <article className="cro2-sys-card" key={`${variant}-${s.id}`} style={{ "--i": idx } as React.CSSProperties}>
                 <div className="cro2-sys-card-head">
                   <span className="cro2-sys-card-icon"><Icon size={22} aria-hidden /></span>
                   <h4 className="cro2-sys-card-name">{s.name}</h4>
