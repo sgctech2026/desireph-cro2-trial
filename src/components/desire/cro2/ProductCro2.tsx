@@ -1360,7 +1360,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               <span className={`cro2-free2-books n-${covers.length}`} aria-hidden>
                                 {covers.map((f) => <img key={f.id} src={f.img} alt="" width={60} height={84} loading="lazy" />)}
                               </span>
-                              <span className="cro2-free2-text"><strong>{unlockedFreebies.length} E-Books</strong><em>Included</em></span>
+                              <span className="cro2-free2-text"><strong>{unlockedFreebies.length} E‑Books</strong><em>Included</em></span>
                             </div>
                             {allIn ? (
                               <span className="cro2-free2-worth"><small>Worth</small><strong>₱{FREEBIES_TOTAL_WORTH.toLocaleString()}</strong></span>

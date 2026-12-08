@@ -15218,3 +15218,21 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 .cro2-page .cro2-bundle-extra .cro2-free2-text strong { font-size: 13.5px; line-height: 1.15; }
 .cro2-page .cro2-bundle-extra .cro2-free2-text em { font-size: 12.5px; }
 .cro2-page .cro2-bundle-extra .cro2-free2-row { gap: 10px; }
+
+/* cro2/cro3: "You're getting these FREE:" title sits inside the white box with the three items */
+.cro2-page .cro2-bundle-extra .cro2-free2 { padding: 12px 12px 12px; border: 1.5px solid #f6cfd5; border-radius: 20px; background: #fff; }
+.cro2-page .cro2-bundle-extra .cro2-free2-title { justify-content: center; margin: 0 0 10px; }
+.cro2-page .cro2-bundle-extra .cro2-free2-row { padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* cro2/cro3 mobile: smaller jars in the bundle cards */
+@media (max-width: 640px) {
+  .cro2-page .bundle-list .cro2-bottles { width: 80px; height: 66px; }
+  .cro2-page .bundle-list .cro2-bottles img { height: 54px; }
+  .cro2-page .bundle-list .cro2-bottles img + img { margin-left: -20px; }
+  .cro2-page .bundle-list .cro2-bottles.count-2 img { height: 48px; }
+  .cro2-page .bundle-list .cro2-bottles.count-3 img { height: 38px; margin-bottom: 3px; }
+  .cro2-page .bundle-list .cro2-bottles.count-3 img:nth-child(2) { height: 51px; margin: 0 -18px; margin-bottom: 0; }
+  .cro2-page .bundle-list .cro2-bottles.count-3 img + img:not(:nth-child(2)) { margin-left: 0; }
+  .cro2-page .bundle-list .cro2-bottles.count-4 img { height: 35px; }
+  .cro2-page .bundle-list .cro2-bottles.count-4 img + img { margin-left: -18px; }
+}
