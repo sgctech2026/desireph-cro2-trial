@@ -14430,3 +14430,12 @@
   .cro2-page .bundle-list .cro2-bundle-save { white-space: nowrap; }
   .cro2-page .bundle-list .cro2-bundle-save-sep { display: inline; }
 }
+
+/* cro2/cro3 bundle cards: no vertical divider lines */
+.cro2-page .bundle-list .cro2-bundle-card .bundle-info,
+.cro2-page .bundle-list .cro2-bundle-card .bundle-prices,
+.cro2-page .bundle-list .cro2-bundle-card > .bundle-prices { border-left: 0; }
+.cro2-page .bundle-list .cro2-bundle-card .bundle-info { padding-left: 0; }
+@media (max-width: 480px) {
+  .cro2-page .bundle-list .cro2-bundle-card > .bundle-prices { padding-left: 0; }
+}
