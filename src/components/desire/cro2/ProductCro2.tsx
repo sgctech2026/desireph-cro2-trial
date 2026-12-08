@@ -1315,7 +1315,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               <div className="bundle-info">
                                 <span className="bundle-name">{b.name}</span>
                                 <span className="cro2-bundle-days">
-                                  {parseInt(b.supply, 10)} days supply <span className="cro2-bundle-dot" aria-hidden>•</span> ₱{b.perDay}/day
+                                  {parseInt(b.supply, 10)} days supply <span className="cro2-bundle-dot" aria-hidden>•</span> <span className="cro2-bundle-perday">₱{b.perDay}/day</span>
                                 </span>
                                 <span className="cro2-bundle-save">
                                   <span>Save ₱{(b.original - b.price).toLocaleString()}</span>{" "}<span className="cro2-bundle-save-sep">•</span>{" "}<span>{Math.round(((b.original - b.price) / b.original) * 100)}% off</span>
@@ -1331,6 +1331,10 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                                   if (freeCount === 0 && !gift) return null;
                                   return (
                                     <span className="cro2-bundle-chips">
+                                      {/* Phones: one combined pill, e.g. "+ 3 FREE e-books + gift box" */}
+                                      <span className="cro2-bundle-combo">
+                                        <Gift size={16} aria-hidden /> {freeCount > 0 ? `+ ${freeCount} FREE e‑books${gift ? " + gift box" : ""}` : "+ FREE gift box"}
+                                      </span>
                                       {freeCount > 0 && (
                                         <span className="cro2-bundle-free">
                                           <Gift size={16} aria-hidden /> {"+ "}{freeCount}{" FREE e‑books"}
