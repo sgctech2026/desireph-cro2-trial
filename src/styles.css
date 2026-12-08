@@ -14984,3 +14984,18 @@
 @media (max-width: 640px) {
   .cro2-howto2-title { font-size: clamp(1.4rem, 7vw, 1.75rem); white-space: nowrap; letter-spacing: -0.025em; }
 }
+
+/* cro2/cro3 How to use: the client's heart + bolt gummies instead of the cropped photo */
+.cro2-howto2-img { position: relative; display: block; }
+.cro2-howto2-img img { position: absolute; width: auto; height: 74%; object-fit: contain; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 8px 10px rgba(120, 10, 20, 0.25)); }
+.cro2-howto2-img img.is-heart { left: 10%; top: 16%; transform: rotate(-10deg); z-index: 1; }
+.cro2-howto2-img img.is-bolt { right: 8%; top: 12%; height: 78%; transform: rotate(8deg); }
+.cro2-howto2-img img.is-heart { left: 6%; top: 22%; height: 60%; transform: rotate(-8deg); }
+.cro2-howto2-img img.is-bolt { right: 6%; left: auto; top: 16%; height: 66%; transform: rotate(10deg); }
+.cro2-howto2-img img.is-heart { left: 9%; height: 64%; top: 20%; }
+.cro2-howto2-img img.is-bolt { right: 10%; height: 70%; top: 13%; }
+@media (max-width: 640px) {
+  .cro2-howto2-img { width: 128px; height: 92px; }
+  .cro2-howto2-img img.is-heart { left: 6%; top: 24%; height: 52%; }
+  .cro2-howto2-img img.is-bolt { right: 6%; top: 18%; height: 60%; }
+}

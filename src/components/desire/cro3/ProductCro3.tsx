@@ -823,7 +823,7 @@ function HowToUseSection() {
         <p className="cro2-howto2-eyebrow">How to use</p>
         <h2 id="cro2-howto-title" className="cro2-howto2-title">Two gummies. <em>That’s it.</em></h2>
         <div className="cro2-howto2-dose">
-          <span className="cro2-howto2-img"><img src="/images/cro2/gummies-2.webp" alt="Two Desire gummies" width={270} height={172} loading="lazy" /></span>
+          <span className="cro2-howto2-img" role="img" aria-label="Two Desire gummies"><img className="is-heart" src="/images/cro3/gummy-heart.webp" alt="" width={480} height={455} loading="lazy" /><img className="is-bolt" src="/images/cro3/gummy-bolt.webp" alt="" width={480} height={455} loading="lazy" /></span>
           <div className="cro2-howto2-dose-text">
             <h3>Take <em>2 gummies</em> daily</h3>
             <p>For consistent support and better results.</p>
