@@ -15118,3 +15118,52 @@
 
 /* cro2/cro3 bundle cards: per-day price stands out (bold, darker) */
 .cro2-page .bundle-list .cro2-bundle-perday { font-weight: 800; color: var(--ink); }
+
+/* cro2/cro3 freebies, redesigned: title, then one pink row — gift box | stacked e-books | worth pill */
+.cro2-free2 { margin: 18px 0 0; }
+.cro2-free2-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--ink); font-family: "Montserrat", sans-serif; font-size: 16px; font-weight: 800; }
+.cro2-free2-title svg { color: var(--red); }
+.cro2-free2-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border: 2px solid #f6cfd5; border-radius: 26px; background: #fdf1f2; }
+.cro2-free2-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cro2-free2-box { width: 64px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
+.cro2-free2-text { display: flex; flex-direction: column; line-height: 1.2; }
+.cro2-free2-text strong { color: var(--ink); font-family: "Montserrat", sans-serif; font-size: 15px; font-weight: 800; white-space: nowrap; }
+.cro2-free2-text em { color: var(--red); font-style: normal; font-size: 14px; font-weight: 700; }
+.cro2-free2-div { align-self: stretch; width: 1.5px; margin: 4px 0; background: #f0c2c9; }
+.cro2-free2-books { position: relative; flex: 0 0 auto; width: 64px; height: 58px; }
+.cro2-free2-books img { position: absolute; top: 4px; width: 36px; height: 50px; object-fit: cover; border-radius: 3px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22); }
+.cro2-free2-books img:nth-child(1) { left: 2px; transform: rotate(-12deg); z-index: 1; }
+.cro2-free2-books img:nth-child(2) { left: 14px; transform: rotate(-2deg); z-index: 2; }
+.cro2-free2-books img:nth-child(3) { left: 26px; transform: rotate(9deg); z-index: 3; }
+.cro2-free2-books.n-1 img { left: 14px; transform: none; }
+.cro2-free2-worth { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #c8102e, #9e0a20); color: #fff; font-family: "Montserrat", sans-serif; font-size: 15px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 14px rgba(200, 16, 46, 0.25); }
+button.cro2-free2-worth { cursor: pointer; }
+button.cro2-free2-worth:hover { filter: brightness(1.08); }
+@media (max-width: 640px) {
+  .cro2-free2-row { gap: 12px; padding: 14px; border-radius: 22px; }
+  .cro2-free2-item { flex: 1 1 0; }
+  .cro2-free2-box { width: 52px; }
+  .cro2-free2-books { width: 56px; height: 52px; }
+  .cro2-free2-books img { width: 32px; height: 45px; }
+  .cro2-free2-books img:nth-child(2) { left: 12px; }
+  .cro2-free2-books img:nth-child(3) { left: 22px; }
+  .cro2-free2-text strong { font-size: 13.5px; }
+  .cro2-free2-text em { font-size: 12.5px; }
+  .cro2-free2-worth { flex: 1 0 100%; margin-left: 0; padding: 11px 16px; }
+}
+.cro2-free2 { margin-bottom: 16px; }
+@media (max-width: 640px) {
+  .cro2-free2-row { justify-content: center; }
+  .cro2-free2-item { flex-direction: column; gap: 6px; text-align: center; }
+  .cro2-free2-text { align-items: center; }
+  .cro2-free2-box { width: 58px; height: 50px; object-fit: contain; }
+  .cro2-free2-books { height: 50px; }
+  .cro2-free2-books img { top: 2px; }
+  .cro2-free2-text strong { font-size: 14px; }
+}
+/* worth pill sits inline only when the row has room; otherwise it spans the full width below */
+.cro2-free2 { container-type: inline-size; }
+@container (max-width: 600px) {
+  .cro2-free2-item { flex: 1 1 0; justify-content: center; }
+  .cro2-free2-worth { flex: 1 0 100%; margin-left: 0; }
+}

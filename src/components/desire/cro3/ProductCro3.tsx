@@ -1348,56 +1348,39 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
                       return null;
                     })()}
 
-                    {/* Freebies grid with locked/unlocked states (hidden until at least one is unlocked) */}
-                    {unlockedFreebies.length > 0 && (
-                    <div className={`freebies-panel cro2-freebies-panel ${unlockedFreebies.length === totalFreebies ? "all-unlocked" : ""}`}>
-                      <div className="freebies-head">
-                        <span className="freebies-title">
-                          <Gift size={17} aria-hidden /> You're getting these FREE:
-                        </span>
-                        <span className="freebies-count">
-                          {unlockedFreebies.length} of {totalFreebies} — Worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}
-                        </span>
-                      </div>
-                      {hasGiftBox(variant, selectedBundle) && (
-                        <div className="cro2-giftbox-banner">
-                          <img src={GIFT_BOX_IMG} alt="DESIRE gift box" width={96} height={84} loading="lazy" />
-                          <p><strong>Plus the DESIRE gift box, free.</strong> Your order comes packed in our black "One love, one desire" box. Ready to give.</p>
-                        </div>
-                      )}
-                      <div className="freebies-grid cro2-freebies-row">
-                        {FREEBIES.map((f) => {
-                          const unlocked = selectedBundle >= f[unlockKey];
-                          return (
-                            <div key={f.id} className={`freebie-item ${unlocked ? "unlocked" : "locked"}`}>
-                              <button
-                                type="button"
-                                className="freebie-thumb"
-                                onClick={() => setZoomedFreebie({ img: f.img, title: f.title })}
-                                aria-label={`Zoom ${f.title}`}
-                                style={{ cursor: "zoom-in", border: 0, padding: 0, background: "transparent" }}
-                              >
-                                <img src={f.img} alt={f.title} className="freebie-img" loading="lazy" />
-                                {!unlocked && (
-                                  <span className="freebie-lock" aria-hidden>
-                                    <Lock size={18} strokeWidth={2.5} />
-                                  </span>
-                                )}
-                              </button>
+                    {/* Freebies: one row — gift box (when included) | stacked e-book covers + count | worth (all 6) or "get all 6" */}
+                    {unlockedFreebies.length > 0 && (() => {
+                      const allIn = unlockedFreebies.length === totalFreebies;
+                      const top = BUNDLES[BUNDLES.length - 1];
+                      const covers = unlockedFreebies.slice(0, 3);
+                      return (
+                        <div className="cro2-free2">
+                          <p className="cro2-free2-title"><Gift size={17} aria-hidden /> You're getting these FREE:</p>
+                          <div className={`cro2-free2-row${hasGiftBox(variant, selectedBundle) ? "" : " no-box"}`}>
+                            {hasGiftBox(variant, selectedBundle) && (
+                              <div className="cro2-free2-item">
+                                <img className="cro2-free2-box" src={GIFT_BOX_IMG} alt="" width={96} height={84} loading="lazy" />
+                                <span className="cro2-free2-text"><strong>DESIRE Gift Box</strong><em>Included</em></span>
+                              </div>
+                            )}
+                            {hasGiftBox(variant, selectedBundle) && <span className="cro2-free2-div" aria-hidden />}
+                            <div className="cro2-free2-item">
+                              <span className={`cro2-free2-books n-${covers.length}`} aria-hidden>
+                                {covers.map((f) => <img key={f.id} src={f.img} alt="" width={60} height={84} loading="lazy" />)}
+                              </span>
+                              <span className="cro2-free2-text"><strong>{unlockedFreebies.length} E-Books</strong><em>Included</em></span>
                             </div>
-                          );
-                        })}
-                      </div>
-                      {nextTier && nextUnlocks.length > 0 && (
-                        <p className="cro2-freebies-more">
-                          Get all {totalFreebies} e-books (worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}) with {BUNDLES[BUNDLES.length - 1].tierLabel.toLowerCase()}.{" "}
-                          <button type="button" onClick={() => setSelectedBundle(BUNDLES[BUNDLES.length - 1].id)}>
-                            Switch to {BUNDLES[BUNDLES.length - 1].tierLabel.toLowerCase()}
-                          </button>
-                        </p>
-                      )}
-                    </div>
-                    )}
+                            {allIn ? (
+                              <span className="cro2-free2-worth">Worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}</span>
+                            ) : (
+                              <button type="button" className="cro2-free2-worth is-more" onClick={() => setSelectedBundle(top.id)} aria-label={`Get all ${totalFreebies} e-books (worth ₱${FREEBIES_TOTAL_WORTH.toLocaleString()}) with ${top.tierLabel}`}>
+                                Get all {totalFreebies} e-books with {top.tierLabel} <ArrowRight size={16} aria-hidden />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })()}
 
                     {variant === "couple" ? (
                       <div className="cro2-cross-card is-note">
