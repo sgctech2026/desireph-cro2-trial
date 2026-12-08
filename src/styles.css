@@ -14764,3 +14764,12 @@
   .cro2-page .cro2-sci::after { height: 56px; }
   .cro2-page .brand-values-section .brand-values-content { padding-top: 48px; }
 }
+.co2-item-img .co2-item-jars.n-1 img { height: 38px; }
+.co2-item-img .co2-item-jars.n-3 img { height: 30px; }
+.co2-item-img .co2-item-jars.n-3 img + img { margin-left: -12px; }
+.co2-item-img .co2-item-jars.n-3 img:nth-child(2) { position: relative; z-index: 1; height: 34px; }
+.co2-item-img .co2-item-jars.n-4 img { height: 24px; }
+.co2-item-img .co2-item-jars.n-4 img + img { margin-left: -10px; }
+.co2-item-img .co2-item-jars.n-4 img:nth-child(3) { margin-left: -4px; }
+.co2-item-img .co2-item-jars.n-2 img { height: 32px; }
+.co2-item-img .co2-item-jars.n-2 img + img { margin-left: -9px; }

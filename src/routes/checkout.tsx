@@ -156,6 +156,13 @@ const CRO2_COUPLE_SETS = {
 
 type CartLine = ReturnType<typeof useCart>[number];
 
+// Jars shown as the /cro2 summary thumbnail: one per bottle (couple sets show Him + Her pairs).
+function cro2Jars(item: CartLine): ("him" | "her")[] {
+  const n = Math.max(1, Math.min(item.bundleSize || 1, 3));
+  if (item.variant === "couple") return n > 1 ? ["him", "him", "her", "her"] : ["him", "her"];
+  return Array.from({ length: n }, () => (item.variant === "her" ? "her" : "him"));
+}
+
 // The checkout offer mirrors the product-page pop-up:
 //   1 bottle Him/Her  -> + 1 of the other  (₱599)   = Couple 1 Set
 //   2 bottles Him/Her -> + 2 of the other  (₱1,198) = Couple 2 Sets
@@ -671,16 +678,12 @@ function CheckoutPage() {
             {items.length === 0 && <p className="co2-empty">Your cart is empty. <Link to={shopPath}>Go back to the shop</Link></p>}
             {items.map((item) => (
               <div key={item.id} className="co2-item">
-                <div className={`co2-item-img${item.variant === "couple" ? " is-jars" : ""}`}>
-                  {item.variant === "couple" ? (
-                    <span className={`co2-item-jars n-${item.bundleSize > 1 ? 2 : 1}`} aria-hidden>
-                      {(item.bundleSize > 1 ? ["him", "him", "her", "her"] as const : ["him", "her"] as const).map((v, i) => (
-                        <img key={i} src={CRO2_OFFER_IMG[v]} alt="" width={40} height={40} />
-                      ))}
-                    </span>
-                  ) : (
-                    <img src={item.image} alt="" loading="lazy" decoding="async" />
-                  )}
+                <div className="co2-item-img is-jars">
+                  <span className={`co2-item-jars n-${cro2Jars(item).length}`} aria-hidden>
+                    {cro2Jars(item).map((v, i) => (
+                      <img key={i} src={CRO2_OFFER_IMG[v]} alt="" width={40} height={40} />
+                    ))}
+                  </span>
                   <span className="co2-item-qty">{item.qty}</span>
                 </div>
                 <div className="co2-item-info">
