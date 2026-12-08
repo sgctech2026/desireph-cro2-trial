@@ -1307,7 +1307,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               <span className="bundle-radio" aria-hidden />
                               <span className={`cro2-bottles count-${bottles.length}${variant === "couple" ? " is-couple" : ""}`} aria-hidden>
                                 {bottles.map((src, i) => (
-                                  <img key={i} src={src} alt="" loading="lazy" decoding="async" style={{ zIndex: bottles.length - i }} />
+                                  <img key={i} src={src} alt="" loading="lazy" decoding="async" style={{ zIndex: bottles.length === 3 ? (i === 1 ? 3 : 1) : bottles.length - i }} />
                                 ))}
                               </span>
                               <div className="bundle-info">
