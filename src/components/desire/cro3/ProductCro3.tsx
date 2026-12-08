@@ -1958,7 +1958,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
           <div className="cro2-addon" role="dialog" aria-modal="true" aria-labelledby="cro2-addon-title" onClick={() => setUpsellOpen(false)}>
             <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="cro2-addon-close" aria-label="Close" onClick={() => setUpsellOpen(false)}>×</button>
-              <p className="cro2-addon-eyebrow">Wait, before you check out</p>
+              <p className="cro2-addon-eyebrow"><span>Wait, before you check out</span></p>
               <h3 id="cro2-addon-title" className="cro2-addon-title">Make it <em>{days} days</em> for both of you?</h3>
               <div className="cro2-addon-card">
                 <img src={PRODUCT_IMAGES_COUPLE[0].src} alt="" width={140} height={140} />
@@ -2008,7 +2008,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
           <div className="cro2-addon" role="dialog" aria-modal="true" aria-labelledby="cro2-addon-title" onClick={() => setUpsellOpen(false)}>
             <div className="cro2-addon-panel" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="cro2-addon-close" aria-label="Close" onClick={() => setUpsellOpen(false)}>×</button>
-              <p className="cro2-addon-eyebrow">Wait, before you check out</p>
+              <p className="cro2-addon-eyebrow"><span>Wait, before you check out</span></p>
               <h3 id="cro2-addon-title" className="cro2-addon-title">Want {other === "her" ? "her" : "him"} to <em>feel it too?</em></h3>
               <div className="cro2-addon-card">
                 {giftUpgrade ? (

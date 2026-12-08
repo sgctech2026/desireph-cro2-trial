@@ -14569,3 +14569,13 @@
   .cro2-addon .cro2-addon-best > img { height: 66px; }
   .cro2-addon .cro2-addon-no { padding: 11px 16px; }
 }
+
+/* cro2/cro3 pop-up: pink eyebrow pill with red lines on both sides (no logo) */
+.cro2-addon .cro2-addon-eyebrow { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 10px; padding: 0 44px; background: none; border-radius: 0; }
+.cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { content: ""; flex: 0 1 60px; height: 2px; border-radius: 2px; background: #c8102e; }
+.cro2-addon .cro2-addon-eyebrow > span { flex: 0 0 auto; padding: 6px 24px; border-radius: 999px; background: #fde3e6; white-space: nowrap; }
+@media (max-width: 640px) {
+  .cro2-addon .cro2-addon-eyebrow { gap: 8px; padding: 0 40px; }
+  .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { flex-basis: 24px; }
+  .cro2-addon .cro2-addon-eyebrow > span { padding: 5px 12px; }
+}
