@@ -15040,3 +15040,15 @@
   .cro2-proof-strip { overflow-x: auto; }
   .cro2-proof-strip .cro2-proof-track { animation: none; }
 }
+
+/* cro2/cro3 How to use: no decorative lines; smaller gummy box on mobile so "Take 2 gummies daily" stays on one row */
+.cro2-howto2-eyebrow::before, .cro2-howto2-eyebrow::after,
+.cro2-howto2-pill::before, .cro2-howto2-pill::after { display: none; }
+.cro2-howto2-pill { justify-content: center; }
+.cro2-howto2-dose-text { padding-left: 0; border-left: 0; }
+.cro2-howto2-days li + li { border-left: 0; }
+@media (max-width: 640px) {
+  .cro2-howto2-img { width: 96px; height: 74px; border-radius: 16px; }
+  .cro2-howto2-dose { gap: 12px; }
+  .cro2-howto2-dose-text h3 { font-size: clamp(1.05rem, 5.2vw, 1.2rem); white-space: nowrap; }
+}
