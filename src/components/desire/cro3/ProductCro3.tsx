@@ -1980,9 +1980,9 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
               </div>
               {newBooks.length > 0 && (
                 <div className="cro2-addon-books">
-                  <div className="cro2-addon-books-covers" aria-hidden>
-                    {newBooks.map((fb) => <img key={fb.id} src={fb.img} alt="" width={40} height={56} loading="lazy" />)}
-                  </div>
+                  <span className={`cro2-free2-books cro2-addon-fan n-${Math.min(newBooks.length, 3)}`} aria-hidden>
+                    {newBooks.slice(0, 3).map((fb) => <img key={fb.id} src={fb.img} alt="" width={36} height={50} loading="lazy" />)}
+                  </span>
                   <p>Plus <strong>{newBooks.length} more free e-books</strong>, so you get all {FREEBIES.length}.</p>
                 </div>
               )}

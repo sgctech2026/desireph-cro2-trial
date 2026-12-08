@@ -15283,3 +15283,13 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
   .cro2-page .real-stories-section .stories-sub { color: rgba(255, 255, 255, 0.75); }
   .cro2-page .real-stories-section .stories-eyebrow { color: #ff4d4d; }
 }
+/* cro2/cro3 couple upsell popup: the new e-books as separate fanned covers (same look as the FREE box) */
+.cro2-page .cro2-addon-books .cro2-addon-fan,
+.cro2-addon-books .cro2-addon-fan { width: 70px; height: 60px; }
+.cro2-addon-books .cro2-addon-fan img { width: 38px; height: 53px; border: 1.5px solid #fff; }
+.cro2-addon-books .cro2-addon-fan img:nth-child(2) { left: 16px; }
+.cro2-addon-books .cro2-addon-fan img:nth-child(3) { left: 30px; }
+.cro2-addon-books .cro2-addon-fan { width: 84px; height: 68px; }
+.cro2-addon-books .cro2-addon-fan img { top: 5px; width: 44px; height: 62px; }
+.cro2-addon-books .cro2-addon-fan img:nth-child(2) { left: 20px; }
+.cro2-addon-books .cro2-addon-fan img:nth-child(3) { left: 38px; }
