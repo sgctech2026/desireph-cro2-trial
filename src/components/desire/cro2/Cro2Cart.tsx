@@ -22,7 +22,8 @@ const resolveCartImage = (item: CartItem) => {
 
 const fmt = (n: number) => n.toLocaleString("en-PH");
 
-export function Cro2Cart() {
+export function Cro2Cart({ from = "cro2" }: { from?: "cro2" | "cro3" } = {}) {
+  const shopPath = from === "cro3" ? "/cro3" : "/cro2";
   const navigate = useNavigate();
   const items = useCart();
   const [pendingChange, setPendingChange] = useState<{ item: CartItem; delta: number } | null>(null);
@@ -49,7 +50,7 @@ export function Cro2Cart() {
 
   return (
     <>
-      <ProductNav />
+      <ProductNav cartFrom={from} />
       <main className="cart-page cro2-cart">
         <div className="cro2-cart-head">
           <p className="cro2-cart-eyebrow">Your order</p>
@@ -72,7 +73,7 @@ export function Cro2Cart() {
           {empty && (
             <div className="cro2-cart-empty">
               <p>Your cart is empty.</p>
-              <Link to="/cro2" className="cro2-cart-empty-btn">
+              <Link to={shopPath} className="cro2-cart-empty-btn">
                 Shop Desire <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
@@ -151,14 +152,14 @@ export function Cro2Cart() {
           )}
 
           <div className="cro2-cart-ctas">
-            <Link to="/cro2" className="cro2-cart-back">
+            <Link to={shopPath} className="cro2-cart-back">
               <ArrowLeft size={19} aria-hidden /> Continue Shopping
             </Link>
             <button
               type="button"
               className="cro2-cart-checkout"
               disabled={empty}
-              onClick={() => navigate({ to: "/checkout", search: { restore: undefined } })}
+              onClick={() => navigate({ to: "/checkout", search: { restore: undefined, from } })}
             >
               Proceed to Checkout <ArrowRight size={20} aria-hidden className="cro2-cart-checkout-arrow" />
             </button>

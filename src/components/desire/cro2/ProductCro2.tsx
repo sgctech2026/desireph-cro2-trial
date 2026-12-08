@@ -1110,7 +1110,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
       {/* Section 1: Sale bar with live countdown */}
       <SaleBar />
 
-      <ProductNav />
+      <ProductNav cartFrom="cro2" />
 
       <main className="pdp-main cro2-page">
         {/* Section 3: Hero */}

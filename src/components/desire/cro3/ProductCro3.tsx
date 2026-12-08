@@ -1113,7 +1113,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
       {/* Section 1: Sale bar with live countdown */}
       <SaleBar />
 
-      <ProductNav />
+      <ProductNav cartFrom="cro3" />
 
       <TryYourLuck />
       <main className="pdp-main cro2-page cro3-page">

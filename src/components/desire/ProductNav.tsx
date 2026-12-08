@@ -28,7 +28,8 @@ function Logo() {
   );
 }
 
-export function ProductNav() {
+// cartFrom (CRO pages only): the cart icon opens /cart?from=cro2|cro3. Without it the link is plain /cart, as before.
+export function ProductNav({ cartFrom }: { cartFrom?: "cro2" | "cro3" } = {}) {
   const { pathname } = useLocation();
   const cartItems = useCart();
   const CART_COUNT = cartItems.reduce((sum, i) => sum + i.qty, 0);
@@ -71,6 +72,7 @@ export function ProductNav() {
       <div className="pnav-right flex items-center gap-2 justify-end">
         <Link
           to="/cart"
+          search={cartFrom ? { from: cartFrom } : {}}
           className="desire-nav-icon-btn relative inline-flex items-center justify-center rounded-full text-current transition-colors"
           style={{ width: 42, height: 42 }}
           aria-label="Cart"

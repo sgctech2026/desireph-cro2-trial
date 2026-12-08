@@ -29,13 +29,14 @@ export const Route = createFileRoute("/cart")({
     ],
   }),
   // Opt-in: /cart?from=cro2 shows the /cro2 cart layout. Plain /cart is unchanged.
-  validateSearch: (s: Record<string, unknown>): { from?: "cro2" } => (s.from === "cro2" ? { from: "cro2" } : {}),
+  validateSearch: (s: Record<string, unknown>): { from?: "cro2" | "cro3" } =>
+    s.from === "cro2" || s.from === "cro3" ? { from: s.from } : {},
   component: CartRoute,
 });
 
 function CartRoute() {
   const { from } = Route.useSearch();
-  return from === "cro2" ? <Cro2Cart /> : <CartPage />;
+  return from ? <Cro2Cart from={from} /> : <CartPage />;
 }
 
 function CartPage() {
