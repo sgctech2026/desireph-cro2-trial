@@ -15086,3 +15086,6 @@
 @media (max-width: 640px) {
   .cro2-page .brand-values-section .bv-header { margin-bottom: 24px; }
 }
+
+/* cro2/cro3: "How Desire helps" check list in regular weight (not bold) */
+.cro2-page .cro2-pick-benefits li { font-weight: 400; }
