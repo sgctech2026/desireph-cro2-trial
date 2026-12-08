@@ -1719,7 +1719,10 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
 
         {/* ── 3. Solution: how it works and why it is different ── */}
         <SystemsSection initialVariant={variant === "her" ? "her" : "him"} />
-        {/* Brand Values, Dark Premium */}
+        {/* ── 4. Backed by science: clinical stats + certifications (takes the dark background slot) ── */}
+        <ScienceProofSection countdown={saleEnded ? null : saleCountdown} onClick={scrollToBuy} variant={variant} />
+
+        {/* Brand Values: "Our promise to you" (now on the white background) */}
         <section className="brand-values-section">
           <div className="brand-values-bridge">
             <span className="bridge-dot" aria-hidden="true" />
@@ -1795,9 +1798,6 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             </div>
           </div>
         </section>
-
-        {/* ── 4. Backed by science: clinical stats + certifications ── */}
-        <ScienceProofSection countdown={saleEnded ? null : saleCountdown} onClick={scrollToBuy} variant={variant} />
 
         {/* ── 5. Desire vs the usual pills ── */}
         {/* Comparison Table */}
