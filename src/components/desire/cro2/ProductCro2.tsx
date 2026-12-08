@@ -1303,7 +1303,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               tabIndex={0}
                               aria-pressed={isActive}
                             >
-                              {b.isPopular && <span className="cro2-popular-tag">★ Most Popular</span>}
+                              {b.isPopular && <span className="cro2-popular-tag"><Flame aria-hidden /> Most Popular</span>}
                               <span className="bundle-radio" aria-hidden />
                               <span className={`cro2-bottles count-${bottles.length}${variant === "couple" ? " is-couple" : ""}`} aria-hidden>
                                 {bottles.map((src, i) => (
@@ -1312,30 +1312,36 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               </span>
                               <div className="bundle-info">
                                 <span className="bundle-name">{b.name}</span>
-                                <span className="cro2-bundle-save">
-                                  <span>Save ₱{(b.original - b.price).toLocaleString()}</span>{" "}<span className="cro2-bundle-save-sep">·</span>{" "}<span>{Math.round(((b.original - b.price) / b.original) * 100)}% off</span>
-                                </span>
                                 <span className="cro2-bundle-days">
-                                  {parseInt(b.supply, 10)} days · ₱{b.perDay}/day
+                                  {parseInt(b.supply, 10)} days supply <span className="cro2-bundle-dot" aria-hidden>•</span> ₱{b.perDay}/day
                                 </span>
-                                {(() => {
-                                  const freeCount = FREEBIES.filter((f) => b.id >= f[unlockKey]).length;
-                                  return freeCount > 0 ? (
-                                    <span className="cro2-bundle-free">
-                                      <Gift size={14} aria-hidden /> {"+ "}{freeCount}{" free e‑books"}
-                                    </span>
-                                  ) : null;
-                                })()}
-                                {hasGiftBox(variant, b.id) && (
-                                  <span className="cro2-bundle-giftbox">
-                                    <img src={GIFT_BOX_IMG} alt="" width={22} height={19} loading="lazy" /> + FREE gift box
-                                  </span>
-                                )}
+                                <span className="cro2-bundle-save">
+                                  <span>Save ₱{(b.original - b.price).toLocaleString()}</span>{" "}<span className="cro2-bundle-save-sep">•</span>{" "}<span>{Math.round(((b.original - b.price) / b.original) * 100)}% off</span>
+                                </span>
                               </div>
                               <div className="bundle-prices">
                                 <div className="bundle-price">₱{b.price.toLocaleString()}</div>
                                 <div className="cro2-bundle-was">₱{b.original.toLocaleString()}</div>
                               </div>
+                                {(() => {
+                                  const freeCount = FREEBIES.filter((f) => b.id >= f[unlockKey]).length;
+                                  const gift = hasGiftBox(variant, b.id);
+                                  if (freeCount === 0 && !gift) return null;
+                                  return (
+                                    <span className="cro2-bundle-chips">
+                                      {freeCount > 0 && (
+                                        <span className="cro2-bundle-free">
+                                          <Gift size={16} aria-hidden /> {"+ "}{freeCount}{" FREE e‑books"}
+                                        </span>
+                                      )}
+                                      {gift && (
+                                        <span className="cro2-bundle-giftbox">
+                                          <img src={GIFT_BOX_IMG} alt="" width={22} height={19} loading="lazy" /> + FREE gift box
+                                        </span>
+                                      )}
+                                    </span>
+                                  );
+                                })()}
                             </div>
                           </div>
                         );

@@ -14326,3 +14326,107 @@
   .cro3-luck, .cro3-luck-card, .cro3-luck-float, .cro3-luck-win { animation: none; }
   .cro3-luck-tile-inner { transition: none; }
 }
+
+/* ── cro2/cro3 bundle cards v2 (mockup: big jars, dividers, save pill, chips row) ── */
+.cro2-page .bundle-list .bundle-card.cro2-bundle-card { display: grid; grid-template-columns: 30px 150px minmax(0, 1fr) auto; align-items: center; gap: 0 20px; padding: 22px 26px; border: 1.5px solid #efe4e4; border-radius: 22px; background: #fff; box-shadow: 0 6px 22px rgba(26, 18, 16, 0.06); }
+.cro2-page .bundle-list .bundle-card.cro2-bundle-card.active { border: 2px solid #c8102e; background: linear-gradient(180deg, #fff 0%, #fdeef0 100%); box-shadow: 0 14px 34px rgba(200, 16, 46, 0.14); }
+.cro2-page .bundle-list .cro2-bundle-card .bundle-radio { width: 30px; height: 30px; border-width: 2px; }
+.cro2-page .bundle-list .cro2-bundle-card.active .bundle-radio { border-color: #c8102e; }
+.cro2-page .bundle-list .cro2-bundle-card.active .bundle-radio::after { width: 15px; height: 15px; }
+.cro2-page .bundle-list .cro2-bottles { width: 150px; height: 110px; display: flex; align-items: center; justify-content: center; background: none; border-radius: 0; }
+.cro2-page .bundle-list .cro2-bottles img { height: 100px; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22)); }
+.cro2-page .bundle-list .cro2-bottles img + img { margin-left: -38px; }
+.cro2-page .bundle-list .cro2-bottles.count-3 img:nth-child(2) { height: 112px; }
+.cro2-page .bundle-list .cro2-bottles.count-4 img { height: 82px; }
+.cro2-page .bundle-list .cro2-bottles.count-4 img + img { margin-left: -42px; }
+.cro2-page .bundle-list .cro2-bundle-card .bundle-info { align-self: stretch; justify-content: center; gap: 6px; padding: 2px 0 2px 22px; border-left: 1px solid #f1e4e4; }
+.cro2-page .bundle-list .cro2-bundle-card .bundle-name { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; color: #111; }
+.cro2-page .bundle-list .cro2-bundle-days { margin: 0; font-size: 16px; font-weight: 500; color: #5e5650; white-space: nowrap; }
+.cro2-page .bundle-list .cro2-bundle-dot { margin: 0 4px; color: #8a817b; }
+.cro2-page .bundle-list .cro2-bundle-save { display: inline-flex; align-items: center; gap: 0 8px; margin-top: 4px; padding: 6px 18px; border-radius: 999px; background: #fde3e6; color: #c8102e; font-size: 17px; font-weight: 900; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
+.cro2-page .bundle-list .cro2-bundle-save-sep { display: inline; }
+.cro2-page .bundle-list .cro2-bundle-card.active .cro2-bundle-save { background: #c8102e; color: #fff; }
+.cro2-page .bundle-list .cro2-bundle-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free, .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 10px; font-size: 15px; font-weight: 800; color: #1a1210; white-space: nowrap; box-shadow: 0 2px 6px rgba(26, 18, 16, 0.06); }
+.cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free { background: #fde8ea; border: 1px solid #f6c9cf; }
+.cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free svg { width: 18px; height: 18px; color: #c8102e; }
+.cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox { background: #f4f1ef; border: 1px solid #e2dcd8; }
+.cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox img { width: 24px; }
+.cro2-page .bundle-list .cro2-bundle-card .bundle-prices { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding-left: 22px; border-left: 1px solid #f1e4e4; }
+.cro2-page .bundle-list .cro2-bundle-card .bundle-price { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: #111; }
+.cro2-page .bundle-list .cro2-bundle-card.active .bundle-price { padding: 8px 18px; border-radius: 14px; background: linear-gradient(180deg, #e0203a, #b00d26); color: #fff; transform: skewX(-6deg); box-shadow: 0 10px 20px rgba(200, 16, 46, 0.3); }
+.cro2-page .bundle-list .cro2-bundle-was { margin-top: 8px; text-align: center; font-size: 19px; font-weight: 600; color: #8a817b; }
+.cro2-page .bundle-list .cro2-popular-tag { top: -18px; left: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 18px 7px 14px; border-radius: 10px 10px 10px 2px; background: linear-gradient(180deg, #e0203a, #b00d26); color: #fff; font-size: 15px; font-weight: 900; font-style: italic; letter-spacing: 0.02em; text-transform: uppercase; box-shadow: 0 8px 16px rgba(200, 16, 46, 0.3); transform: skewX(-8deg); }
+.cro2-page .bundle-list .cro2-popular-tag svg { width: 18px; height: 18px; }
+.cro2-page .bundle-list > div + div { margin-top: 16px; }
+.cro2-page .bundle-list > div:has(.cro2-popular-tag) { margin-top: 30px; }
+/* the buy box column is ~590px wide, so the compact sizes apply on desktop too */
+@media (min-width: 0px) {
+  .cro2-page .bundle-list .bundle-card.cro2-bundle-card { grid-template-columns: 26px 110px minmax(0, 1fr) auto; gap: 0 14px; padding: 18px; }
+  .cro2-page .bundle-list .cro2-bottles { width: 110px; height: 84px; }
+  .cro2-page .bundle-list .cro2-bottles img { height: 76px; }
+  .cro2-page .bundle-list .cro2-bottles.count-3 img:nth-child(2) { height: 86px; }
+  .cro2-page .bundle-list .cro2-bottles img + img { margin-left: -30px; }
+  .cro2-page .bundle-list .cro2-bottles.count-4 img { height: 64px; }
+  .cro2-page .bundle-list .cro2-bottles.count-4 img + img { margin-left: -32px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-info { padding-left: 14px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-name { font-size: 20px; }
+  .cro2-page .bundle-list .cro2-bundle-days { font-size: 13px; }
+  .cro2-page .bundle-list .cro2-bundle-save { font-size: 13px; padding: 4px 12px; }
+  .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free, .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox { font-size: 12px; padding: 4px 9px; gap: 5px; }
+  .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free svg { width: 14px; height: 14px; }
+  .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox img { width: 18px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-prices { padding-left: 14px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-price { font-size: 28px; }
+  .cro2-page .bundle-list .cro2-bundle-card.active .bundle-price { padding: 6px 12px; }
+  .cro2-page .bundle-list .cro2-bundle-was { font-size: 14px; margin-top: 6px; }
+  .cro2-page .bundle-list .cro2-popular-tag { font-size: 12px; padding: 5px 12px 5px 10px; top: -14px; left: 24px; }
+}
+@media (max-width: 480px) {
+  .cro2-page .bundle-list .bundle-card.cro2-bundle-card { grid-template-columns: 22px 64px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 0 10px; padding: 16px 12px 14px; border-radius: 18px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-radio { width: 22px; height: 22px; }
+  .cro2-page .bundle-list .cro2-bundle-card.active .bundle-radio::after { width: 11px; height: 11px; }
+  .cro2-page .bundle-list .cro2-bottles { width: 64px; height: 58px; }
+  .cro2-page .bundle-list .cro2-bottles img { height: 52px; }
+  .cro2-page .bundle-list .cro2-bottles.count-3 img:nth-child(2) { height: 58px; }
+  .cro2-page .bundle-list .cro2-bottles img + img { margin-left: -24px; }
+  .cro2-page .bundle-list .cro2-bottles.count-4 img { height: 44px; }
+  .cro2-page .bundle-list .cro2-bottles.count-4 img + img { margin-left: -26px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-info { padding-left: 10px; gap: 4px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-name { font-size: 16px; }
+  .cro2-page .bundle-list .cro2-bundle-days { font-size: 11.5px; white-space: normal; }
+  .cro2-page .bundle-list .cro2-bundle-dot { margin: 0 2px; }
+  .cro2-page .bundle-list .cro2-bundle-save { font-size: 10.5px; padding: 3px 9px; gap: 0 4px; margin-top: 2px; }
+  .cro2-page .bundle-list .cro2-bundle-chips { gap: 5px; margin-top: 4px; }
+  .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free, .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox { font-size: 10.5px; padding: 3px 7px; gap: 4px; border-radius: 8px; }
+  .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-free svg { width: 12px; height: 12px; }
+  .cro2-page .bundle-list .cro2-bundle-chips .cro2-bundle-giftbox img { width: 15px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-prices { padding-left: 10px; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-price { font-size: 20px; }
+  .cro2-page .bundle-list .cro2-bundle-card.active .bundle-price { padding: 4px 8px; border-radius: 10px; }
+  .cro2-page .bundle-list .cro2-bundle-was { font-size: 12px; margin-top: 4px; }
+  .cro2-page .bundle-list .cro2-popular-tag { font-size: 10px; padding: 4px 10px 4px 8px; top: -12px; left: 16px; }
+  .cro2-page .bundle-list .cro2-popular-tag svg { width: 13px; height: 13px; }
+  .cro2-page .bundle-list > div:has(.cro2-popular-tag) { margin-top: 24px; }
+}
+/* chips get their own row under the info + price */
+.cro2-page .bundle-list .bundle-card.cro2-bundle-card { grid-template-rows: auto auto; }
+.cro2-page .bundle-list .cro2-bundle-card > .bundle-radio, .cro2-page .bundle-list .cro2-bundle-card > .cro2-bottles { grid-row: 1 / span 2; align-self: center; }
+.cro2-page .bundle-list .cro2-bundle-card > .cro2-bundle-chips { grid-column: 3 / 5; grid-row: 2; margin: 10px 0 0 14px; flex-wrap: nowrap; }
+.cro2-page .bundle-list .cro2-bundle-card > .bundle-info, .cro2-page .bundle-list .cro2-bundle-card > .bundle-prices { grid-row: 1; }
+@media (max-width: 480px) {
+  .cro2-page .bundle-list .cro2-bundle-card > .cro2-bundle-chips { margin: 8px 0 0 10px; flex-wrap: wrap; }
+}
+/* phones: price moves under the info so the text column gets the width */
+@media (max-width: 480px) {
+  .cro2-page .bundle-list .bundle-card.cro2-bundle-card { grid-template-columns: 22px 64px minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  .cro2-page .bundle-list .cro2-bundle-card > .bundle-radio, .cro2-page .bundle-list .cro2-bundle-card > .cro2-bottles { grid-row: 1 / span 3; }
+  .cro2-page .bundle-list .cro2-bundle-card > .bundle-info { grid-column: 3; grid-row: 1; }
+  .cro2-page .bundle-list .cro2-bundle-card > .bundle-prices { grid-column: 3; grid-row: 2; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; margin: 8px 0 0; padding-left: 10px; border-left: 1px solid #f1e4e4; }
+  .cro2-page .bundle-list .cro2-bundle-card > .cro2-bundle-chips { grid-column: 3; grid-row: 3; }
+  .cro2-page .bundle-list .cro2-bundle-card .bundle-price { font-size: 22px; }
+  .cro2-page .bundle-list .cro2-bundle-was { margin-top: 0; }
+  .cro2-page .bundle-list .cro2-bundle-days { white-space: nowrap; }
+  .cro2-page .bundle-list .cro2-bundle-save { white-space: nowrap; }
+  .cro2-page .bundle-list .cro2-bundle-save-sep { display: inline; }
+}
