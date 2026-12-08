@@ -140,14 +140,74 @@ function LocationCombobox({
 
 /* ── Checkout Page ────────────────────────────────────── */
 
-// /cro2 only: one-time checkout offer for a single 1-bottle Him/Her order.
-// Ticking it turns the order into a Couple 1 Set at the bottle price + CRO2_OFFER_PRICE.
+// /cro2 and /cro3 only: one-time checkout offer (see buildCro2Offer).
+// 1-bottle Him/Her orders add the other bottle for CRO2_OFFER_PRICE.
 const CRO2_OFFER_PRICE = 599;
 const CRO2_OFFER_IMG = {
   her: "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/27.webp",
   him: "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/26.webp",
 };
 const CRO2_COUPLE_IMG = "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/3.webp";
+// Couple sets on /cro2 and /cro3 (same prices as the product page).
+const CRO2_COUPLE_SETS = {
+  1: { price: 1598, original: 3596, label: "1 Bottle Men + 1 Bottle Women" },
+  2: { price: 2796, original: 7196, label: "2 Bottles Men + 2 Bottles Women" },
+} as const;
+
+type CartLine = ReturnType<typeof useCart>[number];
+
+// The checkout offer mirrors the product-page pop-up:
+//   1 bottle Him/Her  -> + 1 of the other  (₱599)   = Couple 1 Set
+//   2 bottles Him/Her -> + 2 of the other  (₱1,198) = Couple 2 Sets
+//   Couple 1 Set      -> + 1 more set      (₱1,198) = Couple 2 Sets
+function buildCro2Offer(base: CartLine) {
+  const toCouple = (sets: 1 | 2, unitPrice: number) => ({
+    ...base,
+    id: `couple-${sets}`,
+    variant: "couple" as const,
+    bundleId: sets,
+    bundleSize: sets,
+    isBundle: sets > 1,
+    name: "Desire <em>for Couple</em>",
+    meta: `${sets} ${sets === 1 ? "Set" : "Sets"} (1 Men + 1 Women${sets > 1 ? " each" : ""}) · ${sets * 30}-day supply`,
+    tag: "For Couple",
+    unitPrice,
+    basePrice: CRO2_COUPLE_SETS[1].price,
+    originalPrice: CRO2_COUPLE_SETS[sets].original,
+    image: CRO2_COUPLE_IMG,
+    bundleLabel: CRO2_COUPLE_SETS[sets].label,
+  });
+  if ((base.variant === "him" || base.variant === "her") && (base.bundleSize === 1 || base.bundleSize === 2)) {
+    const other = base.variant === "him" ? ("her" as const) : ("him" as const);
+    const otherName = other === "her" ? "Desire for Her" : "Desire for Him";
+    const sets = base.bundleSize as 1 | 2;
+    const add = sets === 1 ? CRO2_OFFER_PRICE : CRO2_COUPLE_SETS[2].price - base.unitPrice;
+    return {
+      kind: other,
+      add,
+      lead: sets === 1 ? "" : "2 ",
+      what: otherName,
+      img: CRO2_OFFER_IMG[other],
+      regular: sets === 1 ? base.basePrice : 1598,
+      blurb: `${other === "her" ? "Her" : "His"} own formula, so you can take the ${sets * 30}-day challenge together.`,
+      item: toCouple(sets, base.unitPrice + add),
+    };
+  }
+  if (base.variant === "couple" && base.bundleSize === 1) {
+    const add = CRO2_COUPLE_SETS[2].price - base.unitPrice;
+    return {
+      kind: "couple" as const,
+      add,
+      lead: "one more ",
+      what: "Couple Set",
+      img: CRO2_COUPLE_IMG,
+      regular: CRO2_COUPLE_SETS[1].price,
+      blurb: "1 more Him + 1 more Her: 60 days for both of you, and all 6 free e-books.",
+      item: toCouple(2, base.unitPrice + add),
+    };
+  }
+  return null;
+}
 
 function CheckoutPage() {
   const cartItems = useCart();
@@ -157,29 +217,7 @@ function CheckoutPage() {
   const shopPath = from === "cro3" ? "/cro3" : "/cro2";
   const [offerOn, setOfferOn] = useState(false);
   const offerBase = cartItems.length === 1 ? cartItems[0] : null;
-  const offer =
-    isCro2 && offerBase && offerBase.qty === 1 && offerBase.bundleSize === 1 &&
-    (offerBase.variant === "him" || offerBase.variant === "her")
-      ? {
-          other: offerBase.variant === "him" ? ("her" as const) : ("him" as const),
-          regular: offerBase.basePrice,
-          item: {
-            ...offerBase,
-            id: "couple-1",
-            variant: "couple" as const,
-            bundleId: 1,
-            bundleSize: 1,
-            isBundle: false,
-            name: "Desire <em>for Couple</em>",
-            meta: "1 Set (1 Men + 1 Women) · 30-day supply",
-            tag: "For Couple",
-            unitPrice: offerBase.unitPrice + CRO2_OFFER_PRICE,
-            originalPrice: offerBase.originalPrice * 2, // same as Couple 1 Set on /cro2 (₱3,596)
-            image: CRO2_COUPLE_IMG,
-            bundleLabel: "1 Bottle Men + 1 Bottle Women",
-          },
-        }
-      : null;
+  const offer = isCro2 && offerBase && offerBase.qty === 1 ? buildCro2Offer(offerBase) : null;
   const items = offer && offerOn ? [offer.item] : cartItems;
 
   // Restore a cart from an abandoned-cart email link
@@ -583,12 +621,12 @@ function CheckoutPage() {
                   <span className="co2-offer-tag">One-time offer</span>
                   <label className="co2-offer-check">
                     <input type="checkbox" checked={offerOn} onChange={(e) => setOfferOn(e.target.checked)} />
-                    <span>Yes! Add <em>{offer.other === "her" ? "Desire for Her" : "Desire for Him"}</em> for just ₱{fmt(CRO2_OFFER_PRICE)}</span>
+                    <span>Yes! Add {offer.lead}<em>{offer.what}</em> for just ₱{fmt(offer.add)}</span>
                   </label>
                   <div className="co2-offer-body">
-                    <img src={CRO2_OFFER_IMG[offer.other]} alt="" width={72} height={72} loading="lazy" />
+                    <img src={offer.img} alt="" width={72} height={72} loading="lazy" />
                     <p>
-                      {offer.other === "her" ? "Her" : "His"} own formula, so you can take the 30-day challenge together. Regular <s>₱{fmt(offer.regular)}</s>. Ships in the same parcel, no extra shipping. Only on this page.
+                      {offer.blurb} Regular <s>₱{fmt(offer.regular)}</s>. Ships in the same parcel, no extra shipping. Only on this page.
                     </p>
                   </div>
                 </div>
