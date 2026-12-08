@@ -14870,3 +14870,13 @@
   .cro2-page .bundle-list .cro2-bundle-card > .bundle-radio { grid-column: 1; grid-row: 1 / span 2; }
   .cro2-page .bundle-list .cro2-bundle-card > .cro2-bottles { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* cro2/cro3: trust row says "COD" on phones; proof-strip subtitles stay on one line with "..." */
+.cro2-cod-short { display: none; }
+@media (max-width: 640px) {
+  .cro2-cod-full { display: none; }
+  .cro2-cod-short { display: inline; }
+  .cro2-proof-strip li > div { min-width: 0; }
+  .cro2-proof-strip li > div > span { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cro2-proof-strip .cro2-proof-nowrap { font-size: inherit; letter-spacing: normal; }
+}

@@ -1485,7 +1485,7 @@ export function ProductCro3({ initialVariant = "him" }: { initialVariant?: Produ
               </div>
 
               <ul className="cro2-trust-icons" aria-label="Why order with us">
-                <li><Banknote size={22} aria-hidden /> Cash on Delivery</li>
+                <li><Banknote size={22} aria-hidden /> <span className="cro2-cod-full">Cash on Delivery</span><span className="cro2-cod-short">COD</span></li>
                 <li><Truck size={22} aria-hidden /> Free shipping</li>
                 <li><Package size={22} aria-hidden /> Discreet box</li>
                 <li><ShieldCheck size={22} aria-hidden /> Lab tested</li>
