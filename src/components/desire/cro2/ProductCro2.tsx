@@ -1184,6 +1184,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                     </div>
                   ))}
                 </div>
+                <span className="cro2-slides-count" aria-hidden>{currentImg + 1}/{PRODUCT_IMAGES.length}</span>
                 <div className="cro2-slides-dots">
                   {PRODUCT_IMAGES.map((img, idx) => (
                     <button
