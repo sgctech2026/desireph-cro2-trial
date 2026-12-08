@@ -14920,3 +14920,8 @@
 @media (max-width: 640px) {
   .cro2-proof-strip li > div > strong { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }
+
+/* cro2/cro3 mobile sticky bar: full width, flush to the bottom, square corners */
+@media (max-width: 767px) {
+  .pdp-mobile-sticky.cro2-sticky { left: 0; right: 0; bottom: 0; border: 0; border-top: 1px solid #f3d6da; border-radius: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(74, 12, 12, 0.12); }
+}
