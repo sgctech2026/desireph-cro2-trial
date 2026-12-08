@@ -14614,3 +14614,6 @@
   .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { flex: 0 0 18px; }
   .cro2-addon .cro2-addon-eyebrow > span { padding: 5px 10px; letter-spacing: 0.1em; }
 }
+
+/* cro2/cro3 pop-up: eyebrow pill without side lines */
+.cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { content: none; display: none; }
