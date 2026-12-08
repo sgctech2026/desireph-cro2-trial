@@ -14999,3 +14999,22 @@
   .cro2-howto2-img img.is-heart { left: 6%; top: 24%; height: 52%; }
   .cro2-howto2-img img.is-bolt { right: 6%; top: 18%; height: 60%; }
 }
+
+/* cro2/cro3 How to use: 2 hearts, then a smooth swipe to 2 bolts, looping (third slide = clone of the first for a seamless loop) */
+.cro2-howto2-img { overflow: hidden; }
+.cro2-howto2-img .cro2-howto2-track { position: absolute; inset: 0; display: flex; width: 300%; animation: cro2-howto2-swipe 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.cro2-howto2-img .cro2-howto2-slide { flex: 0 0 33.3333%; display: flex; align-items: center; justify-content: center; gap: 6%; }
+.cro2-howto2-img .cro2-howto2-slide img { position: static; width: auto; height: 62%; transform: none; filter: drop-shadow(0 8px 10px rgba(120, 10, 20, 0.25)); }
+.cro2-howto2-img .cro2-howto2-slide img:first-child { transform: rotate(-8deg); }
+.cro2-howto2-img .cro2-howto2-slide img:last-child { transform: rotate(8deg) translateY(4%); }
+@keyframes cro2-howto2-swipe {
+  0%, 38% { transform: translateX(0); }
+  50%, 88% { transform: translateX(-33.3333%); }
+  100% { transform: translateX(-66.6667%); }
+}
+@media (max-width: 640px) {
+  .cro2-howto2-img .cro2-howto2-slide img { height: 52%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cro2-howto2-img .cro2-howto2-track { animation: none; }
+}
