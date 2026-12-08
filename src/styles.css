@@ -14633,3 +14633,12 @@
 @media (prefers-reduced-motion: reduce) {
   .cro2-addon .cro2-addon-best { animation: none; }
 }
+
+/* /checkout?from=cro2|cro3: one-time offer turns green once ticked */
+.co2-offer, .co2-offer-check, .co2-offer-tag { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.co2-offer.is-on { border-color: #4caf6a; background: #effaf2; }
+.co2-offer.is-on .co2-offer-tag { background: #1e8e3e; }
+.co2-offer.is-on .co2-offer-check { border-color: #1e8e3e; background: #fff; box-shadow: 0 0 0 3px rgba(30, 142, 62, 0.12); }
+.co2-offer.is-on .co2-offer-check input { accent-color: #1e8e3e; }
+.co2-offer.is-on .co2-offer-check em { color: #1e8e3e; }
+.co2-offer.is-on .co2-offer-body img { background: #e1f3e6; }

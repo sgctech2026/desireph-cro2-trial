@@ -579,7 +579,7 @@ function CheckoutPage() {
               </div>
 
               {offer && (
-                <div className="co2-offer">
+                <div className={`co2-offer${offerOn ? " is-on" : ""}`}>
                   <span className="co2-offer-tag">One-time offer</span>
                   <label className="co2-offer-check">
                     <input type="checkbox" checked={offerOn} onChange={(e) => setOfferOn(e.target.checked)} />
