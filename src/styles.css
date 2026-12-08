@@ -14788,3 +14788,18 @@
   .cro2-page .cro2-sys-grid { gap: 14px; padding-bottom: 8px; }
   .cro2-page .cro2-sys-card { position: sticky; top: calc(88px + var(--i, 0) * 12px); background: #fff; box-shadow: 0 -4px 18px rgba(26, 18, 16, 0.07), 0 8px 22px rgba(26, 18, 16, 0.06); }
 }
+
+/* cro2/cro3: curved bottom edge on the dark Clinical Study Results section (matches the top curve).
+   The texture moves onto the section's own background so ::before can draw the bottom curve. */
+.cro2-page .cro2-sci {
+  padding-bottom: 140px;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 30%, rgba(80, 10, 10, 0.4), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0px, transparent 2px, transparent 12px),
+    #0d0806;
+}
+.cro2-page .cro2-sci::before { inset: auto 0 -1px 0; height: 80px; z-index: 1; background: #fff; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+@media (max-width: 640px) {
+  .cro2-page .cro2-sci { padding-bottom: 96px; }
+  .cro2-page .cro2-sci::before { height: 56px; }
+}
