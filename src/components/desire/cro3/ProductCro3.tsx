@@ -847,31 +847,18 @@ function HowToUseSection() {
   );
 }
 
-// Rotating customer quote under the hero copy: the variant's reviews (text unchanged), one every 5 seconds with a soft crossfade.
-// All quotes sit in one grid cell, so the card keeps the height of the longest one and nothing below it jumps.
-const HERO_QUOTE_PICK: Record<ProductVariant, string> = { him: "Rico Mendoza", her: "Liza Fernandez", couple: "Paolo Santiago" };
-const HERO_QUOTE_EXCERPT: Record<string, string> = {
-  // The excerpt the client chose for Rico (cut from his full review, words unchanged).
-  "Rico Mendoza": "After three weeks, I feel a noticeable difference in my performance and confidence. My wife is happy too.",
-};
-const shortName = (author: string) => {
-  // "Customer" is a placeholder surname in the data: show the given name as is.
-  if (author.endsWith(" Customer")) return author.replace(/ Customer$/, "");
-  const parts = author.split(" ");
-  if (parts.length < 2) return author;
-  const last = parts.length > 2 && /^(Dela|De|Del|San|Santa)$/.test(parts[parts.length - 2]) ? parts[parts.length - 2] : parts[parts.length - 1];
-  const first = parts.slice(0, parts.indexOf(last)).join(" ");
-  return `${first} ${last.charAt(0)}.`;
-};
+// Rotating customer quote under the hero copy: the Real Stories couples, each with their own photo, name and words
+// (a cut from their own review, words unchanged). One every 5 seconds with a soft crossfade; all quotes share one
+// grid cell, so the card keeps the height of the longest one and nothing below it jumps.
+const STORIES_BASE = "https://desirephilippines.b-cdn.net/Shop%20Page/4th%20-%20Real%20Stories%20Section/";
+const HERO_STORIES = [
+  { name: "Lonz & Jesusa", img: STORIES_BASE + "story-1.webp", text: "Nung nagsimula kaming uminom ng Desire, bumalik po yung lambingan namin. Mas ganado siya!" },
+  { name: "Rick & Bridge", img: STORIES_BASE + "story-2.webp", text: "But Desire gave us that extra boost. Mas may energy si Eddie, mas magaan ang pakiramdam ko." },
+  { name: "Mark & Liza", img: STORIES_BASE + "ChatGPT%20(1).webp", text: "Nung sinubukan namin ang Desire, parang honeymoon ulit. Mas malambing, mas masaya, mas konektado kami pareho." },
+  { name: "Anna & Vic", img: STORIES_BASE + "ChatGPT.webp", text: "Nung nag-start ako ng Desire, nagbago yung feeling ko. Mas may confidence." },
+];
 function HeroQuotes({ variant }: { variant: ProductVariant }) {
-  const label = variant === "her" ? "For Her" : variant === "couple" ? "For Couple" : "For Him";
-  const list = REVIEWS.filter((r) => r.variant === label)
-    .map((r) => ({
-      author: r.author,
-      name: shortName(r.author),
-      text: HERO_QUOTE_EXCERPT[r.author] ?? r.quote.map((q) => q.text).join("").trim().replace(/^"|"$/g, "").trim(),
-    }))
-    .sort((a, b) => (a.author === HERO_QUOTE_PICK[variant] ? -1 : b.author === HERO_QUOTE_PICK[variant] ? 1 : 0));
+  const list = HERO_STORIES;
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => { setIdx(0); }, [variant]);
@@ -889,11 +876,11 @@ function HeroQuotes({ variant }: { variant: ProductVariant }) {
       aria-live="polite"
     >
       {list.map((q, i) => (
-        <figure key={q.author} className={`cro2-hero-quote-slide${i === idx % list.length ? " is-active" : ""}`} aria-hidden={i !== idx % list.length}>
-          <span className="cro2-hero-quote-avatar" aria-hidden>{q.name.charAt(0)}</span>
+        <figure key={q.name} className={`cro2-hero-quote-slide${i === idx % list.length ? " is-active" : ""}`} aria-hidden={i !== idx % list.length}>
+          <span className="cro2-hero-quote-avatar has-photo" aria-hidden><img src={q.img} alt="" width={48} height={48} loading="lazy" decoding="async" /></span>
           <div>
             <blockquote>“{q.text}”</blockquote>
-            <figcaption>{q.name} · Verified buyer</figcaption>
+            <figcaption>{q.name} · Verified buyers</figcaption>
           </div>
         </figure>
       ))}
