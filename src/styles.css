@@ -15263,3 +15263,5 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 @media (max-width: 767px) {
   .cro2-page .cro2-tellme .cro2-tabs .cb-tab { flex: 1 1 auto; min-width: 0; white-space: nowrap !important; padding: 10px 6px !important; font-size: 11px !important; letter-spacing: -0.01em !important; }
 }
+/* cro2/cro3 tell-me box: more room under the "Give It a Full 30 Days" card */
+.cro2-page .cro2-tellme .cb-guarantee { margin-bottom: 18px; }
