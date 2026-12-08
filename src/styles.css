@@ -14931,3 +14931,9 @@
 .cro2-page .cro2-promise-icon { margin-bottom: 0; flex-shrink: 0; }
 .cro2-page .cro2-promise-card h3 { margin: 0; }
 .cro2-page .cro2-promise-card p { grid-column: 1 / -1; margin-top: 0.75rem; }
+
+/* cro2/cro3 mobile: gentler top and bottom curves on the Clinical Study Results section */
+@media (max-width: 640px) {
+  .cro2-page .cro2-sci::after { left: -25%; right: -25%; height: 30px; }
+  .cro2-page .cro2-sci::before { left: -25%; right: -25%; height: 30px; }
+}
