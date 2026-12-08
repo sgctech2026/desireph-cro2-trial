@@ -15246,3 +15246,5 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
   .cro2-page .cro2-bundle-extra button.cro2-free2-worth small::after { content: " ·"; }
   .cro2-page .cro2-bundle-extra button.cro2-free2-worth strong { font-size: 14.5px; }
 }
+/* cro2/cro3: six gallery slides (gift box is slide 5), so six thumbnails in one row */
+.cro2-page .cro2-gallery .pdp-thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; }

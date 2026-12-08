@@ -40,6 +40,7 @@ const PRODUCT_IMAGES_HIM = [
   { label: "Hero Shot 2", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/(NEW)%20MAIN%202%20(1)%20(1).webp" },
   { label: "Benefits", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/(NEW)%20MAIN%203%20(1).webp" },
   { label: "Lifestyle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/(NEW)%20MAIN%204%20(1)%20(1).webp" },
+  { label: "Gift Box", src: "https://desirephilippines.com/images/desire-box.webp" },
   { label: "Bundle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Him/Man%20Testimonial.webp" },
 ];
 const PRODUCT_IMAGES_HER = [
@@ -47,6 +48,7 @@ const PRODUCT_IMAGES_HER = [
   { label: "Hero Shot 2", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Her/(NEW)%20MAIN%202%20(2).webp" },
   { label: "Benefits", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Her/Main%205.webp" },
   { label: "Lifestyle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Her/(NEW)%20MAIN%204%20(2).webp" },
+  { label: "Gift Box", src: "https://desirephilippines.com/images/desire-box-her.webp" },
   { label: "Bundle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Her/Woman%20Testimonial.webp" },
 ];
 const PRODUCT_IMAGES_COUPLE = [
@@ -54,6 +56,7 @@ const PRODUCT_IMAGES_COUPLE = [
   { label: "Hero Shot 2", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/Main%205.webp" },
   { label: "Benefits", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/(NEW)%20MAIN%203%20(1).webp" },
   { label: "Lifestyle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/Woman%20Testimonial.webp" },
+  { label: "Gift Box", src: "https://desirephilippines.com/images/desire-box.webp" },
   { label: "Bundle", src: "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/Man%20Testimonial.webp" },
 ];
 
