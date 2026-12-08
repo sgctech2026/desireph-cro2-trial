@@ -15115,3 +15115,6 @@
 /* cro2/cro3 hero quote: round customer photo in the avatar circle */
 .cro2-page .cro2-hero-quote-avatar.has-photo { padding: 0; overflow: hidden; background: #f3e6e6; }
 .cro2-page .cro2-hero-quote-avatar.has-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+
+/* cro2/cro3 bundle cards: per-day price stands out (bold, darker) */
+.cro2-page .bundle-list .cro2-bundle-perday { font-weight: 800; color: var(--ink); }
