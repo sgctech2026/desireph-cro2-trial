@@ -15265,3 +15265,8 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 }
 /* cro2/cro3 tell-me box: more room under the "Give It a Full 30 Days" card */
 .cro2-page .cro2-tellme .cb-guarantee { margin-bottom: 18px; }
+/* cro2/cro3 mobile: "Watch their stories" video section hidden (the same videos are in the Real Couples tab up top) */
+@media (max-width: 767px) {
+  .cro2-page .pdp-vtestim.cro2-vtestim-dark,
+  .cro2-page .cro2-vtestim-divider { display: none; }
+}
