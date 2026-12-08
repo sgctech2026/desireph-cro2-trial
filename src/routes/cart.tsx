@@ -29,8 +29,8 @@ export const Route = createFileRoute("/cart")({
     ],
   }),
   // Opt-in: /cart?from=cro2 shows the /cro2 cart layout. Plain /cart is unchanged.
-  validateSearch: (s: Record<string, unknown>): { from?: "cro2" | "cro3" } =>
-    s.from === "cro2" || s.from === "cro3" ? { from: s.from } : {},
+  validateSearch: (s: Record<string, unknown>): { from?: "cro2" | "cro3" | "shop" } =>
+    s.from === "cro2" || s.from === "cro3" || s.from === "shop" ? { from: s.from } : {},
   component: CartRoute,
 });
 

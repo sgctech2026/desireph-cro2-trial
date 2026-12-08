@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ProductDesireMen, type ProductVariant } from "./products";
+import { ProductCro2, type ProductVariant } from "@/components/desire/cro2/ProductCro2";
 
-// The shop is one URL for all three products:
+// The shop is one URL for all three products, on the /cro2 design (swapped: /cro2 now shows the old shop design).
 // /products/desire-for-men (him), ?variant=her, ?variant=couple.
 // Other query params (fbclid, utm_*) are kept as they are.
 type ShopSearch = { variant?: "her" | "couple" } & Record<string, unknown>;
@@ -54,8 +54,9 @@ function ShopPage() {
   const { variant } = Route.useSearch();
   const navigate = useNavigate({ from: "/products/desire-for-men" });
   return (
-    <ProductDesireMen
+    <ProductCro2
       initialVariant={variant ?? "him"}
+      from="shop"
       onVariantChange={(v) =>
         void navigate({
           search: (prev: ShopSearch) => {

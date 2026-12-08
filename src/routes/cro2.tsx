@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ProductCro2 } from "@/components/desire/cro2/ProductCro2";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ProductDesireMen } from "./products";
 
 type Cro2Variant = "him" | "her" | "couple";
 type Cro2Search = { variant?: Exclude<Cro2Variant, "him"> };
 
-// CRO test copy of the shop page (/products/desire-for-men).
-// Edit ProductCro2.tsx freely; the live shop page is not affected.
+// Swapped with the shop: /cro2 now shows the old shop design, and the shop
+// (/products/desire-for-men) shows the /cro2 design (ProductCro2).
 // All three variants live here: /cro2 (him), /cro2?variant=her, /cro2?variant=couple.
 export const Route = createFileRoute("/cro2")({
   validateSearch: (search: Record<string, unknown>): Cro2Search =>
@@ -30,5 +30,13 @@ export const Route = createFileRoute("/cro2")({
 
 function Cro2Page() {
   const { variant } = Route.useSearch();
-  return <ProductCro2 initialVariant={variant ?? "him"} />;
+  const navigate = useNavigate({ from: "/cro2" });
+  return (
+    <ProductDesireMen
+      initialVariant={variant ?? "him"}
+      onVariantChange={(v) =>
+        void navigate({ search: v === "him" ? {} : { variant: v }, replace: true, resetScroll: false })
+      }
+    />
+  );
 }
