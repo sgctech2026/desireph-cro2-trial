@@ -15081,3 +15081,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cro2-final-jars .is-him, .cro2-final-jars .is-her { animation: none; }
 }
+
+/* cro2/cro3 mobile: smaller gap between the "Our promise" subtitle and the cards */
+@media (max-width: 640px) {
+  .cro2-page .brand-values-section .bv-header { margin-bottom: 24px; }
+}
