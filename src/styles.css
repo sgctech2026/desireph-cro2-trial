@@ -15270,3 +15270,16 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
   .cro2-page .pdp-vtestim.cro2-vtestim-dark,
   .cro2-page .cro2-vtestim-divider { display: none; }
 }
+/* cro2/cro3 mobile: Real Stories on black with white curves top and bottom (same look the video section had) */
+@media (max-width: 767px) {
+  .cro2-page .real-stories-section { background: #000 radial-gradient(ellipse at 50% 25%, rgba(219, 38, 38, 0.14), transparent 60%); padding: 4.25rem 1.5rem 4.75rem; }
+  .cro2-page .real-stories-section::before,
+  .cro2-page .real-stories-section::after { content: ""; position: absolute; left: -10%; right: -10%; height: 34px; background: #fff; pointer-events: none; z-index: 1; }
+  .cro2-page .real-stories-section::before { top: -1px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .cro2-page .real-stories-section::after { bottom: -1px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .cro2-page .real-stories-section > :not(.fx-flakes) { position: relative; z-index: 2; }
+  .cro2-page .real-stories-section .stories-headline { color: #fff; }
+  .cro2-page .real-stories-section .stories-headline em { color: #ff4d4d; }
+  .cro2-page .real-stories-section .stories-sub { color: rgba(255, 255, 255, 0.75); }
+  .cro2-page .real-stories-section .stories-eyebrow { color: #ff4d4d; }
+}
