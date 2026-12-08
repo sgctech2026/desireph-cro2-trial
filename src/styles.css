@@ -15018,3 +15018,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cro2-howto2-img .cro2-howto2-track { animation: none; }
 }
+
+/* cro2/cro3 mobile: smaller gap between the comparison header and the table */
+@media (max-width: 640px) {
+  .cro2-page .comparison-section .comparison-header { margin-bottom: 20px; }
+}
