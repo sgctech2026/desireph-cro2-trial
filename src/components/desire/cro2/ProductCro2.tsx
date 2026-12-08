@@ -1984,11 +1984,19 @@ export function ProductCro2({
                 </div>
               </div>
               {newBooks.length > 0 && (
-                <div className="cro2-addon-books">
-                  <span className={`cro2-free2-books cro2-addon-fan n-${Math.min(newBooks.length, 3)}`} aria-hidden>
-                    {newBooks.slice(0, 3).map((fb) => <img key={fb.id} src={fb.img} alt="" width={36} height={50} loading="lazy" />)}
-                  </span>
-                  <p>Plus <strong>{newBooks.length} more free e-books</strong>, so you get all {FREEBIES.length}.</p>
+                <div className="cro2-addon-unlock">
+                  <p className="cro2-addon-unlock-title"><span><Gift aria-hidden /> Add it and also get, free!</span></p>
+                  <div className="cro2-addon-unlock-items">
+                    {newBooks.map((fb) => (
+                      <figure key={fb.id} className="cro2-addon-unlock-item">
+                        <img src={fb.img} alt="" width={52} height={74} />
+                        <figcaption>{fb.title}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <p className="cro2-addon-unlock-sum">
+                    <strong>{newBooks.length} more e-books</strong>, so you get all {FREEBIES.length}.
+                  </p>
                 </div>
               )}
               <button type="button" className="cro2-addon-yes" onClick={() => checkoutWith(next, "couple")}>
