@@ -9,9 +9,9 @@ import { useCart, removeItem, updateQty, dissolveBundle, type CartItem, type Car
 // The regular /cart page is unchanged.
 
 const VARIANT_IMAGE: Record<CartVariant, string> = {
-  him: "https://desirephilippines.b-cdn.net/HomePage/(NEW)%20MAIN%201%20(1)%20(1).webp",
-  her: "https://desirephilippines.b-cdn.net/HomePage/(NEW)%20MAIN%201%20(2).webp",
-  couple: "https://desirephilippines.b-cdn.net/HomePage/3.webp",
+  him: "/images/cro2/jars/him-1.webp",
+  her: "/images/cro2/jars/her-1.webp",
+  couple: "/images/cro2/jars/couple-1.webp",
 };
 const fallbackImage = (variant: CartVariant) => VARIANT_IMAGE[variant] ?? VARIANT_IMAGE.him;
 const resolveCartImage = (item: CartItem) => {

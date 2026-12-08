@@ -147,7 +147,6 @@ const CRO2_OFFER_IMG = {
   her: "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/27.webp",
   him: "https://desirephilippines.b-cdn.net/HomePage%20V2/Hero%20Section/26.webp",
 };
-const CRO2_COUPLE_IMG = "https://desirephilippines.b-cdn.net/Shop%20Page/CRO%20Section/Couples/3.webp";
 // Couple sets on /cro2 and /cro3 (same prices as the product page).
 const CRO2_COUPLE_SETS = {
   1: { price: 1598, original: 3596, label: "1 Bottle Men + 1 Bottle Women" },
@@ -181,7 +180,7 @@ function buildCro2Offer(base: CartLine) {
     unitPrice,
     basePrice: CRO2_COUPLE_SETS[1].price,
     originalPrice: CRO2_COUPLE_SETS[sets].original,
-    image: CRO2_COUPLE_IMG,
+    image: `/images/cro2/jars/couple-${sets}.webp`,
     bundleLabel: CRO2_COUPLE_SETS[sets].label,
   });
   if ((base.variant === "him" || base.variant === "her") && (base.bundleSize === 1 || base.bundleSize === 2)) {
@@ -207,7 +206,7 @@ function buildCro2Offer(base: CartLine) {
       add,
       lead: "one more ",
       what: "Couple Set",
-      img: CRO2_COUPLE_IMG,
+      img: "/images/cro2/jars/couple-1.webp",
       regular: CRO2_COUPLE_SETS[1].price,
       blurb: "1 more Him + 1 more Her: 60 days for both of you, and all 6 free e-books.",
       item: toCouple(2, base.unitPrice + add),

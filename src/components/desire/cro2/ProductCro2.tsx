@@ -1027,7 +1027,8 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
       orderVariant === "her" ? "For Her" :
       orderVariant === "couple" ? "For Couple" :
       "For Him";
-    const image = (orderVariant === "her" ? PRODUCT_IMAGES_HER : orderVariant === "couple" ? PRODUCT_IMAGES_COUPLE : PRODUCT_IMAGES_HIM)[0].src;
+    // Cart thumbnail: plain jars matching the order (e.g. /images/cro2/jars/him-3.webp, couple-2.webp).
+    const image = `/images/cro2/jars/${orderVariant}-${Math.min(bundle.id, orderVariant === "couple" ? 2 : 3)}.webp`;
     const isCouple = orderVariant === "couple";
     const coupleBaseSetPrice = 1598;
     const bundleSize = isCouple ? bundle.id : bundle.id;
