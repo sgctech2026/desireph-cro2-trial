@@ -14579,3 +14579,38 @@
   .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { flex-basis: 24px; }
   .cro2-addon .cro2-addon-eyebrow > span { padding: 5px 12px; }
 }
+
+/* cro2/cro3 pop-up offer card v4 (mockup: red border, red product name, SAVE + perks on one row) */
+.cro2-addon .cro2-addon-card { border: 1.5px solid #e0203a; background: linear-gradient(135deg, #fff 0%, #fff6f7 60%, #fdf0f2 100%); box-shadow: 0 10px 24px rgba(200, 16, 46, 0.08); }
+.cro2-addon .cro2-addon-card-text strong { color: #c8102e; }
+.cro2-addon .cro2-addon-card-body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 0; }
+.cro2-addon .cro2-addon-card-text, .cro2-addon .cro2-addon-prices { flex: 0 0 100%; }
+.cro2-addon .cro2-addon-save { margin-right: 14px; }
+.cro2-addon .cro2-addon-perks { margin: 0; gap: 6px 14px; }
+.cro2-addon .cro2-addon-save + .cro2-addon-perks { padding-left: 14px; border-left: 1px solid rgba(200, 16, 46, 0.45); }
+.cro2-addon .cro2-addon-perks li + li { padding-left: 14px; border-left: 1px solid rgba(200, 16, 46, 0.45); }
+@media (max-width: 640px) {
+  .cro2-addon .cro2-addon-card-body { gap: 8px 0; }
+  .cro2-addon .cro2-addon-save { margin-right: 0; }
+  .cro2-addon .cro2-addon-save + .cro2-addon-perks { flex: 0 0 100%; padding-left: 0; border-left: 0; }
+  .cro2-addon .cro2-addon-perks li + li { padding-left: 10px; }
+}
+@media (min-width: 641px) {
+  .cro2-addon .cro2-addon-panel { max-width: 620px; }
+  .cro2-addon .cro2-addon-card { gap: 14px; }
+  .cro2-addon .cro2-addon-card > img, .cro2-addon .cro2-addon-card-media > img:first-child { width: 96px; height: 104px; }
+  .cro2-addon .cro2-addon-card > img, .cro2-addon .cro2-addon-card-media { flex-basis: 96px; width: 96px; padding-right: 14px; }
+  .cro2-addon .cro2-addon-save { margin-right: 10px; }
+  .cro2-addon .cro2-addon-save + .cro2-addon-perks { padding-left: 10px; }
+  .cro2-addon .cro2-addon-perks { gap: 6px 10px; flex-wrap: nowrap; }
+  .cro2-addon .cro2-addon-perks li { white-space: nowrap; }
+  .cro2-addon .cro2-addon-perks li + li { padding-left: 10px; }
+}
+@media (max-width: 640px) {
+  .cro2-addon .cro2-addon-perks { flex-wrap: nowrap; gap: 0 8px; }
+  .cro2-addon .cro2-addon-perks li { white-space: nowrap; }
+  .cro2-addon .cro2-addon-perks li + li { padding-left: 8px; border-left: 1px solid rgba(200, 16, 46, 0.45); }
+  .cro2-addon .cro2-addon-eyebrow { gap: 6px; padding: 0 42px 0 30px; }
+  .cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { flex: 0 0 18px; }
+  .cro2-addon .cro2-addon-eyebrow > span { padding: 5px 10px; letter-spacing: 0.1em; }
+}
