@@ -14910,3 +14910,8 @@
   .cro2-sticky .cro2-sticky-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; font-size: 12.5px; }
   .cro2-sticky .cro2-sticky-btn { padding: 13px 18px; }
 }
+
+/* cro2/cro3 mobile: gallery image sits flush under the nav */
+@media (max-width: 640px) {
+  .cro2-page .pdp-hero { padding-top: 0; }
+}
