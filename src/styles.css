@@ -15253,3 +15253,13 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 .cro2-page .lab-card:hover { border-color: #9e0a20; box-shadow: 0 10px 24px rgba(200, 16, 46, 0.2); }
 .cro2-page .lab-card-link { color: #c8102e; font-weight: 700; text-decoration-thickness: 1.5px; }
 .cro2-page .lab-card-chev { box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 999px; background: #c8102e; color: #fff; }
+/* cro2/cro3: "Tell me about" tab box shows on phones only, right under the trust strip */
+.cro2-page .cro2-tellme { display: none; }
+@media (max-width: 767px) {
+  .cro2-page .cro2-tellme { display: block; padding: 24px 16px 8px; }
+}
+/* cro2/cro3 tell-me box: 4 tabs on one line (FAQ tab hidden; the page has its own FAQ section) */
+.cro2-page .cro2-tellme .cb-tab-desktop { display: none !important; }
+@media (max-width: 767px) {
+  .cro2-page .cro2-tellme .cro2-tabs .cb-tab { flex: 1 1 auto; min-width: 0; white-space: nowrap !important; padding: 10px 6px !important; font-size: 11px !important; letter-spacing: -0.01em !important; }
+}

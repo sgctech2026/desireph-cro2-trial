@@ -280,7 +280,7 @@ const CB_TABS: { id: CbTab; label: string; desktopOnly?: boolean }[] = [
   { id: "results", label: "Clinical Results" },
   { id: "usage", label: "How To Use" },
   { id: "benefits", label: "Why Desire" },
-  { id: "faq", label: "FAQ" },
+  { id: "faq", label: "FAQ", desktopOnly: true },
 ];
 
 const CB_FAQS = [
@@ -1505,6 +1505,11 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
             </li>
           </ul>
           </div>
+        </section>
+
+        {/* Mobile only: "Tell me about" tab box (Real Couples, Clinical Results, How To Use, Why Desire) right under the trust strip */}
+        <section className="cro2-tellme" aria-label="Tell me about Desire">
+          <ClinicalProofBox variant={variant} />
         </section>
 
         {/* ── 1. Proof first: real stories, then real couples on video ── */}
