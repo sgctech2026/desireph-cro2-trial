@@ -15023,3 +15023,20 @@
 @media (max-width: 640px) {
   .cro2-page .comparison-section .comparison-header { margin-bottom: 20px; }
 }
+
+/* cro2/cro3 mobile: proof strip = one row, looping marquee (second list is an aria-hidden copy for a seamless loop) */
+.cro2-proof-dup { display: none !important; }
+@media (max-width: 640px) {
+  .cro2-proof-strip { padding: 0.9rem 0; overflow: hidden; }
+  .cro2-proof-strip .cro2-proof-track { display: flex; width: max-content; animation: cro2-proof-marquee 22s linear infinite; }
+  .cro2-proof-strip .cro2-proof-dup { display: flex !important; }
+  .cro2-proof-strip ul { display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0; }
+  .cro2-proof-strip li { flex: 0 0 auto; align-items: center; padding: 0 22px; border-right: 1px solid #eee3de; }
+  .cro2-proof-strip li > div > strong,
+  .cro2-proof-strip li > div > span { overflow: visible; text-overflow: clip; white-space: nowrap; }
+}
+@keyframes cro2-proof-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .cro2-proof-strip { overflow-x: auto; }
+  .cro2-proof-strip .cro2-proof-track { animation: none; }
+}

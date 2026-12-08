@@ -1487,6 +1487,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
 
         {/* Trust strip between the hero and the stories (client copy) */}
         <section className="cro2-proof-strip" aria-label="Why customers trust Desire">
+          <div className="cro2-proof-track">
           <ul>
             <li>
               <Star size={24} fill="currentColor" strokeWidth={0} aria-hidden />
@@ -1505,6 +1506,25 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
               <div><strong>Feel it in 2 weeks</strong><span>with daily use</span></div>
             </li>
           </ul>
+          <ul className="cro2-proof-dup" aria-hidden>
+            <li>
+              <Star size={24} fill="currentColor" strokeWidth={0} aria-hidden />
+              <div><strong>16,225 reviews</strong><span>4.8 average rating</span></div>
+            </li>
+            <li>
+              <FlaskConical size={24} aria-hidden />
+              <div><strong>3 independent labs</strong><span>Eurofins · Vitaquest · Light Labs</span></div>
+            </li>
+            <li>
+              <ShieldCheck size={24} aria-hidden />
+              <div><strong>FDA-licensed importer</strong><span>LTO <em className="cro2-proof-nowrap">CFRR-RIVA-FI-1669496</em></span></div>
+            </li>
+            <li>
+              <Zap size={24} aria-hidden />
+              <div><strong>Feel it in 2 weeks</strong><span>with daily use</span></div>
+            </li>
+          </ul>
+          </div>
         </section>
 
         {/* ── 1. Proof first: real stories, then real couples on video ── */}
