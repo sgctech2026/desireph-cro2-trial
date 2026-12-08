@@ -1356,7 +1356,7 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                             {hasGiftBox(variant, selectedBundle) && (
                               <div className="cro2-free2-item">
                                 <img className="cro2-free2-box" src={GIFT_BOX_IMG} alt="" width={96} height={84} loading="lazy" />
-                                <span className="cro2-free2-text"><strong>DESIRE Gift Box</strong><em>Included</em></span>
+                                <span className="cro2-free2-text"><strong>DESIRE <span className="cro2-nowrap">Gift Box</span></strong><em>Included</em></span>
                               </div>
                             )}
                             {hasGiftBox(variant, selectedBundle) && <span className="cro2-free2-div" aria-hidden />}
@@ -1367,10 +1367,10 @@ export function ProductCro2({ initialVariant = "him" }: { initialVariant?: Produ
                               <span className="cro2-free2-text"><strong>{unlockedFreebies.length} E-Books</strong><em>Included</em></span>
                             </div>
                             {allIn ? (
-                              <span className="cro2-free2-worth">Worth ₱{FREEBIES_TOTAL_WORTH.toLocaleString()}</span>
+                              <span className="cro2-free2-worth"><small>Worth</small><strong>₱{FREEBIES_TOTAL_WORTH.toLocaleString()}</strong></span>
                             ) : (
                               <button type="button" className="cro2-free2-worth is-more" onClick={() => setSelectedBundle(top.id)} aria-label={`Get all ${totalFreebies} e-books (worth ₱${FREEBIES_TOTAL_WORTH.toLocaleString()}) with ${top.tierLabel}`}>
-                                Get all {totalFreebies} e-books with {top.tierLabel} <ArrowRight size={16} aria-hidden />
+                                <small>Get all {totalFreebies} e-books</small><strong>{top.tierLabel} <ArrowRight size={15} aria-hidden /></strong>
                               </button>
                             )}
                           </div>

@@ -15167,3 +15167,32 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
   .cro2-free2-item { flex: 1 1 0; justify-content: center; }
   .cro2-free2-worth { flex: 1 0 100%; margin-left: 0; }
 }
+
+/* cro2/cro3 freebies: gift box | e-books | worth always on ONE row; the pill stacks "Worth" over the price */
+.cro2-free2-row { flex-wrap: nowrap; }
+.cro2-free2-worth { flex: 0 0 auto; flex-direction: column; gap: 0; padding: 9px 16px; border-radius: 16px; line-height: 1.1; text-align: center; }
+.cro2-free2-worth small { font-size: 12px; font-weight: 700; opacity: 0.9; }
+.cro2-free2-worth strong { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 800; }
+@container (max-width: 600px) {
+  .cro2-free2-worth { flex: 0 0 auto; margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .cro2-free2-row { gap: 8px; padding: 12px 10px; }
+  .cro2-free2-item { flex: 1 1 0; min-width: 0; }
+  .cro2-free2-box { width: 50px; height: 44px; }
+  .cro2-free2-books { width: 50px; height: 46px; }
+  .cro2-free2-books img { width: 29px; height: 41px; }
+  .cro2-free2-books img:nth-child(2) { left: 10px; }
+  .cro2-free2-books img:nth-child(3) { left: 19px; }
+  .cro2-free2-text strong { font-size: 12.5px; white-space: normal; line-height: 1.15; }
+  .cro2-free2-text em { font-size: 11.5px; }
+  .cro2-free2-worth { flex: 0 0 auto; padding: 8px 12px; }
+  .cro2-free2-worth small { font-size: 11px; }
+  .cro2-free2-worth strong { font-size: 16px; }
+  button.cro2-free2-worth strong { font-size: 13.5px; }
+  button.cro2-free2-worth small { white-space: normal; max-width: 92px; }
+}
+.cro2-free2 .cro2-nowrap { white-space: nowrap; }
+@media (max-width: 640px) {
+  button.cro2-free2-worth small { white-space: nowrap; max-width: none; font-size: 10.5px; }
+}
