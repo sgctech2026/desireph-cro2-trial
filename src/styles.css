@@ -14925,3 +14925,9 @@
 @media (max-width: 767px) {
   .pdp-mobile-sticky.cro2-sticky { left: 0; right: 0; bottom: 0; border: 0; border-top: 1px solid #f3d6da; border-radius: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(74, 12, 12, 0.12); }
 }
+
+/* cro2/cro3: promise cards — icon and title on one row, text below */
+.cro2-page .cro2-promise-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; }
+.cro2-page .cro2-promise-icon { margin-bottom: 0; flex-shrink: 0; }
+.cro2-page .cro2-promise-card h3 { margin: 0; }
+.cro2-page .cro2-promise-card p { grid-column: 1 / -1; margin-top: 0.75rem; }
