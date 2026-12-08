@@ -14507,3 +14507,65 @@
   .cro2-addon .cro2-addon-best-meta { font-size: 11px; }
   .cro2-addon .cro2-addon-no { padding: 11px 12px; font-size: 13.5px; }
 }
+
+/* cro2/cro3 upsell pop-up v3 (mockup: red logo, pink eyebrow pill, ribbon freebies box) */
+.cro2-addon .cro2-addon-brand { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 0 10px; padding: 0 40px; }
+.cro2-addon .cro2-addon-brand::before, .cro2-addon .cro2-addon-brand::after { content: ""; width: 60px; height: 2px; border-radius: 2px; background: #c8102e; }
+.cro2-addon .cro2-addon-brand img { display: block; width: auto; height: 30px; }
+.cro2-addon .cro2-addon-eyebrow { display: table; margin: 0 auto 10px; padding: 6px 26px; border-radius: 999px; background: #fde3e6; color: #1a1210; font-size: 12.5px; font-weight: 900; letter-spacing: 0.24em; }
+.cro2-addon .cro2-addon-eyebrow::before, .cro2-addon .cro2-addon-eyebrow::after { content: none; }
+.cro2-addon .cro2-addon-title { font-size: 2.15rem; letter-spacing: -0.035em; margin-bottom: 14px; }
+.cro2-addon .cro2-addon-card { background: linear-gradient(135deg, #fde7ea 0%, #fff6f6 55%, #fdecef 100%); }
+.cro2-addon .cro2-addon-reg { box-shadow: 0 2px 10px rgba(200, 16, 46, 0.1); }
+.cro2-addon .cro2-addon-perks svg { color: #c8102e; }
+
+.cro2-addon .cro2-addon-unlock { position: relative; margin-top: 26px; padding: 26px 12px 12px; border: 1.5px solid #f6cdd3; border-radius: 18px; background: linear-gradient(180deg, #fff 0%, #fff7f8 100%); }
+.cro2-addon .cro2-addon-unlock-title { position: absolute; top: 0; left: 50%; margin: 0; transform: translate(-50%, -50%); white-space: nowrap; }
+.cro2-addon .cro2-addon-unlock-title > span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 22px; border-radius: 8px 14px 8px 14px; background: linear-gradient(180deg, #e0203a, #b00d26); color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 0.01em; text-transform: uppercase; transform: skewX(-8deg); box-shadow: 0 8px 16px rgba(200, 16, 46, 0.3); }
+.cro2-addon .cro2-addon-unlock-title svg { width: 18px; height: 18px; color: #fff; }
+.cro2-addon .cro2-addon-unlock-items { gap: 0; }
+.cro2-addon .cro2-addon-unlock-item { padding: 0 8px; }
+.cro2-addon .cro2-addon-unlock-item + .cro2-addon-unlock-item { border-left: 1px solid #f3d3d8; }
+.cro2-addon .cro2-addon-unlock-item img { height: 72px; }
+.cro2-addon .cro2-addon-unlock-item.is-box img { height: 72px; }
+.cro2-addon .cro2-addon-unlock-item figcaption { min-height: 0; font-size: 12px; font-weight: 800; color: #1a1210; }
+.cro2-addon .cro2-addon-unlock-item.is-box figcaption { color: #1a1210; }
+.cro2-addon .cro2-addon-unlock-sum { display: none; }
+
+.cro2-addon .cro2-addon-or { margin: 12px 0 10px; font-size: 12px; font-style: normal; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #3a332f; }
+.cro2-addon .cro2-addon-or::before, .cro2-addon .cro2-addon-or::after { background: #c8102e; opacity: 0.6; }
+.cro2-addon .cro2-addon-best { background: #fff; }
+.cro2-addon .cro2-addon-best > img { border-right: 0; padding-right: 0; flex-basis: 110px; width: 110px; height: 74px; }
+.cro2-addon .cro2-addon-best-kicker { color: #6b625c; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .cro2-addon .cro2-addon-brand { gap: 12px; margin-bottom: 8px; }
+  .cro2-addon .cro2-addon-brand::before, .cro2-addon .cro2-addon-brand::after { width: 34px; }
+  .cro2-addon .cro2-addon-brand img { height: 24px; }
+  .cro2-addon .cro2-addon-eyebrow { padding: 5px 16px; font-size: 10.5px; letter-spacing: 0.16em; white-space: nowrap; }
+  .cro2-addon .cro2-addon-title { font-size: 1.5rem; }
+  .cro2-addon .cro2-addon-unlock { margin-top: 22px; padding: 22px 6px 10px; }
+  .cro2-addon .cro2-addon-unlock-title > span { padding: 6px 14px; font-size: 11.5px; gap: 6px; }
+  .cro2-addon .cro2-addon-unlock-title svg { width: 15px; height: 15px; }
+  .cro2-addon .cro2-addon-unlock-item { padding: 0 4px; }
+  .cro2-addon .cro2-addon-unlock-item img, .cro2-addon .cro2-addon-unlock-item.is-box img { height: 54px; }
+  .cro2-addon .cro2-addon-unlock-item figcaption { font-size: 10px; }
+  .cro2-addon .cro2-addon-or { font-size: 10.5px; letter-spacing: 0.16em; }
+  .cro2-addon .cro2-addon-best > img { flex-basis: 76px; width: 76px; height: 56px; }
+  .cro2-addon .cro2-addon-best-kicker { font-size: 12.5px; }
+}
+@media (min-width: 641px) {
+  .cro2-addon .cro2-addon-panel { padding-top: 20px; padding-bottom: 18px; }
+  .cro2-addon .cro2-addon-brand { margin-bottom: 6px; }
+  .cro2-addon .cro2-addon-eyebrow { margin-bottom: 8px; }
+  .cro2-addon .cro2-addon-title { font-size: 2rem; margin-bottom: 12px; }
+  .cro2-addon .cro2-addon-card { padding: 14px 18px; }
+  .cro2-addon .cro2-addon-card > img, .cro2-addon .cro2-addon-card-media > img:first-child { width: 104px; height: 104px; }
+  .cro2-addon .cro2-addon-unlock { margin-top: 22px; padding-top: 22px; padding-bottom: 10px; }
+  .cro2-addon .cro2-addon-unlock-item img, .cro2-addon .cro2-addon-unlock-item.is-box img { height: 64px; }
+  .cro2-addon .cro2-addon-yes { margin-top: 12px; padding: 14px 16px; }
+  .cro2-addon .cro2-addon-or { margin: 10px 0 8px; }
+  .cro2-addon .cro2-addon-best { padding: 8px 16px; }
+  .cro2-addon .cro2-addon-best > img { height: 66px; }
+  .cro2-addon .cro2-addon-no { padding: 11px 16px; }
+}
