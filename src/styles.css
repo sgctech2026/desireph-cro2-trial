@@ -15196,3 +15196,6 @@ button.cro2-free2-worth:hover { filter: brightness(1.08); }
 @media (max-width: 640px) {
   button.cro2-free2-worth small { white-space: nowrap; max-width: none; font-size: 10.5px; }
 }
+
+/* cro2/cro3: the selected bundle drops its "+ free e-books + gift box" chip; the FREE box below shows it instead */
+.cro2-page .cro2-bundle-card.active .cro2-bundle-chips { display: none; }
