@@ -15052,3 +15052,32 @@
   .cro2-howto2-dose { gap: 12px; }
   .cro2-howto2-dose-text h3 { font-size: clamp(1.05rem, 5.2vw, 1.2rem); white-space: nowrap; }
 }
+
+/* cro2/cro3 final CTA: the two jars take turns in front (Him ↔ Her), looping.
+   Him sits front-left (56% wide), Her back-right (52% wide, raised by --lift); each moves into the other's spot. */
+.cro2-final-jars { --lift: 40px; }
+@media (max-width: 900px) { .cro2-final-jars { --lift: 26px; } .cro2-page .cro2-final-jars { --lift: 18px; } }
+.cro2-final-jars img { transform-origin: 50% 100%; will-change: transform; }
+.cro2-final-jars .is-him { animation: cro2-final-him 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.cro2-final-jars .is-her { animation: cro2-final-her 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes cro2-final-him {
+  0%, 30% { transform: translate(0, 0) scale(1); z-index: 2; }
+  39.9% { z-index: 2; }
+  40% { transform: translate(32%, calc(var(--lift) * -0.5 + 8px)) scale(0.9); z-index: 1; }
+  50%, 80% { transform: translate(64%, calc(var(--lift) * -1)) scale(0.93); z-index: 1; }
+  89.9% { z-index: 1; }
+  90% { transform: translate(32%, calc(var(--lift) * -0.5 - 8px)) scale(1.02); z-index: 2; }
+  100% { transform: translate(0, 0) scale(1); z-index: 2; }
+}
+@keyframes cro2-final-her {
+  0%, 30% { transform: translate(0, 0) scale(1); z-index: 1; }
+  39.9% { z-index: 1; }
+  40% { transform: translate(-35%, calc(var(--lift) * 0.5 - 8px)) scale(1.1); z-index: 2; }
+  50%, 80% { transform: translate(-69%, var(--lift)) scale(1.077); z-index: 2; }
+  89.9% { z-index: 2; }
+  90% { transform: translate(-35%, calc(var(--lift) * 0.5 + 8px)) scale(0.97); z-index: 1; }
+  100% { transform: translate(0, 0) scale(1); z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cro2-final-jars .is-him, .cro2-final-jars .is-her { animation: none; }
+}
