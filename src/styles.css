@@ -15095,3 +15095,14 @@
 
 /* cro2/cro3 final CTA: jars now orbit via FinalJarsOrbit (JS); drop the old CSS swap animation */
 .cro2-final-jars .is-him, .cro2-final-jars .is-her { animation: none; }
+
+/* cro2/cro3 floating Messenger chat button: blue pill bottom-right on desktop, round icon above the sticky bar on phones */
+.cro2-chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 900; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 14px 18px; border-radius: 999px; background: #0866ff; color: #fff; font-family: "Montserrat", sans-serif; font-size: 15px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px rgba(8, 102, 255, 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+.cro2-chat-fab:hover { transform: translateY(-2px); background: #0058e6; box-shadow: 0 14px 32px rgba(8, 102, 255, 0.45); }
+.cro2-chat-fab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #0866ff; }
+.cro2-chat-fab-icon { width: 24px; height: 24px; flex: 0 0 auto; }
+@media (max-width: 767px) {
+  .cro2-chat-fab { right: 14px; bottom: calc(132px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; justify-content: center; gap: 0; }
+  .cro2-chat-fab-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cro2-chat-fab-icon { width: 28px; height: 28px; }
+}
