@@ -14773,3 +14773,9 @@
 .co2-item-img .co2-item-jars.n-4 img:nth-child(3) { margin-left: -4px; }
 .co2-item-img .co2-item-jars.n-2 img { height: 32px; }
 .co2-item-img .co2-item-jars.n-2 img + img { margin-left: -9px; }
+
+/* cro2/cro3 mobile: overflow-x:hidden on html+body turned body into its own scroll box, so the
+   sticky top nav never stuck. "clip" still hides sideways overflow without that side effect. */
+@media (max-width: 640px) {
+  html:has(.cro2-page), html:has(.cro2-page) body { overflow-x: clip; }
+}
